@@ -1,3 +1,4 @@
+import logging
 from datetime import datetime
 
 import httpx
@@ -5,7 +6,7 @@ import httpx
 from app.adapters.mock_provider import mock_provider
 from app.core.config import settings
 from app.providers.base import BaseHotelProvider, TTLCache
-from app.providers.serpapi_provider import serpapi_provider
+from app.providers.serpapi_provider import SerpApiError, serpapi_provider
 from app.schemas.booking import (
     HotelCoordinates,
     HotelFilterFacets,
@@ -13,17 +14,18 @@ from app.schemas.booking import (
     HotelLocationSuggestion,
     HotelSearchResponse,
 )
-from app.services.catalog_engine import CITY_PROFILES, generate_city_hotels
+from app.services.catalog_engine import CITY_PROFILES, generate_city_hotels, resolve_city_profile
 from app.services.deeplinks import normalize_to_iso_date
+
+logger = logging.getLogger(__name__)
 
 
 class BookingHotelProvider(BaseHotelProvider):
     """
     Direct Multi-Provider Hotel Search & Comparison Engine:
-    1. Queries SerpApi Google Hotels / RapidAPI Booking.com when live keys are configured in .env.
-    2. Augments/falls back to High-Volume Catalog Engine (`catalog_engine.py`), returning 96-121
-       realistic hotels per city with real neighborhoods, accurate land coordinates, real photos,
-       and verified direct links across Booking.com, Agoda, Hotels.com, and Trip.com.
+    1. Real hotels, photos and partner prices from SerpApi Google Hotels when SERPAPI_API_KEY is set.
+    2. Otherwise falls back to the generated demo catalog (`catalog_engine.py`, source="mock"),
+       whose hotels and photos are illustrative only.
     """
 
     def __init__(self) -> None:
@@ -185,7 +187,46 @@ class BookingHotelProvider(BaseHotelProvider):
         q_city = raw_dest.split(",")[0].strip()
         nights = self._compute_nights(check_in, check_out)
 
-        # Build the full 96-121 hotel city catalog with verified multi-OTA offers
+        # Real hotels from SerpApi (Google Hotels) when a key is configured
+        errors: list[dict[str, str]] = []
+        if serpapi_provider.is_enabled():
+            profile = resolve_city_profile(raw_dest)
+            # resolve_city_profile invents a profile for cities it doesn't know; only trust real ones
+            known_city = any(profile is p for p in CITY_PROFILES.values())
+            center = (profile["lat"], profile["lng"]) if known_city else None
+            try:
+                live_hotels = await serpapi_provider.search_hotels(
+                    city=profile["city_en"] if known_city else q_city,
+                    check_in=check_in,
+                    check_out=check_out,
+                    adults=guests,
+                    center=center,
+                )
+            except SerpApiError as exc:
+                logger.warning("SerpApi hotel search failed, using demo catalog: %s", exc)
+                errors.append({"provider": "serpapi", "message": str(exc)})
+                live_hotels = []
+
+            if live_hotels:
+                if center is None:
+                    center = (
+                        sum(h.coordinates.lat for h in live_hotels) / len(live_hotels),
+                        sum(h.coordinates.lng for h in live_hotels) / len(live_hotels),
+                    )
+                return self._filter_and_sort_hotels(
+                    pool=live_hotels,
+                    city_label=profile["city_ru"] if known_city else q_city,
+                    city_center=HotelCoordinates(lat=center[0], lng=center[1]),
+                    source="serpapi_live",
+                    stars=stars,
+                    meal_plans=meal_plans,
+                    free_cancellation=free_cancellation,
+                    hotel_name=hotel_name,
+                    sort_by=sort_by,
+                    bbox=bbox,
+                )
+
+        # Fallback: generated demo catalog (no key, quota exhausted or provider error)
         catalog_pool, city_label, city_center = generate_city_hotels(
             destination=raw_dest,
             check_in=check_in,
@@ -194,32 +235,18 @@ class BookingHotelProvider(BaseHotelProvider):
             rooms=max(1, rooms),
             nights=nights,
         )
-
-        source_tag = "mock" if settings.effective_mock_mode else "live"
-
-        # Prepend live SerpApi Google Hotels properties if SERPAPI_API_KEY is configured
-        if settings.has_valid_serpapi_key:
-            live_serp = await serpapi_provider.fetch_live_hotels(
-                city=q_city,
-                check_in=check_in,
-                check_out=check_out,
-                adults=guests,
-            )
-            if live_serp:
-                catalog_pool = live_serp + catalog_pool
-                source_tag = "serpapi_live"
-
         return self._filter_and_sort_hotels(
             pool=catalog_pool,
             city_label=city_label,
             city_center=city_center,
-            source=source_tag,
+            source="mock",
             stars=stars,
             meal_plans=meal_plans,
             free_cancellation=free_cancellation,
             hotel_name=hotel_name,
             sort_by=sort_by,
             bbox=bbox,
+            errors=errors,
         )
 
     def _filter_and_sort_hotels(
@@ -234,6 +261,7 @@ class BookingHotelProvider(BaseHotelProvider):
         hotel_name: str | None,
         sort_by: str,
         bbox: str | None,
+        errors: list[dict[str, str]] | None = None,
     ) -> HotelSearchResponse:
         meal_counts = {"RO": 0, "BB": 0, "HB": 0, "FB": 0, "AI": 0}
         star_counts = {"5": 0, "4": 0, "3": 0, "2": 0, "0": 0}
@@ -283,6 +311,7 @@ class BookingHotelProvider(BaseHotelProvider):
             source=source,
             facets=HotelFilterFacets(meal_counts=meal_counts, star_counts=star_counts),
             items=filtered,
+            errors=errors or [],
         )
 
 

@@ -21,9 +21,7 @@ import {
 import { searchHotels } from '../../services/api';
 import HotelLeafletMap from './HotelLeafletMap';
 import HotelOffersModal from './HotelOffersModal';
-
-const FALLBACK_HOTEL_IMAGE =
-  'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=900&q=80';
+import { HOTEL_IMAGE_PLACEHOLDER, showImagePlaceholder } from '../../utils/hotelImages';
 
 function formatPluralVariants(count) {
   const mod10 = count % 10;
@@ -1053,7 +1051,7 @@ export default function HotelResultsView({
               <div className="space-y-3">
                 {paginatedHotels.map((hotel, idx) => {
                   const imgs =
-                    hotel.images && hotel.images.length > 0 ? hotel.images : [FALLBACK_HOTEL_IMAGE];
+                    hotel.images && hotel.images.length > 0 ? hotel.images : [HOTEL_IMAGE_PLACEHOLDER];
                   const currentSlide = slideIndices[hotel.id] || 0;
                   const isFav = favorites[hotel.id];
                   const formattedPrice = Number(hotel.total_price || 0).toLocaleString('ru-RU');
@@ -1126,10 +1124,7 @@ export default function HotelResultsView({
                               src={imgs[currentSlide % imgs.length]}
                               alt={hotel.name}
                               loading="lazy"
-                              onError={(e) => {
-                                e.currentTarget.onerror = null;
-                                e.currentTarget.src = FALLBACK_HOTEL_IMAGE;
-                              }}
+                              onError={showImagePlaceholder}
                               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                             />
                           ) : (
@@ -1238,10 +1233,7 @@ export default function HotelResultsView({
                             src={imgs[currentSlide % imgs.length]}
                             alt={hotel.name}
                             loading="lazy"
-                            onError={(e) => {
-                              e.currentTarget.onerror = null;
-                              e.currentTarget.src = FALLBACK_HOTEL_IMAGE;
-                            }}
+                            onError={showImagePlaceholder}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                           />
                         ) : (

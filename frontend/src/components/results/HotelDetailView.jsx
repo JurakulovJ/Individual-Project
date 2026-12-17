@@ -23,40 +23,8 @@ import {
 } from 'lucide-react';
 import { getHotelProviderOffers } from '../../services/deeplinks';
 import HotelOffersModal from './HotelOffersModal';
-
-const FALLBACK_IMAGES = [
-  'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80',
-  'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80',
-  'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=900&q=80',
-  'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=900&q=80',
-  'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80',
-  'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=900&q=80',
-  'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=900&q=80',
-];
-
-const RECENTLY_VIEWED_HOTELS = [
-  {
-    id: 'recent-1',
-    name: 'Courtyard By Marriott Bali Seminyak Resort',
-    stars: 5,
-    dates: '03.03.27 — 10.03.27, 2 гостя',
-    image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=400&q=80',
-  },
-  {
-    id: 'recent-2',
-    name: 'Palette Hotel Seminyak',
-    stars: 2,
-    dates: '03.03.27 — 10.03.27, 2 гостя',
-    image: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=400&q=80',
-  },
-  {
-    id: 'recent-3',
-    name: 'Jin Jiang Pine City Hotel',
-    stars: 4,
-    dates: '15.11.26 — 17.11.26, 2 гостя',
-    image: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=400&q=80',
-  },
-];
+import useRecentlyViewedHotels from '../../hooks/useRecentlyViewedHotels';
+import { HOTEL_IMAGE_PLACEHOLDER, showImagePlaceholder } from '../../utils/hotelImages';
 
 const SAMPLE_REVIEWS = [
   {
@@ -111,6 +79,7 @@ export default function HotelDetailView({ hotel, searchParams, onBackToResults, 
   const [refreshingRates, setRefreshingRates] = useState(false);
   const [showOffersModal, setShowOffersModal] = useState(false);
   const [selectedTariffForModal, setSelectedTariffForModal] = useState(null);
+  const recentlyViewed = useRecentlyViewedHotels(hotel, searchParams);
 
   const openPartnerModalForTariff = (roomCat, tariff) => {
     setSelectedTariffForModal({
@@ -132,8 +101,7 @@ export default function HotelDetailView({ hotel, searchParams, onBackToResults, 
 
   // Build 7 photos for the 1 + 6 Mosaic Grid
   const gallery = Array.from({ length: 7 }).map(
-    (_, idx) =>
-      hotel.images?.[idx % (hotel.images?.length || 1)] || FALLBACK_IMAGES[idx % FALLBACK_IMAGES.length],
+    (_, idx) => hotel.images?.[idx % (hotel.images?.length || 1)] || HOTEL_IMAGE_PLACEHOLDER,
   );
 
   const ratingScore = Number(hotel.rating || 9.4);
@@ -455,10 +423,7 @@ export default function HotelDetailView({ hotel, searchParams, onBackToResults, 
                   <img
                     src={gallery[0]}
                     alt={hotel.name}
-                    onError={(e) => {
-                      e.currentTarget.onerror = null;
-                      e.currentTarget.src = FALLBACK_IMAGES[0];
-                    }}
+                    onError={showImagePlaceholder}
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-500 cursor-pointer"
                   />
                 </div>
@@ -475,10 +440,7 @@ export default function HotelDetailView({ hotel, searchParams, onBackToResults, 
                         <img
                           src={imgUrl}
                           alt={`${hotel.name} ${idx + 2}`}
-                          onError={(e) => {
-                            e.currentTarget.onerror = null;
-                            e.currentTarget.src = FALLBACK_IMAGES[(idx + 1) % FALLBACK_IMAGES.length];
-                          }}
+                          onError={showImagePlaceholder}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />
                         {isLast && (
@@ -775,10 +737,7 @@ export default function HotelDetailView({ hotel, searchParams, onBackToResults, 
                         <img
                           src={roomCat.photo}
                           alt={roomCat.title}
-                          onError={(e) => {
-                            e.currentTarget.onerror = null;
-                            e.currentTarget.src = FALLBACK_IMAGES[0];
-                          }}
+                          onError={showImagePlaceholder}
                           className="w-full h-full object-cover"
                         />
                         <span className="absolute bottom-1 right-1 px-1.5 py-0.2 rounded bg-white/90 text-[10px] font-semibold text-[#2d3137]">
@@ -961,42 +920,41 @@ export default function HotelDetailView({ hotel, searchParams, onBackToResults, 
           {/* =============================================================== */}
           {/* RIGHT SIDEBAR COLUMN (`Вы недавно смотрели`, `w-[270px]`)       */}
           {/* =============================================================== */}
-          <aside className="w-full xl:w-[270px] shrink-0 space-y-2.5">
-            <div className="text-[14px] font-semibold text-[#2d3137] px-0.5">Вы недавно смотрели</div>
+          {recentlyViewed.length > 0 && (
+            <aside className="w-full xl:w-[270px] shrink-0 space-y-2.5">
+              <div className="text-[14px] font-semibold text-[#2d3137] px-0.5">Вы недавно смотрели</div>
 
-            <div className="space-y-2.5">
-              {RECENTLY_VIEWED_HOTELS.map((item) => (
-                <div
-                  key={item.id}
-                  onClick={onBackToResults}
-                  className="bg-white rounded-[12px] overflow-hidden rh-card-shadow rh-card-shadow-hover flex h-[80px] cursor-pointer"
-                >
-                  <img src={item.image} alt={item.name} className="w-[80px] h-full object-cover shrink-0" />
-                  <div className="p-2.5 flex flex-col justify-between min-w-0">
-                    <div>
-                      <div className="flex items-center gap-[1.5px]">
-                        {Array.from({ length: item.stars }).map((_, i) => (
-                          <Star key={i} className="w-2.5 h-2.5 text-[#F5A623] fill-current" />
-                        ))}
+              <div className="space-y-2.5">
+                {recentlyViewed.map((item) => (
+                  <div
+                    key={item.id}
+                    onClick={onBackToResults}
+                    className="bg-white rounded-[12px] overflow-hidden rh-card-shadow rh-card-shadow-hover flex h-[80px] cursor-pointer"
+                  >
+                    <img
+                      src={item.image || HOTEL_IMAGE_PLACEHOLDER}
+                      alt={item.name}
+                      onError={showImagePlaceholder}
+                      className="w-[80px] h-full object-cover shrink-0"
+                    />
+                    <div className="p-2.5 flex flex-col justify-between min-w-0">
+                      <div>
+                        <div className="flex items-center gap-[1.5px]">
+                          {Array.from({ length: item.stars }).map((_, i) => (
+                            <Star key={i} className="w-2.5 h-2.5 text-[#F5A623] fill-current" />
+                          ))}
+                        </div>
+                        <div className="text-[12.5px] font-semibold text-[#2d3137] leading-tight line-clamp-2 mt-0.5">
+                          {item.name}
+                        </div>
                       </div>
-                      <div className="text-[12.5px] font-semibold text-[#2d3137] leading-tight line-clamp-2 mt-0.5">
-                        {item.name}
-                      </div>
+                      <div className="text-[11px] text-[#868686] truncate">{item.dates}</div>
                     </div>
-                    <div className="text-[11px] text-[#868686] truncate">{item.dates}</div>
                   </div>
-                </div>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              onClick={onBackToResults}
-              className="w-full py-2.5 rounded-[10px] bg-[#e5e5e5] hover:bg-[#c7c7c7] text-[13.5px] font-medium text-[#2d3137] transition-colors cursor-pointer"
-            >
-              Показать ещё 3
-            </button>
-          </aside>
+                ))}
+              </div>
+            </aside>
+          )}
         </div>
       </div>
 
