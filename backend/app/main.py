@@ -1,3 +1,9 @@
+import truststore
+
+# Verify HTTPS certificates with the operating system's trust store instead of Python's bundled
+# list, so networks that inspect HTTPS (with their certificate installed in the OS) work.
+truststore.inject_into_ssl()
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
