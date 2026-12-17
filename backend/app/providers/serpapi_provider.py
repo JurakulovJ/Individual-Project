@@ -9,7 +9,7 @@ SerpApi credit, so results are cached in memory for SERPAPI_CACHE_TTL_SECONDS.
 import logging
 import math
 import re
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from typing import Any
 from urllib.parse import quote_plus
 
@@ -45,6 +45,28 @@ def _nights_between(check_in: str, check_out: str) -> int:
         return 1
 
 
+def resolve_stay_dates(check_in: str | None, check_out: str | None, today: date | None = None) -> tuple[str, str]:
+    """
+    ISO check-in/check-out dates that Google Hotels accepts: never in the past, check-out after
+    check-in. Missing or past dates move to two weeks from today, keeping the length of the stay.
+    """
+    today = today or date.today()
+    try:
+        ci = date.fromisoformat(normalize_to_iso_date(check_in, "")) if check_in else None
+    except ValueError:
+        ci = None
+    try:
+        co = date.fromisoformat(normalize_to_iso_date(check_out, "")) if check_out else None
+    except ValueError:
+        co = None
+
+    nights = (co - ci).days if ci and co and co > ci else 7
+    nights = max(1, min(30, nights))
+    if ci is None or ci < today:
+        ci = today + timedelta(days=14)
+    return ci.isoformat(), (ci + timedelta(days=nights)).isoformat()
+
+
 def _parse_stars(prop: dict[str, Any]) -> int:
     raw = prop.get("extracted_hotel_class")
     if raw is None:
@@ -78,6 +100,13 @@ def _offer_link(source: str, hotel_name: str, city: str, ci: str, co: str, adult
     return fallback
 
 
+def _sized_image(url: str) -> str:
+    """Google-hosted photos come at full size (=s10000); 1200px is plenty and loads much faster."""
+    if "googleusercontent.com" in url:
+        return re.sub(r"=[swh]\d+(-[a-z0-9-]+)?$", "=w1200", url)
+    return url
+
+
 def _slug(source: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", source.lower()).strip("-") or "partner"
 
@@ -97,6 +126,9 @@ def parse_property(
     lat, lng = gps.get("latitude"), gps.get("longitude")
     if not name or not token or lat is None or lng is None:
         return None
+    # This is a hotel catalogue: skip holiday rentals ("vacation rental") and other property types
+    if prop.get("type") and prop["type"] != "hotel":
+        return None
 
     nights = _nights_between(ci, co)
     total_rate = (prop.get("total_rate") or {}).get("extracted_lowest")
@@ -110,7 +142,7 @@ def parse_property(
     total_price = round(total_price, 0)
 
     images = [
-        im.get("original_image") or im.get("thumbnail")
+        _sized_image(im.get("original_image") or im.get("thumbnail"))
         for im in prop.get("images") or []
         if im.get("original_image") or im.get("thumbnail")
     ]
@@ -146,9 +178,21 @@ def parse_property(
                 deep_link=_offer_link(source, name, city, ci, co, adults, google_link),
             )
         )
+    if not offers:
+        # The search list often has no per-site prices; link Google's real lowest price instead
+        offers.append(
+            HotelProviderOffer(
+                provider="Google Hotels",
+                provider_slug="google-hotels",
+                price=total_price,
+                currency=CURRENCY,
+                meal_label="Завтрак вкл." if breakfast else "Без питания",
+                cancellation_label="Условия на сайте партнёра",
+                deep_link=google_link,
+            )
+        )
     offers.sort(key=lambda o: o.price)
-    if offers:
-        offers[0].is_cheapest = True
+    offers[0].is_cheapest = True
 
     nearby = []
     for place in prop.get("nearby_places") or []:
@@ -240,8 +284,7 @@ class SerpApiHotelsProvider:
         center: tuple[float, float] | None = None,
     ) -> list[HotelItem]:
         """Real hotels in a city. Raises SerpApiError on failure, returns [] if Google found nothing."""
-        ci = normalize_to_iso_date(check_in, "2026-11-12")
-        co = normalize_to_iso_date(check_out, "2026-11-19")
+        ci, co = resolve_stay_dates(check_in, check_out)
         adults = max(1, adults)
         cache_key = f"hotels:{city.lower()}:{ci}:{co}:{adults}"
         cached = self._cache.get(cache_key)
