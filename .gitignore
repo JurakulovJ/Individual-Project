@@ -60,3 +60,6 @@ Thumbs.db
 
 # Linters
 .ruff_cache/
+
+# Network-specific CA certificates (see backend/certs/README.md)
+backend/certs/*.crt

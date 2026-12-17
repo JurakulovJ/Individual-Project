@@ -1229,12 +1229,13 @@ export default function HotelResultsView({
                         className="w-full md:w-[272px] h-[205px] md:h-auto min-h-[214px] bg-[#e5e5e5] relative shrink-0 overflow-hidden cursor-pointer group"
                       >
                         {showImages ? (
+                          // Absolutely positioned so the photo's own shape never changes the card height
                           <img
                             src={imgs[currentSlide % imgs.length]}
                             alt={hotel.name}
                             loading="lazy"
                             onError={showImagePlaceholder}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                           />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center bg-[#e5e5e5] text-[13.5px] text-[#868686]">
