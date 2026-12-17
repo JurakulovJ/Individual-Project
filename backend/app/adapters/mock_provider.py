@@ -1,6 +1,25 @@
 import json
+from datetime import datetime
 from pathlib import Path
-from typing import List, Dict, Any, Optional
+from typing import Any
+from urllib.parse import quote_plus
+
+from app.adapters.base import FlightProvider, HotelProvider
+from app.schemas.providers import (
+    NormalizedFlightOffer,
+    NormalizedHotel,
+    NormalizedHotelOffer,
+    RedirectResponseSchema,
+    TripadvisorContentData,
+)
+from app.services.deeplinks import (
+    build_agoda_hotel_url,
+    build_booking_hotel_url,
+    build_official_airline_url,
+    build_tripcom_hotel_url,
+    normalize_to_iso_date,
+    resolve_iata_code,
+)
 
 DATA_FILE = Path(__file__).resolve().parent.parent / "data" / "sample_destinations.json"
 
@@ -13,12 +32,12 @@ class MockProvider:
 
     def __init__(self, data_path: Path = DATA_FILE):
         self.data_path = data_path
-        self._data: Dict[str, Any] = self._load_data()
+        self._data: dict[str, Any] = self._load_data()
 
-    def _load_data(self) -> Dict[str, Any]:
+    def _load_data(self) -> dict[str, Any]:
         if self.data_path.exists():
             try:
-                with open(self.data_path, "r", encoding="utf-8") as f:
+                with open(self.data_path, encoding="utf-8") as f:
                     return json.load(f)
             except Exception:
                 pass
@@ -28,10 +47,10 @@ class MockProvider:
             "mock_hotels": [],
         }
 
-    def get_destinations(self) -> List[Dict[str, Any]]:
+    def get_destinations(self) -> list[dict[str, Any]]:
         return self._data.get("destinations", [])
 
-    def find_destination(self, query: str) -> Optional[Dict[str, Any]]:
+    def find_destination(self, query: str) -> dict[str, Any] | None:
         query_lower = query.lower()
         destinations = self.get_destinations()
         for d in destinations:
@@ -40,7 +59,7 @@ class MockProvider:
         # Fallback to first destination if available
         return destinations[0] if destinations else None
 
-    def get_flights(self, origin: str, dest_code: str) -> List[Dict[str, Any]]:
+    def get_flights(self, origin: str, dest_code: str) -> list[dict[str, Any]]:
         flights = self._data.get("mock_flights", [])
         matched = [f for f in flights if f.get("destination") == dest_code]
         if matched:
@@ -59,7 +78,7 @@ class MockProvider:
             }
         ]
 
-    def get_hotels(self, city: str) -> List[Dict[str, Any]]:
+    def get_hotels(self, city: str) -> list[dict[str, Any]]:
         hotels = self._data.get("mock_hotels", [])
         matched = [h for h in hotels if h.get("city", "").lower() == city.lower()]
         if matched:
@@ -76,45 +95,216 @@ class MockProvider:
             }
         ]
 
-    def get_curated_activities(self, city: str) -> List[Dict[str, Any]]:
+    def get_curated_activities(self, city: str) -> list[dict[str, Any]]:
         activities_map = {
             "tokyo": [
-                {"time": "09:00", "title": "Senso-ji Temple & Asakusa Walking Tour", "category": "attraction", "cost": 15.0, "location": "Asakusa"},
-                {"time": "12:30", "title": "Traditional Tsukiji Outer Market Sushi Lunch", "category": "dining", "cost": 30.0, "location": "Tsukiji"},
-                {"time": "15:00", "title": "Meiji Jingu Shrine & Yoyogi Park Stroll", "category": "attraction", "cost": 10.0, "location": "Harajuku"},
-                {"time": "18:00", "title": "Shibuya Sky Panoramic Observation Deck", "category": "attraction", "cost": 25.0, "location": "Shibuya"},
-                {"time": "20:00", "title": "Ramen Tasting & Izakaya Experience in Shinjuku", "category": "dining", "cost": 40.0, "location": "Omoide Yokocho"},
-                {"time": "10:00", "title": "teamLab Planets Digital Art Museum", "category": "attraction", "cost": 35.0, "location": "Toyosu"},
-                {"time": "13:30", "title": "Akihabara Tech & Anime Exploration", "category": "leisure", "cost": 20.0, "location": "Akihabara"},
-                {"time": "17:00", "title": "Ginza High-End Shopping & Architecture Walk", "category": "leisure", "cost": 0.0, "location": "Ginza"},
-                {"time": "19:30", "title": "Tokyo Tower Sunset View & Kaiseki Dinner", "category": "dining", "cost": 85.0, "location": "Minato"},
+                {
+                    "time": "09:00",
+                    "title": "Senso-ji Temple & Asakusa Walking Tour",
+                    "category": "attraction",
+                    "cost": 15.0,
+                    "location": "Asakusa",
+                },
+                {
+                    "time": "12:30",
+                    "title": "Traditional Tsukiji Outer Market Sushi Lunch",
+                    "category": "dining",
+                    "cost": 30.0,
+                    "location": "Tsukiji",
+                },
+                {
+                    "time": "15:00",
+                    "title": "Meiji Jingu Shrine & Yoyogi Park Stroll",
+                    "category": "attraction",
+                    "cost": 10.0,
+                    "location": "Harajuku",
+                },
+                {
+                    "time": "18:00",
+                    "title": "Shibuya Sky Panoramic Observation Deck",
+                    "category": "attraction",
+                    "cost": 25.0,
+                    "location": "Shibuya",
+                },
+                {
+                    "time": "20:00",
+                    "title": "Ramen Tasting & Izakaya Experience in Shinjuku",
+                    "category": "dining",
+                    "cost": 40.0,
+                    "location": "Omoide Yokocho",
+                },
+                {
+                    "time": "10:00",
+                    "title": "teamLab Planets Digital Art Museum",
+                    "category": "attraction",
+                    "cost": 35.0,
+                    "location": "Toyosu",
+                },
+                {
+                    "time": "13:30",
+                    "title": "Akihabara Tech & Anime Exploration",
+                    "category": "leisure",
+                    "cost": 20.0,
+                    "location": "Akihabara",
+                },
+                {
+                    "time": "17:00",
+                    "title": "Ginza High-End Shopping & Architecture Walk",
+                    "category": "leisure",
+                    "cost": 0.0,
+                    "location": "Ginza",
+                },
+                {
+                    "time": "19:30",
+                    "title": "Tokyo Tower Sunset View & Kaiseki Dinner",
+                    "category": "dining",
+                    "cost": 85.0,
+                    "location": "Minato",
+                },
             ],
             "paris": [
-                {"time": "09:30", "title": "Louvre Museum Masterpieces & Mona Lisa", "category": "attraction", "cost": 22.0, "location": "1st Arrondissement"},
-                {"time": "12:30", "title": "Classic Parisian Bistro Lunch in Saint-Germain", "category": "dining", "cost": 35.0, "location": "Saint-Germain"},
-                {"time": "14:30", "title": "Eiffel Tower Summit Elevator Tour", "category": "attraction", "cost": 30.0, "location": "Champ de Mars"},
-                {"time": "17:30", "title": "Seine River Sunset Sightseeing Cruise", "category": "leisure", "cost": 18.0, "location": "Pont Neuf"},
-                {"time": "20:00", "title": "Montmartre Evening Dinner & Sacre-Coeur View", "category": "dining", "cost": 50.0, "location": "Montmartre"},
-                {"time": "10:00", "title": "Musee d'Orsay Impressionist Collection", "category": "attraction", "cost": 16.0, "location": "7th Arrondissement"},
-                {"time": "14:00", "title": "Champs-Elysees & Arc de Triomphe", "category": "attraction", "cost": 15.0, "location": "8th Arrondissement"},
-                {"time": "19:00", "title": "French Wine & Cheese Tasting Masterclass", "category": "dining", "cost": 65.0, "location": "Le Marais"},
+                {
+                    "time": "09:30",
+                    "title": "Louvre Museum Masterpieces & Mona Lisa",
+                    "category": "attraction",
+                    "cost": 22.0,
+                    "location": "1st Arrondissement",
+                },
+                {
+                    "time": "12:30",
+                    "title": "Classic Parisian Bistro Lunch in Saint-Germain",
+                    "category": "dining",
+                    "cost": 35.0,
+                    "location": "Saint-Germain",
+                },
+                {
+                    "time": "14:30",
+                    "title": "Eiffel Tower Summit Elevator Tour",
+                    "category": "attraction",
+                    "cost": 30.0,
+                    "location": "Champ de Mars",
+                },
+                {
+                    "time": "17:30",
+                    "title": "Seine River Sunset Sightseeing Cruise",
+                    "category": "leisure",
+                    "cost": 18.0,
+                    "location": "Pont Neuf",
+                },
+                {
+                    "time": "20:00",
+                    "title": "Montmartre Evening Dinner & Sacre-Coeur View",
+                    "category": "dining",
+                    "cost": 50.0,
+                    "location": "Montmartre",
+                },
+                {
+                    "time": "10:00",
+                    "title": "Musee d'Orsay Impressionist Collection",
+                    "category": "attraction",
+                    "cost": 16.0,
+                    "location": "7th Arrondissement",
+                },
+                {
+                    "time": "14:00",
+                    "title": "Champs-Elysees & Arc de Triomphe",
+                    "category": "attraction",
+                    "cost": 15.0,
+                    "location": "8th Arrondissement",
+                },
+                {
+                    "time": "19:00",
+                    "title": "French Wine & Cheese Tasting Masterclass",
+                    "category": "dining",
+                    "cost": 65.0,
+                    "location": "Le Marais",
+                },
             ],
             "bali": [
-                {"time": "08:30", "title": "Tegalalang Rice Terraces Scenic Trek", "category": "attraction", "cost": 10.0, "location": "Ubud"},
-                {"time": "11:30", "title": "Sacred Monkey Forest Sanctuary Visit", "category": "attraction", "cost": 8.0, "location": "Ubud"},
-                {"time": "13:30", "title": "Organic Balinese Farm-to-Table Lunch", "category": "dining", "cost": 18.0, "location": "Ubud"},
-                {"time": "16:00", "title": "Traditional Balinese Herbal Spa Treatment", "category": "leisure", "cost": 45.0, "location": "Seminyak"},
-                {"time": "18:30", "title": "Jimbaran Bay Beachfront Seafood Sunset Dinner", "category": "dining", "cost": 35.0, "location": "Jimbaran"},
-                {"time": "09:00", "title": "Uluwatu Cliff Temple & Coastal Views", "category": "attraction", "cost": 12.0, "location": "Uluwatu"},
-                {"time": "15:00", "title": "Canggu Beach Club Relaxation & Surf Watching", "category": "leisure", "cost": 25.0, "location": "Canggu"},
+                {
+                    "time": "08:30",
+                    "title": "Tegalalang Rice Terraces Scenic Trek",
+                    "category": "attraction",
+                    "cost": 10.0,
+                    "location": "Ubud",
+                },
+                {
+                    "time": "11:30",
+                    "title": "Sacred Monkey Forest Sanctuary Visit",
+                    "category": "attraction",
+                    "cost": 8.0,
+                    "location": "Ubud",
+                },
+                {
+                    "time": "13:30",
+                    "title": "Organic Balinese Farm-to-Table Lunch",
+                    "category": "dining",
+                    "cost": 18.0,
+                    "location": "Ubud",
+                },
+                {
+                    "time": "16:00",
+                    "title": "Traditional Balinese Herbal Spa Treatment",
+                    "category": "leisure",
+                    "cost": 45.0,
+                    "location": "Seminyak",
+                },
+                {
+                    "time": "18:30",
+                    "title": "Jimbaran Bay Beachfront Seafood Sunset Dinner",
+                    "category": "dining",
+                    "cost": 35.0,
+                    "location": "Jimbaran",
+                },
+                {
+                    "time": "09:00",
+                    "title": "Uluwatu Cliff Temple & Coastal Views",
+                    "category": "attraction",
+                    "cost": 12.0,
+                    "location": "Uluwatu",
+                },
+                {
+                    "time": "15:00",
+                    "title": "Canggu Beach Club Relaxation & Surf Watching",
+                    "category": "leisure",
+                    "cost": 25.0,
+                    "location": "Canggu",
+                },
             ],
         }
-        return activities_map.get(city.lower(), [
-            {"time": "09:30", "title": f"Historic Old Town Guided Walk in {city}", "category": "attraction", "cost": 20.0, "location": "City Center"},
-            {"time": "12:30", "title": "Local Culinary Tasting Lunch", "category": "dining", "cost": 25.0, "location": "Local District"},
-            {"time": "15:00", "title": f"Iconic Landmarks & Panoramic Viewpoint in {city}", "category": "attraction", "cost": 18.0, "location": "Historic Quarter"},
-            {"time": "19:00", "title": "Sunset Dinner with Cultural Performance", "category": "dining", "cost": 45.0, "location": "Waterfront"},
-        ])
+        return activities_map.get(
+            city.lower(),
+            [
+                {
+                    "time": "09:30",
+                    "title": f"Historic Old Town Guided Walk in {city}",
+                    "category": "attraction",
+                    "cost": 20.0,
+                    "location": "City Center",
+                },
+                {
+                    "time": "12:30",
+                    "title": "Local Culinary Tasting Lunch",
+                    "category": "dining",
+                    "cost": 25.0,
+                    "location": "Local District",
+                },
+                {
+                    "time": "15:00",
+                    "title": f"Iconic Landmarks & Panoramic Viewpoint in {city}",
+                    "category": "attraction",
+                    "cost": 18.0,
+                    "location": "Historic Quarter",
+                },
+                {
+                    "time": "19:00",
+                    "title": "Sunset Dinner with Cultural Performance",
+                    "category": "dining",
+                    "cost": 45.0,
+                    "location": "Waterfront",
+                },
+            ],
+        )
 
 
 mock_provider = MockProvider()
@@ -124,27 +314,8 @@ mock_provider = MockProvider()
 # STAGE 2: UNIFIED MOCK ADAPTER FOR HOTELS & FLIGHTS (`source="mock"`)
 # ============================================================================
 
-from datetime import datetime
-from urllib.parse import quote_plus
-from app.adapters.base import FlightProvider, HotelProvider
-from app.schemas.providers import (
-    NormalizedFlightOffer,
-    NormalizedHotel,
-    NormalizedHotelOffer,
-    RedirectResponseSchema,
-    TripadvisorContentData,
-)
-from app.services.deeplinks import (
-    build_agoda_hotel_url,
-    build_booking_hotel_url,
-    build_official_airline_url,
-    build_tripcom_hotel_url,
-    normalize_to_iso_date,
-    resolve_iata_code,
-)
 
-
-def _calc_nights(check_in: Optional[str], check_out: Optional[str]) -> int:
+def _calc_nights(check_in: str | None, check_out: str | None) -> int:
     try:
         ci = datetime.strptime(normalize_to_iso_date(check_in, "2026-11-12"), "%Y-%m-%d")
         co = datetime.strptime(normalize_to_iso_date(check_out, "2026-11-19"), "%Y-%m-%d")
@@ -170,12 +341,12 @@ class MockAdapter(HotelProvider, FlightProvider):
     async def search_hotels(
         self,
         query: str,
-        check_in: Optional[str] = None,
-        check_out: Optional[str] = None,
+        check_in: str | None = None,
+        check_out: str | None = None,
         adults: int = 2,
         rooms: int = 1,
         currency: str = "USD",
-    ) -> List[NormalizedHotel]:
+    ) -> list[NormalizedHotel]:
         from app.services.catalog_engine import generate_city_hotels
 
         nights = _calc_nights(check_in, check_out)
@@ -187,7 +358,7 @@ class MockAdapter(HotelProvider, FlightProvider):
             rooms=rooms,
             nights=nights,
         )
-        normalized: List[NormalizedHotel] = []
+        normalized: list[NormalizedHotel] = []
         for h in items[:25]:
             per_night = round(h.total_price / max(1, nights), 2)
             offers = await self.get_offers(
@@ -226,18 +397,17 @@ class MockAdapter(HotelProvider, FlightProvider):
     async def get_offers(
         self,
         hotel_id: str,
-        check_in: Optional[str] = None,
-        check_out: Optional[str] = None,
+        check_in: str | None = None,
+        check_out: str | None = None,
         adults: int = 2,
         rooms: int = 1,
         currency: str = "USD",
-        hotel_name: Optional[str] = None,
-        city: Optional[str] = None,
-        base_total_price: Optional[float] = None,
-    ) -> List[NormalizedHotelOffer]:
+        hotel_name: str | None = None,
+        city: str | None = None,
+        base_total_price: float | None = None,
+    ) -> list[NormalizedHotelOffer]:
         nights = _calc_nights(check_in, check_out)
         resolved_name = hotel_name or "Hilton Tashkent City"
-        resolved_city = city or "Tashkent"
 
         if base_total_price is None:
             seed = sum(ord(c) for c in str(hotel_id))
@@ -255,7 +425,7 @@ class MockAdapter(HotelProvider, FlightProvider):
         rot = sum(ord(c) for c in str(hotel_id)) % len(platforms)
         multipliers = [1.00, 1.035, 1.065]
 
-        offers: List[NormalizedHotelOffer] = []
+        offers: list[NormalizedHotelOffer] = []
         for idx, (p_key, p_label, _, meal_code, meal_lbl, free_canc, badge) in enumerate(platforms):
             mult = multipliers[(idx - rot) % len(multipliers)]
             tot = round(base_total * mult, 0)
@@ -316,13 +486,13 @@ class MockAdapter(HotelProvider, FlightProvider):
     async def build_redirect_url(
         self,
         hotel_id: str,
-        check_in: Optional[str] = None,
-        check_out: Optional[str] = None,
+        check_in: str | None = None,
+        check_out: str | None = None,
         adults: int = 2,
         rooms: int = 1,
-        hotel_name: Optional[str] = None,
-        city: Optional[str] = None,
-        deep_link: Optional[str] = None,
+        hotel_name: str | None = None,
+        city: str | None = None,
+        deep_link: str | None = None,
         provider: str = "booking",
     ) -> RedirectResponseSchema:
         p_low = (provider or "booking").lower()
@@ -356,21 +526,21 @@ class MockAdapter(HotelProvider, FlightProvider):
         origin: str,
         destination: str,
         departure_date: str,
-        return_date: Optional[str] = None,
+        return_date: str | None = None,
         adults: int = 1,
         cabin_class: str = "economy",
         currency: str = "USD",
-    ) -> List[NormalizedFlightOffer]:
+    ) -> list[NormalizedFlightOffer]:
         orig_iata = resolve_iata_code(origin, "TAS")
         dest_iata = resolve_iata_code(destination, "IST")
         dep_iso = normalize_to_iso_date(departure_date, "2026-11-19")
 
         sample_carriers = [
-            ("lufthansa", "Lufthansa", "LH", f"LH-647", "08:15", "12:10", 235, 0, 295.0),
-            ("turkish_airlines", "Turkish Airlines", "TK", f"TK-369", "10:40", "14:15", 215, 0, 315.0),
-            ("transavia", "Transavia", "HV", f"HV-512", "15:20", "19:45", 265, 1, 240.0),
+            ("lufthansa", "Lufthansa", "LH", "LH-647", "08:15", "12:10", 235, 0, 295.0),
+            ("turkish_airlines", "Turkish Airlines", "TK", "TK-369", "10:40", "14:15", 215, 0, 315.0),
+            ("transavia", "Transavia", "HV", "HV-512", "15:20", "19:45", 265, 1, 240.0),
         ]
-        offers: List[NormalizedFlightOffer] = []
+        offers: list[NormalizedFlightOffer] = []
         for idx, (prov, name, code, fnum, d_t, a_t, dur, stops, base_p) in enumerate(sample_carriers):
             fid = f"flt-{orig_iata.lower()}-{dest_iata.lower()}-{idx}"
             price = round(base_p * max(1, adults), 2)
@@ -409,7 +579,7 @@ class MockAdapter(HotelProvider, FlightProvider):
         origin: str,
         destination: str,
         departure_date: str,
-        return_date: Optional[str] = None,
+        return_date: str | None = None,
         adults: int = 1,
         carrier_code: str = "LH",
         provider: str = "lufthansa",
@@ -438,4 +608,3 @@ class MockAdapter(HotelProvider, FlightProvider):
 
 
 mock_adapter = MockAdapter()
-

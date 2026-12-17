@@ -1,6 +1,7 @@
 from datetime import datetime
-from typing import List, Optional, Tuple
+
 from fastapi import APIRouter, Query
+
 from app.adapters.registry import provider_registry
 from app.providers.booking_provider import booking_hotel_provider
 from app.schemas.booking import HotelLocationSuggestion, HotelSearchResponse
@@ -13,13 +14,13 @@ router = APIRouter(prefix="/hotels", tags=["Hotels Search & Official Partner Off
 
 def _resolve_catalog_hotel_meta(
     hotel_id: str,
-    check_in: Optional[str] = None,
-    check_out: Optional[str] = None,
+    check_in: str | None = None,
+    check_out: str | None = None,
     adults: int = 2,
     rooms: int = 1,
-    hint_name: Optional[str] = None,
-    hint_city: Optional[str] = None,
-) -> Tuple[str, str, Optional[float]]:
+    hint_name: str | None = None,
+    hint_city: str | None = None,
+) -> tuple[str, str, float | None]:
     """
     Look up exact hotel name, city, and base total price from our city catalog when hotel_id matches
     e.g. `tashkent-5f-0`, `istanbul-5f-0`, `knickerbocker-nyc`, etc., ensuring 1-to-1 price consistency.
@@ -32,7 +33,7 @@ def _resolve_catalog_hotel_meta(
     if hid_low == "knickerbocker-nyc" or hid_low.startswith("new-york"):
         matched_city = "New York"
     else:
-        for key, prof in CITY_PROFILES.items():
+        for prof in CITY_PROFILES.values():
             prefix = prof["city_en"].lower().replace(" ", "-")
             if hid_low.startswith(prefix):
                 matched_city = prof["city_en"]
@@ -63,11 +64,11 @@ def _resolve_catalog_hotel_meta(
     return hint_name or f"Hotel {hotel_id}", hint_city or "Tashkent", None
 
 
-@router.get("/locations", response_model=List[HotelLocationSuggestion])
+@router.get("/locations", response_model=list[HotelLocationSuggestion])
 async def search_hotel_locations(
     query: str = Query("Нью-Йорк", description="City, region, or hotel query"),
     locale: str = Query("ru", description="Language locale (ru, en)"),
-) -> List[HotelLocationSuggestion]:
+) -> list[HotelLocationSuggestion]:
     """
     Resolve city or hotel name into destination suggestions with automatic fallback.
     """
@@ -76,22 +77,22 @@ async def search_hotel_locations(
 
 @router.get("/search", response_model=HotelSearchResponse)
 async def search_hotels(
-    query: Optional[str] = Query(None, description="City, region, or hotel query (Stage 3 spec)"),
-    destination: Optional[str] = Query(None, description="Alias for query (City, hotel or airport)"),
-    check_in: Optional[str] = Query(None, description="Check-in date YYYY-MM-DD"),
-    check_out: Optional[str] = Query(None, description="Check-out date YYYY-MM-DD"),
+    query: str | None = Query(None, description="City, region, or hotel query (Stage 3 spec)"),
+    destination: str | None = Query(None, description="Alias for query (City, hotel or airport)"),
+    check_in: str | None = Query(None, description="Check-in date YYYY-MM-DD"),
+    check_out: str | None = Query(None, description="Check-out date YYYY-MM-DD"),
     guests: int = Query(2, description="Number of adult guests"),
-    adults: Optional[int] = Query(None, description="Alias for guests"),
+    adults: int | None = Query(None, description="Alias for guests"),
     rooms: int = Query(1, description="Number of rooms"),
-    citizenship: Optional[str] = Query(None, description="Citizenship of guests"),
-    stars: Optional[str] = Query(None, description="Comma-separated star ratings e.g. 4,5"),
-    meal_plans: Optional[str] = Query(None, description="Comma-separated meal plans e.g. RO,BB"),
-    free_cancellation: Optional[bool] = Query(None, description="Only free cancellation"),
-    early_check_in: Optional[str] = Query(None),
-    late_check_out: Optional[str] = Query(None),
-    hotel_name: Optional[str] = Query(None, description="Search by hotel name substring"),
+    citizenship: str | None = Query(None, description="Citizenship of guests"),
+    stars: str | None = Query(None, description="Comma-separated star ratings e.g. 4,5"),
+    meal_plans: str | None = Query(None, description="Comma-separated meal plans e.g. RO,BB"),
+    free_cancellation: bool | None = Query(None, description="Only free cancellation"),
+    early_check_in: str | None = Query(None),
+    late_check_out: str | None = Query(None),
+    hotel_name: str | None = Query(None, description="Search by hotel name substring"),
     sort_by: str = Query("popular", description="popular, price_asc, price_desc, rating_desc"),
-    bbox: Optional[str] = Query(None, description="Optional map bounding box xMin,yMin,xMax,yMax"),
+    bbox: str | None = Query(None, description="Optional map bounding box xMin,yMin,xMax,yMax"),
 ) -> HotelSearchResponse:
     """
     Search hotels by city/query (`?query=` or `?destination=`).
@@ -100,14 +101,14 @@ async def search_hotels(
     effective_dest = query or destination
     effective_guests = adults if adults is not None else guests
 
-    parsed_stars: Optional[List[int]] = None
+    parsed_stars: list[int] | None = None
     if stars and stars.strip():
         try:
             parsed_stars = [int(s.strip()) for s in stars.split(",") if s.strip()]
         except ValueError:
             parsed_stars = None
 
-    parsed_meals: Optional[List[str]] = None
+    parsed_meals: list[str] | None = None
     if meal_plans and meal_plans.strip():
         parsed_meals = [m.strip().upper() for m in meal_plans.split(",") if m.strip()]
 
@@ -129,13 +130,13 @@ async def search_hotels(
 @router.get("/{hotel_id}/offers", response_model=HotelAggregatedOffersResponse)
 async def get_hotel_aggregated_offers(
     hotel_id: str,
-    check_in: Optional[str] = Query(None, description="Check-in date YYYY-MM-DD"),
-    check_out: Optional[str] = Query(None, description="Check-out date YYYY-MM-DD"),
+    check_in: str | None = Query(None, description="Check-in date YYYY-MM-DD"),
+    check_out: str | None = Query(None, description="Check-out date YYYY-MM-DD"),
     adults: int = Query(2, ge=1, le=20, description="Number of adults"),
     rooms: int = Query(1, ge=1, le=10, description="Number of rooms"),
     currency: str = Query("USD", description="Currency code e.g. USD, EUR"),
-    hotel_name: Optional[str] = Query(None, description="Optional hotel name hint"),
-    city: Optional[str] = Query(None, description="Optional city hint"),
+    hotel_name: str | None = Query(None, description="Optional hotel name hint"),
+    city: str | None = Query(None, description="Optional city hint"),
 ) -> HotelAggregatedOffersResponse:
     """
     Stage 3: Collect offers for `{hotel_id}` across all ACTIVE official hotel providers
@@ -171,13 +172,13 @@ async def get_hotel_aggregated_offers(
 async def get_hotel_offer_redirect(
     hotel_id: str,
     provider: str,
-    check_in: Optional[str] = Query(None, description="Check-in date YYYY-MM-DD"),
-    check_out: Optional[str] = Query(None, description="Check-out date YYYY-MM-DD"),
+    check_in: str | None = Query(None, description="Check-in date YYYY-MM-DD"),
+    check_out: str | None = Query(None, description="Check-out date YYYY-MM-DD"),
     adults: int = Query(2, ge=1, le=20, description="Number of adults"),
     rooms: int = Query(1, ge=1, le=10, description="Number of rooms"),
-    hotel_name: Optional[str] = Query(None, description="Optional hotel name"),
-    city: Optional[str] = Query(None, description="Optional city name"),
-    deep_link: Optional[str] = Query(None, description="Optional verified provider deep link"),
+    hotel_name: str | None = Query(None, description="Optional hotel name"),
+    city: str | None = Query(None, description="Optional city name"),
+    deep_link: str | None = Query(None, description="Optional verified provider deep link"),
 ) -> RedirectResponseSchema:
     """
     Stage 3: Resolve target booking/search redirect URL on the chosen hotel platform (`booking`, `agoda`, `tripcom`).

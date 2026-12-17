@@ -17,8 +17,9 @@ Official Documentation:
 """
 
 import time
-from typing import Any, Dict, List, Optional
+from typing import Any
 from urllib.parse import quote_plus
+
 import httpx
 
 from app.adapters.base import AsyncHttpHelper, FlightProvider, TTLCache
@@ -39,18 +40,18 @@ class LufthansaGroupAdapter(FlightProvider):
 
     def __init__(
         self,
-        client_id: Optional[str] = None,
-        client_secret: Optional[str] = None,
-        partner_id: Optional[str] = None,
-        base_url: Optional[str] = None,
-        http_client: Optional[httpx.AsyncClient] = None,
+        client_id: str | None = None,
+        client_secret: str | None = None,
+        partner_id: str | None = None,
+        base_url: str | None = None,
+        http_client: httpx.AsyncClient | None = None,
     ) -> None:
         self._client_id = client_id
         self._client_secret = client_secret
         self._partner_id = partner_id
         self._base_url = (base_url or settings.LUFTHANSA_BASE_URL).rstrip("/")
         self._cache = TTLCache(default_ttl_seconds=600)
-        self._access_token: Optional[str] = None
+        self._access_token: str | None = None
         self._token_expires_at: float = 0.0
         self._http = AsyncHttpHelper(
             provider_name="lufthansa",
@@ -104,7 +105,7 @@ class LufthansaGroupAdapter(FlightProvider):
         self._token_expires_at = time.time() + max(60, expires_in - 60)
         return token
 
-    async def _auth_headers(self) -> Dict[str, str]:
+    async def _auth_headers(self) -> dict[str, str]:
         token = await self._get_access_token()
         return {
             "Authorization": f"Bearer {token}",
@@ -115,7 +116,7 @@ class LufthansaGroupAdapter(FlightProvider):
     # PUBLIC API ENDPOINTS (Schedules, Flight Status, Seat Maps, Reference Data)
     # =========================================================================
 
-    async def get_flight_status(self, flight_number: str, date_str: str) -> Dict[str, Any]:
+    async def get_flight_status(self, flight_number: str, date_str: str) -> dict[str, Any]:
         """GET /v1/operations/flightstatus/{flightNumber}/{date}"""
         if not self.is_enabled():
             return {}
@@ -135,7 +136,7 @@ class LufthansaGroupAdapter(FlightProvider):
         destination: str,
         date_str: str,
         cabin_class: str = "M",
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """GET /v1/operations/seatmaps/{flightNumber}/{origin}/{destination}/{date}/{cabinClass}"""
         if not self.is_enabled():
             return {}
@@ -148,7 +149,7 @@ class LufthansaGroupAdapter(FlightProvider):
         )
         return resp.json() if resp.status_code == 200 else {}
 
-    async def get_airport_reference(self, airport_code: str, lang: str = "EN") -> Dict[str, Any]:
+    async def get_airport_reference(self, airport_code: str, lang: str = "EN") -> dict[str, Any]:
         """GET /v1/mds-references/airports/{airportCode}"""
         if not self.is_enabled():
             return {}
@@ -173,11 +174,11 @@ class LufthansaGroupAdapter(FlightProvider):
         origin: str,
         destination: str,
         departure_date: str,
-        return_date: Optional[str] = None,
+        return_date: str | None = None,
         adults: int = 1,
         cabin_class: str = "economy",
         currency: str = "USD",
-    ) -> List[NormalizedFlightOffer]:
+    ) -> list[NormalizedFlightOffer]:
         """
         Queries GET /v1/operations/schedules/{origin}/{destination}/{fromDateTime}
         from Lufthansa Public API. If Partner API (`is_partner_enabled()`) is active,
@@ -213,7 +214,7 @@ class LufthansaGroupAdapter(FlightProvider):
         if not isinstance(schedules, list) or not schedules:
             return []
 
-        offers: List[NormalizedFlightOffer] = []
+        offers: list[NormalizedFlightOffer] = []
         for idx, sched in enumerate(schedules):
             flights_raw = sched.get("Flight", [])
             if isinstance(flights_raw, dict):
@@ -272,10 +273,10 @@ class LufthansaGroupAdapter(FlightProvider):
         origin: str,
         destination: str,
         departure_date: str,
-        return_date: Optional[str] = None,
+        return_date: str | None = None,
         adults: int = 1,
         cabin_class: str = "economy",
-        deep_link: Optional[str] = None,
+        deep_link: str | None = None,
     ) -> RedirectResponseSchema:
         if deep_link and deep_link.startswith("http") and self.is_partner_enabled():
             return RedirectResponseSchema(
@@ -333,11 +334,11 @@ class TurkishAirlinesNDCAdapter(FlightProvider):
         origin: str,
         destination: str,
         departure_date: str,
-        return_date: Optional[str] = None,
+        return_date: str | None = None,
         adults: int = 1,
         cabin_class: str = "economy",
         currency: str = "USD",
-    ) -> List[NormalizedFlightOffer]:
+    ) -> list[NormalizedFlightOffer]:
         # TODO: Implement Turkish Airlines NDC AirShopping request once sandbox/production credentials
         # are approved at https://developer.turkishairlines.com
         return []
@@ -348,10 +349,10 @@ class TurkishAirlinesNDCAdapter(FlightProvider):
         origin: str,
         destination: str,
         departure_date: str,
-        return_date: Optional[str] = None,
+        return_date: str | None = None,
         adults: int = 1,
         cabin_class: str = "economy",
-        deep_link: Optional[str] = None,
+        deep_link: str | None = None,
     ) -> RedirectResponseSchema:
         orig_iata = resolve_iata_code(origin, "IST")
         dest_iata = resolve_iata_code(destination, "LON")
@@ -389,11 +390,11 @@ class TransaviaAdapter(FlightProvider):
         origin: str,
         destination: str,
         departure_date: str,
-        return_date: Optional[str] = None,
+        return_date: str | None = None,
         adults: int = 1,
         cabin_class: str = "economy",
         currency: str = "USD",
-    ) -> List[NormalizedFlightOffer]:
+    ) -> list[NormalizedFlightOffer]:
         # TODO: Implement Transavia Flight Offers API (`apikey` header) once subscription key
         # is issued at https://developer.transavia.com
         return []
@@ -404,10 +405,10 @@ class TransaviaAdapter(FlightProvider):
         origin: str,
         destination: str,
         departure_date: str,
-        return_date: Optional[str] = None,
+        return_date: str | None = None,
         adults: int = 1,
         cabin_class: str = "economy",
-        deep_link: Optional[str] = None,
+        deep_link: str | None = None,
     ) -> RedirectResponseSchema:
         orig_iata = resolve_iata_code(origin, "AMS")
         dest_iata = resolve_iata_code(destination, "BCN")
@@ -424,4 +425,3 @@ class TransaviaAdapter(FlightProvider):
             link_type="search",
             source="live" if self.is_enabled() else "mock",
         )
-

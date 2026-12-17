@@ -2,20 +2,132 @@ import React, { useState, useRef, useEffect } from 'react';
 
 // 14 consecutive months starting from October 2026 through November 2027 (matching Screenshots 2 & 3)
 export const CALENDAR_MONTHS = [
-  { key: '2026-10', year: 2026, month: 9, title: 'Октябрь', shortRu: 'окт.', flightShort: 'Окт', showYearBadge: true },
-  { key: '2026-11', year: 2026, month: 10, title: 'Ноябрь', shortRu: 'нояб.', flightShort: 'Нояб', showYearBadge: false },
-  { key: '2026-12', year: 2026, month: 11, title: 'Декабрь', shortRu: 'дек.', flightShort: 'Дек', showYearBadge: false },
-  { key: '2027-01', year: 2027, month: 0, title: 'Январь', shortRu: 'янв.', flightShort: 'Янв', showYearBadge: true },
-  { key: '2027-02', year: 2027, month: 1, title: 'Февраль', shortRu: 'февр.', flightShort: 'Фев', showYearBadge: false },
-  { key: '2027-03', year: 2027, month: 2, title: 'Март', shortRu: 'мар.', flightShort: 'Мар', showYearBadge: false },
-  { key: '2027-04', year: 2027, month: 3, title: 'Апрель', shortRu: 'апр.', flightShort: 'Апр', showYearBadge: false },
-  { key: '2027-05', year: 2027, month: 4, title: 'Май', shortRu: 'мая', flightShort: 'Май', showYearBadge: false },
-  { key: '2027-06', year: 2027, month: 5, title: 'Июнь', shortRu: 'июн.', flightShort: 'Июн', showYearBadge: false },
-  { key: '2027-07', year: 2027, month: 6, title: 'Июль', shortRu: 'июл.', flightShort: 'Июл', showYearBadge: false },
-  { key: '2027-08', year: 2027, month: 7, title: 'Август', shortRu: 'авг.', flightShort: 'Авг', showYearBadge: false },
-  { key: '2027-09', year: 2027, month: 8, title: 'Сентябрь', shortRu: 'сент.', flightShort: 'Сен', showYearBadge: false },
-  { key: '2027-10', year: 2027, month: 9, title: 'Октябрь', shortRu: 'окт.', flightShort: 'Окт', showYearBadge: false },
-  { key: '2027-11', year: 2027, month: 10, title: 'Ноябрь', shortRu: 'нояб.', flightShort: 'Нояб', showYearBadge: false },
+  {
+    key: '2026-10',
+    year: 2026,
+    month: 9,
+    title: 'Октябрь',
+    shortRu: 'окт.',
+    flightShort: 'Окт',
+    showYearBadge: true,
+  },
+  {
+    key: '2026-11',
+    year: 2026,
+    month: 10,
+    title: 'Ноябрь',
+    shortRu: 'нояб.',
+    flightShort: 'Нояб',
+    showYearBadge: false,
+  },
+  {
+    key: '2026-12',
+    year: 2026,
+    month: 11,
+    title: 'Декабрь',
+    shortRu: 'дек.',
+    flightShort: 'Дек',
+    showYearBadge: false,
+  },
+  {
+    key: '2027-01',
+    year: 2027,
+    month: 0,
+    title: 'Январь',
+    shortRu: 'янв.',
+    flightShort: 'Янв',
+    showYearBadge: true,
+  },
+  {
+    key: '2027-02',
+    year: 2027,
+    month: 1,
+    title: 'Февраль',
+    shortRu: 'февр.',
+    flightShort: 'Фев',
+    showYearBadge: false,
+  },
+  {
+    key: '2027-03',
+    year: 2027,
+    month: 2,
+    title: 'Март',
+    shortRu: 'мар.',
+    flightShort: 'Мар',
+    showYearBadge: false,
+  },
+  {
+    key: '2027-04',
+    year: 2027,
+    month: 3,
+    title: 'Апрель',
+    shortRu: 'апр.',
+    flightShort: 'Апр',
+    showYearBadge: false,
+  },
+  {
+    key: '2027-05',
+    year: 2027,
+    month: 4,
+    title: 'Май',
+    shortRu: 'мая',
+    flightShort: 'Май',
+    showYearBadge: false,
+  },
+  {
+    key: '2027-06',
+    year: 2027,
+    month: 5,
+    title: 'Июнь',
+    shortRu: 'июн.',
+    flightShort: 'Июн',
+    showYearBadge: false,
+  },
+  {
+    key: '2027-07',
+    year: 2027,
+    month: 6,
+    title: 'Июль',
+    shortRu: 'июл.',
+    flightShort: 'Июл',
+    showYearBadge: false,
+  },
+  {
+    key: '2027-08',
+    year: 2027,
+    month: 7,
+    title: 'Август',
+    shortRu: 'авг.',
+    flightShort: 'Авг',
+    showYearBadge: false,
+  },
+  {
+    key: '2027-09',
+    year: 2027,
+    month: 8,
+    title: 'Сентябрь',
+    shortRu: 'сент.',
+    flightShort: 'Сен',
+    showYearBadge: false,
+  },
+  {
+    key: '2027-10',
+    year: 2027,
+    month: 9,
+    title: 'Октябрь',
+    shortRu: 'окт.',
+    flightShort: 'Окт',
+    showYearBadge: false,
+  },
+  {
+    key: '2027-11',
+    year: 2027,
+    month: 10,
+    title: 'Ноябрь',
+    shortRu: 'нояб.',
+    flightShort: 'Нояб',
+    showYearBadge: false,
+  },
 ];
 
 const WEEKDAYS_HEADER = ['ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ', 'ВС'];
@@ -50,9 +162,7 @@ export function formatIsoForMode(isoStr, mode = 'hotel') {
   const year = Number(yStr);
   const monthIdx = Number(mStr) - 1;
   const day = Number(dStr);
-  const mMeta =
-    CALENDAR_MONTHS.find((m) => m.year === year && m.month === monthIdx) ||
-    CALENDAR_MONTHS[1];
+  const mMeta = CALENDAR_MONTHS.find((m) => m.year === year && m.month === monthIdx) || CALENDAR_MONTHS[1];
 
   const jsDate = new Date(year, monthIdx, day);
   const dowMonday = (jsDate.getDay() + 6) % 7;
@@ -78,9 +188,7 @@ export default function DatePickerPopover({
   onClose,
 }) {
   const [startIso, setStartIso] = useState(initialStartIso || '2026-11-12');
-  const [endIso, setEndIso] = useState(
-    activeField === 'end' ? null : initialEndIso || '2026-11-19'
-  );
+  const [endIso, setEndIso] = useState(activeField === 'end' ? null : initialEndIso || '2026-11-19');
   const [hoveredIso, setHoveredIso] = useState(null);
   const [activeMonthKey, setActiveMonthKey] = useState('2026-11');
 
@@ -176,11 +284,7 @@ export default function DatePickerPopover({
       setHoveredIso(null);
       const nightsCount = diffDays(startIso, clickedIso);
       if (onSelectCheckOut) {
-        onSelectCheckOut(
-          formatIsoForMode(clickedIso, mode),
-          clickedIso,
-          nightsCount
-        );
+        onSelectCheckOut(formatIsoForMode(clickedIso, mode), clickedIso, nightsCount);
       }
       onClose();
     }
@@ -188,9 +292,7 @@ export default function DatePickerPopover({
 
   // Effective end of range for visual highlighting (either locked endIso or hoveredIso preview)
   const previewEndIso =
-    activeField === 'end' && !endIso && hoveredIso && hoveredIso > startIso
-      ? hoveredIso
-      : endIso;
+    activeField === 'end' && !endIso && hoveredIso && hoveredIso > startIso ? hoveredIso : endIso;
 
   return (
     <div
@@ -214,11 +316,7 @@ export default function DatePickerPopover({
               }`}
             >
               <span>{m.title}</span>
-              {m.showYearBadge && (
-                <span className="text-[11px] text-gray-400 font-normal">
-                  {m.year}
-                </span>
-              )}
+              {m.showYearBadge && <span className="text-[11px] text-gray-400 font-normal">{m.year}</span>}
             </button>
           );
         })}
@@ -252,9 +350,7 @@ export default function DatePickerPopover({
                 }}
               >
                 {/* Month Title aligned left */}
-                <div className="text-[17px] font-bold text-[#111827] mb-2.5">
-                  {m.title}
-                </div>
+                <div className="text-[17px] font-bold text-[#111827] mb-2.5">{m.title}</div>
 
                 {/* Days Grid — zero horizontal gap so range bars connect seamlessly */}
                 <div className="grid grid-cols-7 gap-y-1 gap-x-0 text-center text-[13px]">
@@ -267,16 +363,10 @@ export default function DatePickerPopover({
                     const cellIso = toIsoDate(m.year, m.month, dayNum);
 
                     const isDisabled =
-                      mode !== 'transfer' &&
-                      activeField === 'end' &&
-                      startIso &&
-                      cellIso <= startIso;
+                      mode !== 'transfer' && activeField === 'end' && startIso && cellIso <= startIso;
 
                     const isStart = cellIso === startIso;
-                    const isEnd =
-                      mode !== 'transfer' &&
-                      previewEndIso &&
-                      cellIso === previewEndIso;
+                    const isEnd = mode !== 'transfer' && previewEndIso && cellIso === previewEndIso;
                     const isInRange =
                       mode !== 'transfer' &&
                       startIso &&
@@ -284,21 +374,16 @@ export default function DatePickerPopover({
                       cellIso > startIso &&
                       cellIso < previewEndIso;
 
-                    let cellClasses =
-                      'h-8 flex items-center justify-center transition-colors ';
+                    let cellClasses = 'h-8 flex items-center justify-center transition-colors ';
 
                     if (isDisabled) {
-                      cellClasses +=
-                        'text-gray-300 cursor-not-allowed pointer-events-none';
+                      cellClasses += 'text-gray-300 cursor-not-allowed pointer-events-none';
                     } else if (isStart || isEnd) {
-                      cellClasses +=
-                        'bg-[#F6D04D] text-[#111827] font-bold rounded-[3px] cursor-pointer';
+                      cellClasses += 'bg-[#F6D04D] text-[#111827] font-bold rounded-[3px] cursor-pointer';
                     } else if (isInRange) {
-                      cellClasses +=
-                        'bg-[#EFEFEF] text-[#111827] font-normal cursor-pointer';
+                      cellClasses += 'bg-[#EFEFEF] text-[#111827] font-normal cursor-pointer';
                     } else {
-                      cellClasses +=
-                        'text-[#111827] hover:bg-[#F6D04D]/45 rounded-[3px] cursor-pointer';
+                      cellClasses += 'text-[#111827] hover:bg-[#F6D04D]/45 rounded-[3px] cursor-pointer';
                     }
 
                     return (
@@ -307,11 +392,7 @@ export default function DatePickerPopover({
                         type="button"
                         disabled={isDisabled}
                         onMouseEnter={() => {
-                          if (
-                            mode !== 'transfer' &&
-                            activeField === 'end' &&
-                            !isDisabled
-                          ) {
+                          if (mode !== 'transfer' && activeField === 'end' && !isDisabled) {
                             setHoveredIso(cellIso);
                           }
                         }}

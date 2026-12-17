@@ -1,28 +1,19 @@
-import re
-from datetime import datetime
-from typing import List, Optional, Dict, Any
 import httpx
 
 from app.core.config import settings
 from app.providers.base import BaseFlightProvider, TTLCache
 from app.schemas.booking import (
     FlightItem,
-    FlightLegInfo,
     FlightPlaceSuggestion,
-    FlightProviderOffer,
     FlightSearchResponse,
     FlightSortSummary,
-    FlightTariffItem,
 )
 from app.services.catalog_engine import generate_route_flights
 from app.services.deeplinks import (
-    CITY_IATA_LOOKUP,
     resolve_iata_code,
-    normalize_to_iso_date,
-    build_flight_provider_offers,
 )
 
-AIRLINE_NAMES: Dict[str, str] = {
+AIRLINE_NAMES: dict[str, str] = {
     "FR": "Ryanair",
     "UX": "Air Europa",
     "BA": "British Airways",
@@ -55,12 +46,10 @@ class AviasalesFlightProvider(BaseFlightProvider):
     def __init__(self) -> None:
         self._cache = TTLCache(default_ttl_seconds=300)
 
-    def resolve_iata(self, text: Optional[str], default_code: str = "BCN") -> str:
+    def resolve_iata(self, text: str | None, default_code: str = "BCN") -> str:
         return resolve_iata_code(text, default_code)
 
-    async def autocomplete_places(
-        self, term: str, locale: str = "ru"
-    ) -> List[FlightPlaceSuggestion]:
+    async def autocomplete_places(self, term: str, locale: str = "ru") -> list[FlightPlaceSuggestion]:
         query = (term or "").strip() or "Барселона"
         cache_key = f"avs_auto:{locale}:{query.lower()}"
         cached = self._cache.get(cache_key)
@@ -69,25 +58,131 @@ class AviasalesFlightProvider(BaseFlightProvider):
 
         # Fast local catalog lookup first (instant & zero-hang in offline/sandbox environments)
         local_places = [
-            FlightPlaceSuggestion(code="TAS", name="Ташкент", country_name="Узбекистан", type="city", main_airport_name="Ташкент Международный (TAS)", source="catalog_live"),
-            FlightPlaceSuggestion(code="IST", name="Стамбул", country_name="Турция", type="city", main_airport_name="Стамбул Новый Аэропорт (IST)", source="catalog_live"),
-            FlightPlaceSuggestion(code="BCN", name="Барселона", country_name="Испания", type="city", main_airport_name="Эль-Прат (BCN)", source="catalog_live"),
-            FlightPlaceSuggestion(code="LON", name="Лондон", country_name="Великобритания", type="city", main_airport_name="Хитроу / Стенстед (LON)", source="catalog_live"),
-            FlightPlaceSuggestion(code="JFK", name="Нью-Йорк", country_name="США", type="city", main_airport_name="Джон Кеннеди (JFK)", source="catalog_live"),
-            FlightPlaceSuggestion(code="DXB", name="Дубай", country_name="ОАЭ", type="city", main_airport_name="Дубай Международный (DXB)", source="catalog_live"),
-            FlightPlaceSuggestion(code="CDG", name="Париж", country_name="Франция", type="city", main_airport_name="Шарль-де-Голль (CDG)", source="catalog_live"),
-            FlightPlaceSuggestion(code="FCO", name="Рим", country_name="Италия", type="city", main_airport_name="Фьюмичино (FCO)", source="catalog_live"),
-            FlightPlaceSuggestion(code="AYT", name="Анталья", country_name="Турция", type="city", main_airport_name="Анталья (AYT)", source="catalog_live"),
-            FlightPlaceSuggestion(code="HKT", name="Пхукет", country_name="Таиланд", type="city", main_airport_name="Пхукет Международный (HKT)", source="catalog_live"),
-            FlightPlaceSuggestion(code="HND", name="Токио", country_name="Япония", type="city", main_airport_name="Ханэда (HND)", source="catalog_live"),
-            FlightPlaceSuggestion(code="MAD", name="Мадрид", country_name="Испания", type="city", main_airport_name="Барахас (MAD)", source="catalog_live"),
-            FlightPlaceSuggestion(code="BER", name="Берлин", country_name="Германия", type="city", main_airport_name="Бранденбург (BER)", source="catalog_live"),
-            FlightPlaceSuggestion(code="ALA", name="Алматы", country_name="Казахстан", type="city", main_airport_name="Алматы Международный (ALA)", source="catalog_live"),
-            FlightPlaceSuggestion(code="SKD", name="Самарканд", country_name="Узбекистан", type="city", main_airport_name="Самарканд (SKD)", source="catalog_live"),
+            FlightPlaceSuggestion(
+                code="TAS",
+                name="Ташкент",
+                country_name="Узбекистан",
+                type="city",
+                main_airport_name="Ташкент Международный (TAS)",
+                source="catalog_live",
+            ),
+            FlightPlaceSuggestion(
+                code="IST",
+                name="Стамбул",
+                country_name="Турция",
+                type="city",
+                main_airport_name="Стамбул Новый Аэропорт (IST)",
+                source="catalog_live",
+            ),
+            FlightPlaceSuggestion(
+                code="BCN",
+                name="Барселона",
+                country_name="Испания",
+                type="city",
+                main_airport_name="Эль-Прат (BCN)",
+                source="catalog_live",
+            ),
+            FlightPlaceSuggestion(
+                code="LON",
+                name="Лондон",
+                country_name="Великобритания",
+                type="city",
+                main_airport_name="Хитроу / Стенстед (LON)",
+                source="catalog_live",
+            ),
+            FlightPlaceSuggestion(
+                code="JFK",
+                name="Нью-Йорк",
+                country_name="США",
+                type="city",
+                main_airport_name="Джон Кеннеди (JFK)",
+                source="catalog_live",
+            ),
+            FlightPlaceSuggestion(
+                code="DXB",
+                name="Дубай",
+                country_name="ОАЭ",
+                type="city",
+                main_airport_name="Дубай Международный (DXB)",
+                source="catalog_live",
+            ),
+            FlightPlaceSuggestion(
+                code="CDG",
+                name="Париж",
+                country_name="Франция",
+                type="city",
+                main_airport_name="Шарль-де-Голль (CDG)",
+                source="catalog_live",
+            ),
+            FlightPlaceSuggestion(
+                code="FCO",
+                name="Рим",
+                country_name="Италия",
+                type="city",
+                main_airport_name="Фьюмичино (FCO)",
+                source="catalog_live",
+            ),
+            FlightPlaceSuggestion(
+                code="AYT",
+                name="Анталья",
+                country_name="Турция",
+                type="city",
+                main_airport_name="Анталья (AYT)",
+                source="catalog_live",
+            ),
+            FlightPlaceSuggestion(
+                code="HKT",
+                name="Пхукет",
+                country_name="Таиланд",
+                type="city",
+                main_airport_name="Пхукет Международный (HKT)",
+                source="catalog_live",
+            ),
+            FlightPlaceSuggestion(
+                code="HND",
+                name="Токио",
+                country_name="Япония",
+                type="city",
+                main_airport_name="Ханэда (HND)",
+                source="catalog_live",
+            ),
+            FlightPlaceSuggestion(
+                code="MAD",
+                name="Мадрид",
+                country_name="Испания",
+                type="city",
+                main_airport_name="Барахас (MAD)",
+                source="catalog_live",
+            ),
+            FlightPlaceSuggestion(
+                code="BER",
+                name="Берлин",
+                country_name="Германия",
+                type="city",
+                main_airport_name="Бранденбург (BER)",
+                source="catalog_live",
+            ),
+            FlightPlaceSuggestion(
+                code="ALA",
+                name="Алматы",
+                country_name="Казахстан",
+                type="city",
+                main_airport_name="Алматы Международный (ALA)",
+                source="catalog_live",
+            ),
+            FlightPlaceSuggestion(
+                code="SKD",
+                name="Самарканд",
+                country_name="Узбекистан",
+                type="city",
+                main_airport_name="Самарканд (SKD)",
+                source="catalog_live",
+            ),
         ]
         q_low = query.lower()
         matched_local = [
-            f for f in local_places
+            f
+            for f in local_places
             if q_low in f.name.lower() or q_low in f.country_name.lower() or q_low in f.code.lower()
         ]
         if matched_local:
@@ -127,11 +222,11 @@ class AviasalesFlightProvider(BaseFlightProvider):
 
     async def search_flights(
         self,
-        origin: Optional[str] = None,
-        destination: Optional[str] = None,
-        departure_date: Optional[str] = None,
-        return_date: Optional[str] = None,
-        airline: Optional[str] = None,
+        origin: str | None = None,
+        destination: str | None = None,
+        departure_date: str | None = None,
+        return_date: str | None = None,
+        airline: str | None = None,
         stops: str = "all",
         baggage_included: bool = False,
         outbound_dep_max: int = 1435,
@@ -170,9 +265,9 @@ class AviasalesFlightProvider(BaseFlightProvider):
 
     def _apply_post_filters_and_sort(
         self,
-        items: List[FlightItem],
+        items: list[FlightItem],
         source: str,
-        airline: Optional[str],
+        airline: str | None,
         stops: str,
         baggage_included: bool,
         outbound_dep_max: int,
@@ -184,9 +279,9 @@ class AviasalesFlightProvider(BaseFlightProvider):
         filtered = list(items)
         if airline and airline not in ("Все авиакомпании", "all", ""):
             filtered = [
-                f for f in filtered
-                if airline.lower() in f.airline_name.lower()
-                or airline.lower() in f.validating_carrier.lower()
+                f
+                for f in filtered
+                if airline.lower() in f.airline_name.lower() or airline.lower() in f.validating_carrier.lower()
             ]
         if stops == "direct":
             filtered = [f for f in filtered if f.stops == 0]
@@ -194,13 +289,11 @@ class AviasalesFlightProvider(BaseFlightProvider):
             filtered = [f for f in filtered if f.stops <= 1]
 
         if baggage_included:
-            filtered = [
-                f for f in filtered
-                if f.baggage_included
-            ]
+            filtered = [f for f in filtered if f.baggage_included]
 
         filtered = [
-            f for f in filtered
+            f
+            for f in filtered
             if f.outbound_leg.dep_minutes <= outbound_dep_max
             and f.outbound_leg.arr_minutes <= outbound_arr_max
             and f.return_leg.dep_minutes <= return_dep_max

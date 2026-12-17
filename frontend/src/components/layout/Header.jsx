@@ -86,10 +86,7 @@ export default function Header({
   };
 
   return (
-    <header
-      ref={headerRef}
-      className="sticky top-0 z-50 bg-white rh-card-shadow"
-    >
+    <header ref={headerRef} className="sticky top-0 z-50 bg-white rh-card-shadow">
       {/* 1. TOP AI FEATURE ANNOUNCEMENT BANNER (DISMISSIBLE) */}
       {showPromoBanner && (
         <div className="w-full min-h-[40px] px-4 py-1.5 bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 text-white relative flex items-center justify-center">
@@ -97,11 +94,8 @@ export default function Header({
             <div className="inline-flex items-center gap-1.5 text-[12px] sm:text-[13px] font-medium leading-snug">
               <Sparkles className="w-4 h-4 text-white shrink-0" />
               <span>
-                <strong className="font-semibold">
-                  Доступен умный AI-помощник!
-                </strong>{' '}
-                Соберите готовый тур (перелёт + отель + трансфер) за 30 секунд
-                под ваш бюджет
+                <strong className="font-semibold">Доступен умный AI-помощник!</strong> Соберите готовый тур
+                (перелёт + отель + трансфер) за 30 секунд под ваш бюджет
               </span>
             </div>
             <button
@@ -171,9 +165,7 @@ export default function Header({
               }}
               className="px-3 py-1.5 rounded-[8px] bg-[#f4f4f4] text-[#2d3137] text-[13px] font-semibold flex items-center gap-1.5"
             >
-              <span>
-                {navItems.find((n) => n.id === activeTopNav)?.label || 'Поиск'}
-              </span>
+              <span>{navItems.find((n) => n.id === activeTopNav)?.label || 'Поиск'}</span>
               {activeOrdersCount > 0 && (
                 <span className="px-1.5 py-0.2 rounded bg-[#ce2121] text-white text-[10px] font-bold">
                   {activeOrdersCount}
@@ -226,13 +218,9 @@ export default function Header({
                     >
                       <span className="flex items-center gap-2">
                         <span>{l.flag}</span>
-                        <span className="font-medium text-[#2d3137]">
-                          {l.label}
-                        </span>
+                        <span className="font-medium text-[#2d3137]">{l.label}</span>
                       </span>
-                      {language === l.label && (
-                        <Check className="w-3.5 h-3.5 text-[#4086e4]" />
-                      )}
+                      {language === l.label && <Check className="w-3.5 h-3.5 text-[#4086e4]" />}
                     </button>
                   ))}
                 </div>
@@ -266,9 +254,7 @@ export default function Header({
                       className="w-full px-3.5 py-2 text-left text-xs flex items-center justify-between hover:bg-[#f4f4f4] cursor-pointer"
                     >
                       <span className="font-medium text-[#2d3137]">{c}</span>
-                      {currency === c && (
-                        <Check className="w-3.5 h-3.5 text-[#4086e4]" />
-                      )}
+                      {currency === c && <Check className="w-3.5 h-3.5 text-[#4086e4]" />}
                     </button>
                   ))}
                 </div>
@@ -298,18 +284,14 @@ export default function Header({
                     <Phone className="w-4 h-4 text-[#4086e4]" />
                     <div>
                       <div className="font-semibold">+998 (71) 205-00-00</div>
-                      <div className="text-[11px] text-[#868686]">
-                        Экстренная линия для агентов
-                      </div>
+                      <div className="text-[11px] text-[#868686]">Экстренная линия для агентов</div>
                     </div>
                   </div>
                   <div className="flex items-center gap-2.5 text-xs text-[#2d3137] cursor-pointer">
                     <MessageSquare className="w-4 h-4 text-[#4086e4]" />
                     <div>
                       <div className="font-semibold">Онлайн-чат с куратором</div>
-                      <div className="text-[11px] text-[#868686]">
-                        Среднее время ответа: 2 мин
-                      </div>
+                      <div className="text-[11px] text-[#868686]">Среднее время ответа: 2 мин</div>
                     </div>
                   </div>
                   <div className="flex items-center gap-2.5 text-xs text-[#868686] pt-1 border-t border-[#f4f4f4]">
@@ -339,9 +321,7 @@ export default function Header({
                       P {loyaltyPointsTotal}
                     </span>
                   </div>
-                  <div className="text-[12px] font-medium text-[#2d3137]">
-                    ООО &quot;Shosh Prime&quot;
-                  </div>
+                  <div className="text-[12px] font-medium text-[#2d3137]">ООО &quot;Shosh Prime&quot;</div>
                 </div>
                 <ChevronDown className="w-3.5 h-3.5 text-[#868686]" />
               </button>
@@ -349,12 +329,8 @@ export default function Header({
               {openDropdown === 'profile' && (
                 <div className="absolute right-0 mt-1.5 w-64 bg-white rounded-[12px] shadow-xl p-3.5 z-50 space-y-2">
                   <div className="pb-2 border-b border-[#f4f4f4]">
-                    <div className="text-xs font-bold text-[#2d3137]">
-                      ООО &quot;Shosh Prime&quot;
-                    </div>
-                    <div className="text-[11px] text-[#868686]">
-                      shoshprimecontact@agency.uz
-                    </div>
+                    <div className="text-xs font-bold text-[#2d3137]">ООО &quot;Shosh Prime&quot;</div>
+                    <div className="text-[11px] text-[#868686]">shoshprimecontact@agency.uz</div>
                     <div className="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#f4f4f4] text-[#4086e4] text-[11px] font-semibold">
                       Баланс баллов: {loyaltyPointsTotal} P
                     </div>
@@ -389,9 +365,7 @@ export default function Header({
               type="button"
               onClick={() => toggleDropdown('menu')}
               className={`p-2 rounded-[8px] transition-colors cursor-pointer ${
-                openDropdown === 'menu'
-                  ? 'bg-[#f4f4f4] text-[#2d3137]'
-                  : 'hover:bg-[#f4f4f4] text-[#2d3137]'
+                openDropdown === 'menu' ? 'bg-[#f4f4f4] text-[#2d3137]' : 'hover:bg-[#f4f4f4] text-[#2d3137]'
               }`}
               title="Меню платформы"
             >
@@ -434,8 +408,7 @@ export default function Header({
                     type="button"
                     onClick={() => handleSelectSearchVertical('transfers')}
                     className={`w-full px-3 py-2 rounded-[8px] text-left text-[13px] flex items-center gap-3 transition-colors cursor-pointer ${
-                      activeTopNav === 'search' &&
-                      activeVertical === 'transfers'
+                      activeTopNav === 'search' && activeVertical === 'transfers'
                         ? 'bg-[#f4f4f4] font-semibold text-[#2d3137]'
                         : 'text-[#2d3137] hover:bg-[#f4f4f4]'
                     }`}
@@ -448,8 +421,7 @@ export default function Header({
                     type="button"
                     onClick={() => handleSelectSearchVertical('car-rental')}
                     className={`w-full px-3 py-2 rounded-[8px] text-left text-[13px] flex items-center gap-3 transition-colors cursor-pointer ${
-                      activeTopNav === 'search' &&
-                      activeVertical === 'car-rental'
+                      activeTopNav === 'search' && activeVertical === 'car-rental'
                         ? 'bg-[#f4f4f4] font-semibold text-[#2d3137]'
                         : 'text-[#2d3137] hover:bg-[#f4f4f4]'
                     }`}
@@ -498,9 +470,7 @@ export default function Header({
                       </button>
                       <button
                         type="button"
-                        onClick={() =>
-                          setOrdersSubFilterOpen(!ordersSubFilterOpen)
-                        }
+                        onClick={() => setOrdersSubFilterOpen(!ordersSubFilterOpen)}
                         className="p-2 text-[#868686] hover:text-[#2d3137] cursor-pointer"
                       >
                         <ChevronDown
@@ -552,9 +522,7 @@ export default function Header({
                             type="button"
                             onClick={() => setLanguage(l.label)}
                             className={`px-2 py-1 rounded-[6px] text-[11px] font-medium ${
-                              language === l.label
-                                ? 'bg-[#2d3137] text-white'
-                                : 'bg-[#f4f4f4] text-[#2d3137]'
+                              language === l.label ? 'bg-[#2d3137] text-white' : 'bg-[#f4f4f4] text-[#2d3137]'
                             }`}
                           >
                             {l.flag} {l.code.toUpperCase()}
@@ -585,12 +553,8 @@ export default function Header({
 
                     <div className="pt-2 border-t border-[#f4f4f4] flex items-center justify-between">
                       <div>
-                        <div className="font-bold text-[#2d3137]">
-                          ООО &quot;Shosh Prime&quot;
-                        </div>
-                        <div className="text-[11px] text-[#868686]">
-                          Поддержка: +998 (71) 205-00-00
-                        </div>
+                        <div className="font-bold text-[#2d3137]">ООО &quot;Shosh Prime&quot;</div>
+                        <div className="text-[11px] text-[#868686]">Поддержка: +998 (71) 205-00-00</div>
                       </div>
                       <span className="px-2 py-0.5 rounded-full bg-[#4086e4] text-white text-[11px] font-bold">
                         P {loyaltyPointsTotal}

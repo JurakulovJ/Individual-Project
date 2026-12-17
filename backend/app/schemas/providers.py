@@ -1,4 +1,5 @@
-from typing import Any, Dict, List, Literal, Optional
+from typing import Any, Literal
+
 from pydantic import BaseModel, Field
 
 
@@ -23,7 +24,7 @@ class NormalizedHotelOffer(BaseModel):
     currency: str = "USD"
     is_cheapest: bool = False
     link_type: Literal["deep_link", "affiliate", "search"] = "search"
-    deep_link: Optional[str] = None
+    deep_link: str | None = None
     redirect_endpoint: str = ""
     badge: str = "Официальный партнёр"
 
@@ -37,26 +38,26 @@ class NormalizedHotel(BaseModel):
     rating: float = 9.0
     reviews_count: int = 120
     address: str = ""
-    latitude: Optional[float] = None
-    longitude: Optional[float] = None
+    latitude: float | None = None
+    longitude: float | None = None
     price_per_night: float = 150.0
     total_price: float = 150.0
     currency: str = "USD"
-    images: List[str] = Field(default_factory=list)
-    amenities: List[str] = Field(default_factory=list)
+    images: list[str] = Field(default_factory=list)
+    amenities: list[str] = Field(default_factory=list)
     source: str = "mock"
-    offers: List[NormalizedHotelOffer] = Field(default_factory=list)
+    offers: list[NormalizedHotelOffer] = Field(default_factory=list)
 
 
 class TripadvisorContentData(BaseModel):
     location_id: str
     name: str
-    description: Optional[str] = None
-    rating: Optional[float] = None
+    description: str | None = None
+    rating: float | None = None
     num_reviews: int = 0
-    web_url: Optional[str] = None
-    photos: List[str] = Field(default_factory=list)
-    reviews: List[Dict[str, Any]] = Field(default_factory=list)
+    web_url: str | None = None
+    photos: list[str] = Field(default_factory=list)
+    reviews: list[dict[str, Any]] = Field(default_factory=list)
     source: str = "tripadvisor"
 
 
@@ -71,10 +72,10 @@ class HotelAggregatedOffersResponse(BaseModel):
     rooms: int = 1
     currency: str = "USD"
     source: Literal["mock", "live", "mixed"] = "mock"
-    active_providers: List[str] = Field(default_factory=list)
-    offers: List[NormalizedHotelOffer] = Field(default_factory=list)
-    tripadvisor_content: Optional[TripadvisorContentData] = None
-    errors: List[ProviderErrorItem] = Field(default_factory=list)
+    active_providers: list[str] = Field(default_factory=list)
+    offers: list[NormalizedHotelOffer] = Field(default_factory=list)
+    tripadvisor_content: TripadvisorContentData | None = None
+    errors: list[ProviderErrorItem] = Field(default_factory=list)
 
 
 class RedirectResponseSchema(BaseModel):
@@ -104,7 +105,6 @@ class NormalizedFlightOffer(BaseModel):
     currency: str = "USD"
     is_cheapest: bool = False
     link_type: Literal["deep_link", "affiliate", "search"] = "search"
-    deep_link: Optional[str] = None
+    deep_link: str | None = None
     redirect_endpoint: str = ""
     source: str = "mock"
-

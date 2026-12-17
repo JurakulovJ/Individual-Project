@@ -1,6 +1,6 @@
 import asyncio
 from datetime import datetime
-from typing import Dict, List, Optional
+
 from app.adapters.agoda_adapter import AgodaAdapter
 from app.adapters.base import (
     FlightProvider,
@@ -18,10 +18,8 @@ from app.adapters.lufthansa_adapter import (
 from app.adapters.mock_provider import MockAdapter, mock_adapter
 from app.adapters.tripadvisor_adapter import TripadvisorContentAdapter
 from app.adapters.tripcom_adapter import TripComAdapter
-from app.core.config import settings
 from app.schemas.providers import (
     HotelAggregatedOffersResponse,
-    NormalizedFlightOffer,
     NormalizedHotelOffer,
     ProviderErrorItem,
     RedirectResponseSchema,
@@ -29,7 +27,7 @@ from app.schemas.providers import (
 from app.services.deeplinks import normalize_to_iso_date
 
 
-def _compute_nights(check_in: Optional[str], check_out: Optional[str]) -> int:
+def _compute_nights(check_in: str | None, check_out: str | None) -> int:
     try:
         ci = datetime.strptime(normalize_to_iso_date(check_in, "2026-11-12"), "%Y-%m-%d")
         co = datetime.strptime(normalize_to_iso_date(check_out, "2026-11-19"), "%Y-%m-%d")
@@ -49,17 +47,17 @@ class ProviderRegistry:
 
     def __init__(
         self,
-        hotel_providers: Optional[List[HotelProvider]] = None,
-        flight_providers: Optional[List[FlightProvider]] = None,
-        tripadvisor_adapter: Optional[TripadvisorContentAdapter] = None,
-        fallback_mock: Optional[MockAdapter] = None,
+        hotel_providers: list[HotelProvider] | None = None,
+        flight_providers: list[FlightProvider] | None = None,
+        tripadvisor_adapter: TripadvisorContentAdapter | None = None,
+        fallback_mock: MockAdapter | None = None,
     ) -> None:
-        self._hotel_providers: List[HotelProvider] = hotel_providers or [
+        self._hotel_providers: list[HotelProvider] = hotel_providers or [
             BookingDemandAdapter(),
             AgodaAdapter(),
             TripComAdapter(),
         ]
-        self._flight_providers: List[FlightProvider] = flight_providers or [
+        self._flight_providers: list[FlightProvider] = flight_providers or [
             LufthansaGroupAdapter(),
             TurkishAirlinesNDCAdapter(),
             TransaviaAdapter(),
@@ -67,29 +65,29 @@ class ProviderRegistry:
         self.tripadvisor = tripadvisor_adapter or TripadvisorContentAdapter()
         self.mock = fallback_mock or mock_adapter
 
-    def get_hotel_provider_map(self) -> Dict[str, HotelProvider]:
+    def get_hotel_provider_map(self) -> dict[str, HotelProvider]:
         return {p.provider_name: p for p in self._hotel_providers}
 
-    def get_flight_provider_map(self) -> Dict[str, FlightProvider]:
+    def get_flight_provider_map(self) -> dict[str, FlightProvider]:
         return {p.provider_name: p for p in self._flight_providers}
 
-    def get_active_hotel_providers(self) -> List[HotelProvider]:
+    def get_active_hotel_providers(self) -> list[HotelProvider]:
         return [p for p in self._hotel_providers if p.is_enabled()]
 
-    def get_active_flight_providers(self) -> List[FlightProvider]:
+    def get_active_flight_providers(self) -> list[FlightProvider]:
         return [p for p in self._flight_providers if p.is_enabled()]
 
     async def aggregate_hotel_offers(
         self,
         hotel_id: str,
-        check_in: Optional[str] = None,
-        check_out: Optional[str] = None,
+        check_in: str | None = None,
+        check_out: str | None = None,
         adults: int = 2,
         rooms: int = 1,
         currency: str = "USD",
-        hotel_name: Optional[str] = None,
-        city: Optional[str] = None,
-        base_total_price: Optional[float] = None,
+        hotel_name: str | None = None,
+        city: str | None = None,
+        base_total_price: float | None = None,
     ) -> HotelAggregatedOffersResponse:
         ci = normalize_to_iso_date(check_in, "2026-11-12")
         co = normalize_to_iso_date(check_out, "2026-11-19")
@@ -99,8 +97,8 @@ class ProviderRegistry:
         resolved_city = city or "Tashkent"
 
         active_live = self.get_active_hotel_providers()
-        errors: List[ProviderErrorItem] = []
-        collected_offers: List[NormalizedHotelOffer] = []
+        errors: list[ProviderErrorItem] = []
+        collected_offers: list[NormalizedHotelOffer] = []
 
         if active_live:
             tasks = [
@@ -117,7 +115,7 @@ class ProviderRegistry:
                 for prov in active_live
             ]
             results = await asyncio.gather(*tasks, return_exceptions=True)
-            for prov, res in zip(active_live, results):
+            for prov, res in zip(active_live, results, strict=True):
                 if isinstance(res, RateLimitException):
                     errors.append(
                         ProviderErrorItem(
@@ -221,13 +219,13 @@ class ProviderRegistry:
         self,
         hotel_id: str,
         provider: str,
-        check_in: Optional[str] = None,
-        check_out: Optional[str] = None,
+        check_in: str | None = None,
+        check_out: str | None = None,
         adults: int = 2,
         rooms: int = 1,
-        hotel_name: Optional[str] = None,
-        city: Optional[str] = None,
-        deep_link: Optional[str] = None,
+        hotel_name: str | None = None,
+        city: str | None = None,
+        deep_link: str | None = None,
     ) -> RedirectResponseSchema:
         p_norm = (provider or "booking").strip().lower()
         if "booking" in p_norm:
@@ -266,15 +264,15 @@ class ProviderRegistry:
     async def resolve_flight_redirect(
         self,
         flight_id: str,
-        provider: Optional[str] = None,
+        provider: str | None = None,
         origin: str = "TAS",
         destination: str = "IST",
         departure_date: str = "2026-11-19",
-        return_date: Optional[str] = None,
+        return_date: str | None = None,
         adults: int = 1,
         cabin_class: str = "economy",
         carrier_code: str = "LH",
-        deep_link: Optional[str] = None,
+        deep_link: str | None = None,
     ) -> RedirectResponseSchema:
         p_norm = (provider or "").strip().lower()
         f_map = self.get_flight_provider_map()
@@ -303,4 +301,3 @@ class ProviderRegistry:
 
 
 provider_registry = ProviderRegistry()
-

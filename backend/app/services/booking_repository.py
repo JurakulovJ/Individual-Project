@@ -1,25 +1,25 @@
 import uuid
 from datetime import datetime
-from typing import List, Optional, Dict, Any
+
 from app.schemas.booking import (
-    HotelItem,
-    HotelCoordinates,
-    HotelFilterFacets,
-    HotelSearchResponse,
+    CancellationWindowMetrics,
+    DashboardSummaryResponse,
+    FinancialInfoSection,
     FlightItem,
     FlightLegInfo,
-    FlightTariffItem,
-    FlightSortSummary,
     FlightSearchResponse,
-    TransferItem,
-    TransferSearchResponse,
+    FlightSortSummary,
+    FlightTariffItem,
+    HotelCoordinates,
+    HotelFilterFacets,
+    HotelItem,
+    HotelSearchResponse,
     OrderCreateRequest,
     OrderRecord,
-    DashboardSummaryResponse,
     OrderStatusSection,
     PaymentInfoMetrics,
-    CancellationWindowMetrics,
-    FinancialInfoSection,
+    TransferItem,
+    TransferSearchResponse,
 )
 
 
@@ -31,16 +31,16 @@ class BookingInventoryRepository:
     """
 
     def __init__(self) -> None:
-        self._hotels: List[HotelItem] = self._seed_hotels()
-        self._flights: List[FlightItem] = self._seed_flights()
-        self._transfers: List[TransferItem] = self._seed_transfers()
-        self._orders: List[OrderRecord] = []
+        self._hotels: list[HotelItem] = self._seed_hotels()
+        self._flights: list[FlightItem] = self._seed_flights()
+        self._transfers: list[TransferItem] = self._seed_transfers()
+        self._orders: list[OrderRecord] = []
         self._base_loyalty_points: int = 4
 
     # -------------------------------------------------------------------------
     # SEED DATA: HOTELS (New York, Barcelona, London, Dubai, Tokyo, Paris, etc.)
     # -------------------------------------------------------------------------
-    def _seed_hotels(self) -> List[HotelItem]:
+    def _seed_hotels(self) -> list[HotelItem]:
         return [
             HotelItem(
                 id="knickerbocker-nyc",
@@ -374,7 +374,7 @@ class BookingInventoryRepository:
     # -------------------------------------------------------------------------
     # SEED DATA: FLIGHTS (Ryanair, Air Europa, British Airways, Uzbekistan Airways, Turkish)
     # -------------------------------------------------------------------------
-    def _seed_flights(self) -> List[FlightItem]:
+    def _seed_flights(self) -> list[FlightItem]:
         return [
             FlightItem(
                 id="flight-ryanair-1",
@@ -731,7 +731,7 @@ class BookingInventoryRepository:
     # -------------------------------------------------------------------------
     # SEED DATA: TRANSFERS
     # -------------------------------------------------------------------------
-    def _seed_transfers(self) -> List[TransferItem]:
+    def _seed_transfers(self) -> list[TransferItem]:
         return [
             TransferItem(
                 id="tr-1",
@@ -791,13 +791,13 @@ class BookingInventoryRepository:
     # -------------------------------------------------------------------------
     def search_hotels(
         self,
-        destination: Optional[str] = None,
-        stars: Optional[List[int]] = None,
-        meal_plans: Optional[List[str]] = None,
-        free_cancellation: Optional[bool] = None,
-        hotel_name: Optional[str] = None,
+        destination: str | None = None,
+        stars: list[int] | None = None,
+        meal_plans: list[str] | None = None,
+        free_cancellation: bool | None = None,
+        hotel_name: str | None = None,
         sort_by: str = "popular",
-        bbox: Optional[str] = None,
+        bbox: str | None = None,
     ) -> HotelSearchResponse:
         # 1. Filter by destination city if specified and matches a known city
         pool = list(self._hotels)
@@ -806,7 +806,8 @@ class BookingInventoryRepository:
         if destination and destination.strip():
             q = destination.strip().lower()
             matched_city = [
-                h for h in pool
+                h
+                for h in pool
                 if h.city.lower() in q or h.city_en.lower() in q or q in h.city.lower() or q in h.name.lower()
             ]
             if matched_city:
@@ -849,10 +850,7 @@ class BookingInventoryRepository:
 
         if hotel_name and hotel_name.strip():
             q_name = hotel_name.strip().lower()
-            filtered = [
-                h for h in filtered
-                if q_name in h.name.lower() or q_name in h.address.lower()
-            ]
+            filtered = [h for h in filtered if q_name in h.name.lower() or q_name in h.address.lower()]
 
         if bbox and bbox.strip():
             # Optional bounding box filter "xMin,yMin,xMax,yMax"
@@ -861,8 +859,7 @@ class BookingInventoryRepository:
                 if len(parts) == 4:
                     xmin, ymin, xmax, ymax = parts
                     filtered = [
-                        h for h in filtered
-                        if xmin <= h.coordinates.x <= xmax and ymin <= h.coordinates.y <= ymax
+                        h for h in filtered if xmin <= h.coordinates.x <= xmax and ymin <= h.coordinates.y <= ymax
                     ]
             except Exception:
                 pass
@@ -891,9 +888,9 @@ class BookingInventoryRepository:
     # -------------------------------------------------------------------------
     def search_flights(
         self,
-        origin: Optional[str] = None,
-        destination: Optional[str] = None,
-        airline: Optional[str] = None,
+        origin: str | None = None,
+        destination: str | None = None,
+        airline: str | None = None,
         stops: str = "all",
         baggage_included: bool = False,
         outbound_dep_max: int = 1435,
@@ -907,7 +904,8 @@ class BookingInventoryRepository:
         # Airline filter
         if airline and airline not in ("Все авиакомпании", "all", ""):
             filtered = [
-                f for f in filtered
+                f
+                for f in filtered
                 if airline.lower() in f.airline_name.lower() or airline.lower() in f.validating_carrier.lower()
             ]
 
@@ -919,14 +917,12 @@ class BookingInventoryRepository:
 
         # Baggage filter
         if baggage_included:
-            filtered = [
-                f for f in filtered
-                if f.baggage_included or any(t.baggage_included for t in f.tariffs)
-            ]
+            filtered = [f for f in filtered if f.baggage_included or any(t.baggage_included for t in f.tariffs)]
 
         # Time range sliders
         filtered = [
-            f for f in filtered
+            f
+            for f in filtered
             if f.outbound_leg.dep_minutes <= outbound_dep_max
             and f.outbound_leg.arr_minutes <= outbound_arr_max
             and f.return_leg.dep_minutes <= return_dep_max
@@ -964,8 +960,8 @@ class BookingInventoryRepository:
     # -------------------------------------------------------------------------
     def search_transfers(
         self,
-        pickup_location: Optional[str] = None,
-        dropoff_location: Optional[str] = None,
+        pickup_location: str | None = None,
+        dropoff_location: str | None = None,
         passengers: int = 2,
     ) -> TransferSearchResponse:
         items = [t for t in self._transfers if t.capacity >= passengers]
@@ -1002,7 +998,7 @@ class BookingInventoryRepository:
         self._orders.insert(0, record)
         return record
 
-    def get_orders(self) -> List[OrderRecord]:
+    def get_orders(self) -> list[OrderRecord]:
         return list(self._orders)
 
     def get_dashboard_summary(self) -> DashboardSummaryResponse:
@@ -1058,4 +1054,3 @@ class BookingInventoryRepository:
 
 
 booking_repo = BookingInventoryRepository()
-

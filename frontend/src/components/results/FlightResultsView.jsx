@@ -75,12 +75,8 @@ export default function FlightResultsView({
   const [expandedTariffPopover, setExpandedTariffPopover] = useState(null);
   const [visibleCount, setVisibleCount] = useState(20);
 
-  const origShort =
-    (searchParams.flightOrigin || 'Барселона').split(',')[0].trim() ||
-    'Барселона';
-  const destShort =
-    (searchParams.flightDestination || 'Лондон').split(',')[0].trim() ||
-    'Лондон';
+  const origShort = (searchParams.flightOrigin || 'Барселона').split(',')[0].trim() || 'Барселона';
+  const destShort = (searchParams.flightDestination || 'Лондон').split(',')[0].trim() || 'Лондон';
 
   const formatMinutesToTime = (mins) => {
     const h = Math.floor(mins / 60)
@@ -203,20 +199,15 @@ export default function FlightResultsView({
                 <button
                   key={r.id}
                   type="button"
-                  onClick={() =>
-                    setSearchParams({ ...searchParams, flightTripType: r.id })
-                  }
+                  onClick={() => setSearchParams({ ...searchParams, flightTripType: r.id })}
                   className="flex items-center gap-2 text-[13px] text-[#111827]"
                 >
                   <span
-                    className={`w-4 h-4 rounded-full flex items-center justify-center border ${isSelected
-                      ? 'border-[#F5C400] bg-[#F5C400]'
-                      : 'border-gray-300 bg-white'
-                      }`}
+                    className={`w-4 h-4 rounded-full flex items-center justify-center border ${
+                      isSelected ? 'border-[#F5C400] bg-[#F5C400]' : 'border-gray-300 bg-white'
+                    }`}
                   >
-                    {isSelected && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#111827]" />
-                    )}
+                    {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-[#111827]" />}
                   </span>
                   <span>{r.label}</span>
                 </button>
@@ -228,9 +219,7 @@ export default function FlightResultsView({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
             <div className="lg:col-span-6 relative grid grid-cols-2 h-[48px] rounded-xl border border-[#D1D5DB] bg-white divide-x divide-[#E5E7EB]">
               <div className="px-3.5 py-1 flex flex-col justify-center">
-                <span className="text-[10px] text-[#6B7280] leading-tight">
-                  Откуда
-                </span>
+                <span className="text-[10px] text-[#6B7280] leading-tight">Откуда</span>
                 <input
                   type="text"
                   value={searchParams.flightOrigin || 'Барселона, Испания'}
@@ -253,14 +242,10 @@ export default function FlightResultsView({
               </button>
 
               <div className="px-4 py-1 flex flex-col justify-center">
-                <span className="text-[10px] text-[#6B7280] leading-tight">
-                  Куда
-                </span>
+                <span className="text-[10px] text-[#6B7280] leading-tight">Куда</span>
                 <input
                   type="text"
-                  value={
-                    searchParams.flightDestination || 'Лондон, Великобритания'
-                  }
+                  value={searchParams.flightDestination || 'Лондон, Великобритания'}
                   onChange={(e) =>
                     setSearchParams({
                       ...searchParams,
@@ -272,21 +257,17 @@ export default function FlightResultsView({
               </div>
             </div>
 
-            <div
-              className="lg:col-span-3 relative"
-              data-datepicker-trigger="true"
-            >
+            <div className="lg:col-span-3 relative" data-datepicker-trigger="true">
               <div className="grid grid-cols-2 h-[48px] rounded-xl border border-[#D1D5DB] bg-white divide-x divide-[#E5E7EB]">
                 <div
                   onClick={() => setActiveDatePicker('dep')}
-                  className={`px-3 py-1 flex flex-col justify-center cursor-pointer transition-all rounded-l-xl ${activeDatePicker === 'dep'
-                    ? 'border border-[#F6D04D] ring-2 ring-[#F6D04D]/40 bg-[#FFFDF5] z-10'
-                    : 'hover:bg-gray-50'
-                    }`}
+                  className={`px-3 py-1 flex flex-col justify-center cursor-pointer transition-all rounded-l-xl ${
+                    activeDatePicker === 'dep'
+                      ? 'border border-[#F6D04D] ring-2 ring-[#F6D04D]/40 bg-[#FFFDF5] z-10'
+                      : 'hover:bg-gray-50'
+                  }`}
                 >
-                  <span className="text-[10px] text-[#6B7280] leading-tight">
-                    Туда
-                  </span>
+                  <span className="text-[10px] text-[#6B7280] leading-tight">Туда</span>
                   <input
                     type="text"
                     readOnly
@@ -297,14 +278,13 @@ export default function FlightResultsView({
                 </div>
                 <div
                   onClick={() => setActiveDatePicker('ret')}
-                  className={`px-3 py-1 flex flex-col justify-center cursor-pointer transition-all rounded-r-xl ${activeDatePicker === 'ret'
-                    ? 'border border-[#F6D04D] ring-2 ring-[#F6D04D]/40 bg-[#FFFDF5] z-10'
-                    : 'hover:bg-gray-50'
-                    }`}
+                  className={`px-3 py-1 flex flex-col justify-center cursor-pointer transition-all rounded-r-xl ${
+                    activeDatePicker === 'ret'
+                      ? 'border border-[#F6D04D] ring-2 ring-[#F6D04D]/40 bg-[#FFFDF5] z-10'
+                      : 'hover:bg-gray-50'
+                  }`}
                 >
-                  <span className="text-[10px] text-[#6B7280] leading-tight">
-                    Обратно
-                  </span>
+                  <span className="text-[10px] text-[#6B7280] leading-tight">Обратно</span>
                   <input
                     type="text"
                     readOnly
@@ -321,9 +301,7 @@ export default function FlightResultsView({
                   activeField={activeDatePicker === 'ret' ? 'end' : 'start'}
                   initialStartIso={searchParams.flightDepIso || '2026-11-19'}
                   initialEndIso={searchParams.flightRetIso || '2026-11-20'}
-                  onSwitchField={(nextField) =>
-                    setActiveDatePicker(nextField === 'end' ? 'ret' : 'dep')
-                  }
+                  onSwitchField={(nextField) => setActiveDatePicker(nextField === 'end' ? 'ret' : 'dep')}
                   onSelectCheckIn={(depStr, depIso) => {
                     setSearchParams((prev) => ({
                       ...prev,
@@ -345,9 +323,7 @@ export default function FlightResultsView({
 
             <div className="lg:col-span-3 h-[48px] px-3.5 py-1 rounded-xl border border-[#D1D5DB] bg-white flex items-center justify-between">
               <div>
-                <span className="text-[10px] text-[#6B7280] block leading-tight">
-                  Пассажиры
-                </span>
+                <span className="text-[10px] text-[#6B7280] block leading-tight">Пассажиры</span>
                 <span className="text-[13px] text-[#111827] leading-tight">
                   {searchParams.flightPassengers} взрослый
                 </span>
@@ -365,14 +341,10 @@ export default function FlightResultsView({
                   <button
                     key={cabin}
                     type="button"
-                    onClick={() =>
-                      setSearchParams({ ...searchParams, cabinClass: cabin })
-                    }
+                    onClick={() => setSearchParams({ ...searchParams, cabinClass: cabin })}
                     className="relative h-full text-[13px] text-[#111827] hover:bg-gray-50 flex items-center justify-center"
                   >
-                    <span className={active ? 'font-medium' : 'font-normal'}>
-                      {cabin}
-                    </span>
+                    <span className={active ? 'font-medium' : 'font-normal'}>{cabin}</span>
                     {active && (
                       <span className="absolute bottom-1 left-4 right-4 h-[3px] bg-[#F5C400] rounded-full" />
                     )}
@@ -382,14 +354,10 @@ export default function FlightResultsView({
             </div>
 
             <div className="lg:col-span-3 h-[46px] px-3.5 py-1 rounded-xl border border-[#D1D5DB] bg-white flex flex-col justify-center">
-              <span className="text-[10px] text-[#6B7280] leading-tight">
-                Авиакомпания
-              </span>
+              <span className="text-[10px] text-[#6B7280] leading-tight">Авиакомпания</span>
               <select
                 value={searchParams.airline}
-                onChange={(e) =>
-                  setSearchParams({ ...searchParams, airline: e.target.value })
-                }
+                onChange={(e) => setSearchParams({ ...searchParams, airline: e.target.value })}
                 className="w-full text-[13px] text-[#111827] bg-transparent focus:outline-none"
               >
                 {AIRLINES.map((air) => (
@@ -420,9 +388,7 @@ export default function FlightResultsView({
       <div className="max-w-[1220px] mx-auto px-4 pt-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Mobile/Tablet Filters Drawer Toggle (<1024px) */}
         <div className="lg:hidden flex items-center justify-between bg-white rounded-xl p-3 shadow-xs border border-gray-200">
-          <span className="text-xs font-semibold text-[#111827]">
-            Найдено вариантов: {flights.length}
-          </span>
+          <span className="text-xs font-semibold text-[#111827]">Найдено вариантов: {flights.length}</span>
           <button
             type="button"
             onClick={() => setMobileFiltersOpen(!mobileFiltersOpen)}
@@ -433,16 +399,11 @@ export default function FlightResultsView({
         </div>
 
         {/* LEFT SIDEBAR FILTERS (3 COLS) */}
-        <aside
-          className={`${mobileFiltersOpen ? 'block' : 'hidden'
-            } lg:block lg:col-span-3 space-y-3`}
-        >
+        <aside className={`${mobileFiltersOpen ? 'block' : 'hidden'} lg:block lg:col-span-3 space-y-3`}>
           {/* Card 1: Пересадки */}
           <div className="bg-white rounded-xl p-4 shadow-sm border border-gray-100 space-y-3">
             <div className="flex items-center justify-between">
-              <h4 className="text-[14px] font-bold text-[#111827]">
-                Пересадки
-              </h4>
+              <h4 className="text-[14px] font-bold text-[#111827]">Пересадки</h4>
               <ChevronUp className="w-4 h-4 text-gray-400" />
             </div>
 
@@ -461,14 +422,11 @@ export default function FlightResultsView({
                     className="w-full flex items-center gap-2.5 text-left"
                   >
                     <span
-                      className={`w-4 h-4 rounded-full flex items-center justify-center border ${selected
-                        ? 'border-[#F5C400] bg-[#F5C400]'
-                        : 'border-gray-300 bg-white'
-                        }`}
+                      className={`w-4 h-4 rounded-full flex items-center justify-center border ${
+                        selected ? 'border-[#F5C400] bg-[#F5C400]' : 'border-gray-300 bg-white'
+                      }`}
                     >
-                      {selected && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#111827]" />
-                      )}
+                      {selected && <span className="w-1.5 h-1.5 rounded-full bg-[#111827]" />}
                     </span>
                     <span>{opt.label}</span>
                   </button>
@@ -477,18 +435,18 @@ export default function FlightResultsView({
             </div>
 
             <div className="pt-2 border-t border-gray-100 flex items-center justify-between">
-              <span className="text-[12px] text-[#6B7280]">
-                Без смены аэропорта
-              </span>
+              <span className="text-[12px] text-[#6B7280]">Без смены аэропорта</span>
               <button
                 type="button"
                 onClick={() => setNoAirportChange(!noAirportChange)}
-                className={`w-9 h-5 rounded-full transition-colors p-0.5 ${noAirportChange ? 'bg-[#F5C400]' : 'bg-gray-300'
-                  }`}
+                className={`w-9 h-5 rounded-full transition-colors p-0.5 ${
+                  noAirportChange ? 'bg-[#F5C400]' : 'bg-gray-300'
+                }`}
               >
                 <div
-                  className={`w-4 h-4 rounded-full bg-white shadow transition-transform ${noAirportChange ? 'translate-x-4' : 'translate-x-0'
-                    }`}
+                  className={`w-4 h-4 rounded-full bg-white shadow transition-transform ${
+                    noAirportChange ? 'translate-x-4' : 'translate-x-0'
+                  }`}
                 />
               </button>
             </div>
@@ -650,16 +608,13 @@ export default function FlightResultsView({
                   className="relative py-3 px-4 text-center hover:bg-gray-50 transition-colors"
                 >
                   <div
-                    className={`text-[14px] ${isActive
-                      ? 'font-bold text-[#111827]'
-                      : 'font-semibold text-[#374151]'
-                      }`}
+                    className={`text-[14px] ${
+                      isActive ? 'font-bold text-[#111827]' : 'font-semibold text-[#374151]'
+                    }`}
                   >
                     {tab.title}
                   </div>
-                  <div className="text-[11px] text-[#6B7280] mt-0.5">
-                    {tab.sub}
-                  </div>
+                  <div className="text-[11px] text-[#6B7280] mt-0.5">{tab.sub}</div>
                   {isActive && (
                     <span className="absolute bottom-0 left-6 right-6 h-[3px] bg-[#F5C400] rounded-t-full" />
                   )}
@@ -687,9 +642,7 @@ export default function FlightResultsView({
             </div>
           ) : flightError ? (
             <div className="bg-white rounded-2xl p-8 text-center border border-red-200 space-y-3">
-              <div className="text-base font-bold text-[#111827]">
-                {flightError}
-              </div>
+              <div className="text-base font-bold text-[#111827]">{flightError}</div>
               <button
                 type="button"
                 onClick={fetchFlightResults}
@@ -700,9 +653,7 @@ export default function FlightResultsView({
             </div>
           ) : flights.length === 0 ? (
             <div className="bg-white rounded-2xl p-8 text-center border border-gray-200 space-y-2">
-              <div className="text-base font-bold text-[#111827]">
-                Рейсы по заданным фильтрам не найдены
-              </div>
+              <div className="text-base font-bold text-[#111827]">Рейсы по заданным фильтрам не найдены</div>
               <p className="text-xs text-[#6B7280]">
                 Попробуйте расширить диапазон времени вылета или отключить фильтр «Багаж включен».
               </p>
@@ -726,8 +677,7 @@ export default function FlightResultsView({
               <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-[13px] text-[#4B5563]">
                 <div className="flex flex-wrap items-center gap-2">
                   <span>
-                    Найдено вариантов перелёта:{' '}
-                    <strong className="text-[#111827]">{flights.length}</strong>
+                    Найдено вариантов перелёта: <strong className="text-[#111827]">{flights.length}</strong>
                   </span>
                   {providerSource === 'mock' && (
                     <span className="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-semibold">
@@ -741,8 +691,7 @@ export default function FlightResultsView({
               </div>
 
               {flights.slice(0, visibleCount).map((flight) => {
-                const activeTariffId =
-                  selectedTariffs[flight.id] || flight.tariffs[0]?.id;
+                const activeTariffId = selectedTariffs[flight.id] || flight.tariffs[0]?.id;
                 const isDetailsOpen = expandedFlightDetails[flight.id];
                 const out = flight.outbound_leg;
                 const ret = flight.return_leg;
@@ -759,9 +708,7 @@ export default function FlightResultsView({
                           style={{ backgroundColor: flight.airline_logo_bg }}
                           className="w-5 h-5 rounded flex items-center justify-center text-[10px] font-bold text-[#F6D04D]"
                         >
-                          {flight.carrier_symbol === 'harp'
-                            ? '🦅'
-                            : flight.airline_logo_text}
+                          {flight.carrier_symbol === 'harp' ? '🦅' : flight.airline_logo_text}
                         </div>
                         <span className="text-[13px] font-semibold tracking-tight">
                           {flight.validating_carrier}
@@ -782,9 +729,7 @@ export default function FlightResultsView({
                         <div className="flex items-start justify-between gap-2">
                           <div>
                             <div className="text-[17px] font-bold text-[#111827]">
-                              Туда{' '}
-                              <span className="text-gray-300 mx-0.5">·</span>{' '}
-                              {out.date_label}
+                              Туда <span className="text-gray-300 mx-0.5">·</span> {out.date_label}
                             </div>
                             <p className="text-[12px] text-[#6B7280] mt-0.5 leading-snug">
                               {out.route_subtext}
@@ -795,8 +740,7 @@ export default function FlightResultsView({
                             style={{ backgroundColor: flight.airline_logo_bg }}
                             className="w-10 h-10 rounded-xl flex items-center justify-center text-white font-black text-sm shrink-0 shadow-sm overflow-hidden"
                           >
-                            {flight.airline_logo_url &&
-                              !brokenLogos[`out-${flight.id}`] ? (
+                            {flight.airline_logo_url && !brokenLogos[`out-${flight.id}`] ? (
                               <img
                                 src={flight.airline_logo_url}
                                 alt={flight.validating_carrier}
@@ -811,9 +755,7 @@ export default function FlightResultsView({
                             ) : flight.carrier_symbol === 'harp' ? (
                               <span className="text-[#F6D04D] text-lg">🪉</span>
                             ) : (
-                              <span className="italic font-serif text-lg">
-                                {flight.airline_logo_text}
-                              </span>
+                              <span className="italic font-serif text-lg">{flight.airline_logo_text}</span>
                             )}
                           </div>
                         </div>
@@ -825,22 +767,16 @@ export default function FlightResultsView({
                             </span>
                             <div>
                               <div className="text-[14px] text-[#111827]">
-                                <span className="font-bold">
-                                  {out.departure_time}
-                                </span>
+                                <span className="font-bold">{out.departure_time}</span>
                                 <span className="text-gray-400 mx-1">—</span>
-                                <span className="text-[#4B5563]">
-                                  {out.arrival_time}
-                                </span>
+                                <span className="text-[#4B5563]">{out.arrival_time}</span>
                                 {out.next_day && (
                                   <span className="ml-1 px-1 py-0.2 rounded bg-white text-[10px] font-bold text-gray-600 border border-gray-200">
                                     {out.next_day}
                                   </span>
                                 )}
                               </div>
-                              <div className="text-[11px] text-[#6B7280] mt-0.5">
-                                {out.duration_label}
-                              </div>
+                              <div className="text-[11px] text-[#6B7280] mt-0.5">{out.duration_label}</div>
                             </div>
                           </div>
 
@@ -855,9 +791,7 @@ export default function FlightResultsView({
                               )}
                             </div>
                             {out.stops_subtext && (
-                              <div className="text-[11px] text-[#6B7280]">
-                                {out.stops_subtext}
-                              </div>
+                              <div className="text-[11px] text-[#6B7280]">{out.stops_subtext}</div>
                             )}
                           </div>
 
@@ -876,8 +810,9 @@ export default function FlightResultsView({
                               className="w-7 h-7 rounded-lg bg-[#F6D04D] hover:bg-[#F5C400] flex items-center justify-center text-[#111827]"
                             >
                               <ChevronDown
-                                className={`w-4 h-4 transition-transform ${isDetailsOpen ? 'rotate-180' : ''
-                                  }`}
+                                className={`w-4 h-4 transition-transform ${
+                                  isDetailsOpen ? 'rotate-180' : ''
+                                }`}
                               />
                             </button>
                           </div>
@@ -889,9 +824,7 @@ export default function FlightResultsView({
                         <div className="flex items-start justify-between gap-2">
                           <div>
                             <div className="text-[17px] font-bold text-[#111827]">
-                              Обратно{' '}
-                              <span className="text-gray-300 mx-0.5">·</span>{' '}
-                              {ret.date_label}
+                              Обратно <span className="text-gray-300 mx-0.5">·</span> {ret.date_label}
                             </div>
                             <p className="text-[12px] text-[#6B7280] mt-0.5 leading-snug">
                               {ret.route_subtext}
@@ -902,8 +835,7 @@ export default function FlightResultsView({
                             style={{ backgroundColor: flight.airline_logo_bg }}
                             className="w-10 h-10 rounded-xl flex items-center justify-center text-white font-black text-sm shrink-0 shadow-sm overflow-hidden"
                           >
-                            {flight.airline_logo_url &&
-                              !brokenLogos[`out-${flight.id}`] ? (
+                            {flight.airline_logo_url && !brokenLogos[`out-${flight.id}`] ? (
                               <img
                                 src={flight.airline_logo_url}
                                 alt={flight.validating_carrier}
@@ -918,9 +850,7 @@ export default function FlightResultsView({
                             ) : flight.carrier_symbol === 'harp' ? (
                               <span className="text-[#F6D04D] text-lg">🪉</span>
                             ) : (
-                              <span className="italic font-serif text-lg">
-                                {flight.airline_logo_text}
-                              </span>
+                              <span className="italic font-serif text-lg">{flight.airline_logo_text}</span>
                             )}
                           </div>
                         </div>
@@ -932,22 +862,16 @@ export default function FlightResultsView({
                             </span>
                             <div>
                               <div className="text-[14px] text-[#111827]">
-                                <span className="font-bold">
-                                  {ret.departure_time}
-                                </span>
+                                <span className="font-bold">{ret.departure_time}</span>
                                 <span className="text-gray-400 mx-1">—</span>
-                                <span className="text-[#4B5563]">
-                                  {ret.arrival_time}
-                                </span>
+                                <span className="text-[#4B5563]">{ret.arrival_time}</span>
                                 {ret.next_day && (
                                   <span className="ml-1 px-1 py-0.2 rounded bg-white text-[10px] font-bold text-gray-600 border border-gray-200">
                                     {ret.next_day}
                                   </span>
                                 )}
                               </div>
-                              <div className="text-[11px] text-[#6B7280] mt-0.5">
-                                {ret.duration_label}
-                              </div>
+                              <div className="text-[11px] text-[#6B7280] mt-0.5">{ret.duration_label}</div>
                             </div>
                           </div>
 
@@ -962,9 +886,7 @@ export default function FlightResultsView({
                               )}
                             </div>
                             {ret.stops_subtext && (
-                              <div className="text-[11px] text-[#6B7280]">
-                                {ret.stops_subtext}
-                              </div>
+                              <div className="text-[11px] text-[#6B7280]">{ret.stops_subtext}</div>
                             )}
                           </div>
 
@@ -983,8 +905,9 @@ export default function FlightResultsView({
                               className="w-7 h-7 rounded-lg bg-[#F6D04D] hover:bg-[#F5C400] flex items-center justify-center text-[#111827]"
                             >
                               <ChevronDown
-                                className={`w-4 h-4 transition-transform ${isDetailsOpen ? 'rotate-180' : ''
-                                  }`}
+                                className={`w-4 h-4 transition-transform ${
+                                  isDetailsOpen ? 'rotate-180' : ''
+                                }`}
                               />
                             </button>
                           </div>
@@ -995,16 +918,12 @@ export default function FlightResultsView({
                     {isDetailsOpen && (
                       <div className="px-5 py-3 bg-gray-50 border-b border-gray-200 text-xs text-gray-600 flex flex-wrap items-center justify-between gap-2">
                         <div>
-                          <span className="font-semibold text-gray-900">
-                            Тип ВС:
-                          </span>{' '}
-                          Boeing 737-800 / Airbus A320 • Класс бронирования: Эконом (Y)
+                          <span className="font-semibold text-gray-900">Тип ВС:</span> Boeing 737-800 / Airbus
+                          A320 • Класс бронирования: Эконом (Y)
                         </div>
                         <div>
-                          <span className="font-semibold text-gray-900">
-                            Норма провоза ручной клади:
-                          </span>{' '}
-                          1 место (40×20×25 см) гарантированно в салоне
+                          <span className="font-semibold text-gray-900">Норма провоза ручной клади:</span> 1
+                          место (40×20×25 см) гарантированно в салоне
                         </div>
                       </div>
                     )}
@@ -1023,18 +942,18 @@ export default function FlightResultsView({
                                   [flight.id]: tariff.id,
                                 }))
                               }
-                              className={`w-[190px] rounded-xl p-3.5 cursor-pointer transition-all relative ${isTariffSelected
-                                ? 'bg-[#FDF9EE] border border-[#F6D04D]'
-                                : 'bg-[#F4F5F7] hover:bg-gray-200/70 border border-transparent'
-                                }`}
+                              className={`w-[190px] rounded-xl p-3.5 cursor-pointer transition-all relative ${
+                                isTariffSelected
+                                  ? 'bg-[#FDF9EE] border border-[#F6D04D]'
+                                  : 'bg-[#F4F5F7] hover:bg-gray-200/70 border border-transparent'
+                              }`}
                             >
                               <div className="flex items-center justify-between mb-3">
                                 <div className="flex items-center gap-1.5">
                                   <span
-                                    className={`relative text-xs ${tariff.baggage_included
-                                      ? 'text-[#16A34A]'
-                                      : 'text-gray-400'
-                                      }`}
+                                    className={`relative text-xs ${
+                                      tariff.baggage_included ? 'text-[#16A34A]' : 'text-gray-400'
+                                    }`}
                                   >
                                     <Luggage className="w-4 h-4" />
                                   </span>
@@ -1043,23 +962,11 @@ export default function FlightResultsView({
                                     <Briefcase className="w-4 h-4" />
                                   </span>
 
-                                  <span
-                                    className={
-                                      tariff.exchangeable
-                                        ? 'text-[#16A34A]'
-                                        : 'text-gray-400'
-                                    }
-                                  >
+                                  <span className={tariff.exchangeable ? 'text-[#16A34A]' : 'text-gray-400'}>
                                     <RefreshCw className="w-3.5 h-3.5" />
                                   </span>
 
-                                  <span
-                                    className={
-                                      tariff.refundable
-                                        ? 'text-[#16A34A]'
-                                        : 'text-gray-400'
-                                    }
-                                  >
+                                  <span className={tariff.refundable ? 'text-[#16A34A]' : 'text-gray-400'}>
                                     <Ban className="w-3.5 h-3.5" />
                                   </span>
                                 </div>
@@ -1069,9 +976,7 @@ export default function FlightResultsView({
                                   onClick={(e) => {
                                     e.stopPropagation();
                                     setExpandedTariffPopover(
-                                      expandedTariffPopover === tariff.id
-                                        ? null
-                                        : tariff.id
+                                      expandedTariffPopover === tariff.id ? null : tariff.id,
                                     );
                                   }}
                                   className="w-5 h-5 rounded bg-[#F6D04D] flex items-center justify-center text-[#111827]"
@@ -1080,9 +985,7 @@ export default function FlightResultsView({
                                 </button>
                               </div>
 
-                              <div className="text-[12px] text-[#6B7280]">
-                                {tariff.name}
-                              </div>
+                              <div className="text-[12px] text-[#6B7280]">{tariff.name}</div>
 
                               <div className="text-[11px] text-[#3B82F6] line-through mt-0.5">
                                 {tariff.old_price_label}
@@ -1109,10 +1012,7 @@ export default function FlightResultsView({
                               {expandedTariffPopover === tariff.id && (
                                 <div className="mt-2 pt-2 border-t border-gray-200 space-y-1 text-[11px] text-gray-700">
                                   {tariff.features.map((feat, idx) => (
-                                    <div
-                                      key={idx}
-                                      className="flex items-start gap-1"
-                                    >
+                                    <div key={idx} className="flex items-start gap-1">
                                       <Check className="w-3 h-3 text-emerald-600 shrink-0 mt-0.5" />
                                       <span>{feat}</span>
                                     </div>
@@ -1144,9 +1044,7 @@ export default function FlightResultsView({
                           type="button"
                           onClick={() => {
                             const chosen =
-                              flight.tariffs.find(
-                                (t) => t.id === activeTariffId
-                              ) || flight.tariffs[0];
+                              flight.tariffs.find((t) => t.id === activeTariffId) || flight.tariffs[0];
                             if (onOpenFlightDetail) {
                               onOpenFlightDetail(flight, chosen);
                             } else if (onSelectFlightTariff) {
@@ -1170,12 +1068,11 @@ export default function FlightResultsView({
                     onClick={() => setVisibleCount((prev) => prev + 20)}
                     className="w-full sm:w-auto min-w-[300px] px-6 py-3 rounded-xl bg-white hover:bg-[#FFFDF5] border-2 border-[#F6D04D] text-[#111827] text-[13px] font-bold shadow-sm transition-all"
                   >
-                    Показать ещё {Math.min(20, flights.length - visibleCount)}{' '}
-                    рейсов (осталось {flights.length - visibleCount})
+                    Показать ещё {Math.min(20, flights.length - visibleCount)} рейсов (осталось{' '}
+                    {flights.length - visibleCount})
                   </button>
                   <span className="text-[11px] text-[#6B7280]">
-                    Показано {Math.min(visibleCount, flights.length)} из{' '}
-                    {flights.length} доступных вариантов
+                    Показано {Math.min(visibleCount, flights.length)} из {flights.length} доступных вариантов
                   </span>
                 </div>
               )}

@@ -1,8 +1,8 @@
 import re
 from datetime import date, timedelta
-from typing import List
-from app.schemas.plan import TravelConstraints
+
 from app.adapters.mock_provider import mock_provider
+from app.schemas.plan import TravelConstraints
 
 
 def extract_constraints_from_prompt(prompt: str) -> TravelConstraints:
@@ -69,21 +69,32 @@ def extract_constraints_from_prompt(prompt: str) -> TravelConstraints:
     if any(
         w in p_lower
         for w in [
-            "luxury", "five star", "5 star", "5*", "5 зв", "4-5*", "премиум",
-            "vip", "люкс", "high end",
+            "luxury",
+            "five star",
+            "5 star",
+            "5*",
+            "5 зв",
+            "4-5*",
+            "премиум",
+            "vip",
+            "люкс",
+            "high end",
         ]
     ):
         budget_level = "luxury"
-    elif any(
-        w in p_lower
-        for w in ["moderate", "medium", "standard", "mid-range", "оптим", "средн"]
-    ):
+    elif any(w in p_lower for w in ["moderate", "medium", "standard", "mid-range", "оптим", "средн"]):
         budget_level = "moderate"
     elif any(
         w in p_lower
         for w in [
-            "cheap", "low cost", "low-cost", "affordable", "economical",
-            "эконом", "недорог", "бюджетн",
+            "cheap",
+            "low cost",
+            "low-cost",
+            "affordable",
+            "economical",
+            "эконом",
+            "недорог",
+            "бюджетн",
         ]
     ):
         budget_level = "budget"
@@ -102,7 +113,7 @@ def extract_constraints_from_prompt(prompt: str) -> TravelConstraints:
         trip_type = "solo"
 
     # 5. Interests Extraction
-    interests: List[str] = []
+    interests: list[str] = []
     interest_keywords = {
         "culture": ["culture", "heritage", "temple", "museum", "культур", "музе", "экскурс"],
         "food": ["food", "culinary", "dining", "breakfast", "завтрак", "питание", "ресторан", "bb", "ai"],
@@ -135,8 +146,18 @@ def extract_constraints_from_prompt(prompt: str) -> TravelConstraints:
     if month_match:
         month_name = month_match.group(1)
         months = [
-            "january", "february", "march", "april", "may", "june",
-            "july", "august", "september", "october", "november", "december",
+            "january",
+            "february",
+            "march",
+            "april",
+            "may",
+            "june",
+            "july",
+            "august",
+            "september",
+            "october",
+            "november",
+            "december",
         ]
         m_idx = months.index(month_name) + 1
         start_dt = date(2026, m_idx, 10)

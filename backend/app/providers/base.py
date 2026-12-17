@@ -1,6 +1,7 @@
 import time
 from abc import ABC, abstractmethod
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
+
 from app.schemas.booking import (
     FlightPlaceSuggestion,
     FlightSearchResponse,
@@ -16,9 +17,9 @@ class TTLCache:
 
     def __init__(self, default_ttl_seconds: int = 300) -> None:
         self.default_ttl = default_ttl_seconds
-        self._store: Dict[str, Tuple[float, Any]] = {}
+        self._store: dict[str, tuple[float, Any]] = {}
 
-    def get(self, key: str) -> Optional[Any]:
+    def get(self, key: str) -> Any | None:
         entry = self._store.get(key)
         if not entry:
             return None
@@ -28,26 +29,24 @@ class TTLCache:
             return None
         return val
 
-    def set(self, key: str, value: Any, ttl: Optional[int] = None) -> None:
+    def set(self, key: str, value: Any, ttl: int | None = None) -> None:
         exp = time.time() + (ttl if ttl is not None else self.default_ttl)
         self._store[key] = (exp, value)
 
 
 class BaseFlightProvider(ABC):
     @abstractmethod
-    async def autocomplete_places(
-        self, term: str, locale: str = "ru"
-    ) -> List[FlightPlaceSuggestion]:
+    async def autocomplete_places(self, term: str, locale: str = "ru") -> list[FlightPlaceSuggestion]:
         raise NotImplementedError
 
     @abstractmethod
     async def search_flights(
         self,
-        origin: Optional[str] = None,
-        destination: Optional[str] = None,
-        departure_date: Optional[str] = None,
-        return_date: Optional[str] = None,
-        airline: Optional[str] = None,
+        origin: str | None = None,
+        destination: str | None = None,
+        departure_date: str | None = None,
+        return_date: str | None = None,
+        airline: str | None = None,
         stops: str = "all",
         baggage_included: bool = False,
         outbound_dep_max: int = 1435,
@@ -61,25 +60,22 @@ class BaseFlightProvider(ABC):
 
 class BaseHotelProvider(ABC):
     @abstractmethod
-    async def search_locations(
-        self, query: str, locale: str = "ru"
-    ) -> List[HotelLocationSuggestion]:
+    async def search_locations(self, query: str, locale: str = "ru") -> list[HotelLocationSuggestion]:
         raise NotImplementedError
 
     @abstractmethod
     async def search_hotels(
         self,
-        destination: Optional[str] = None,
-        check_in: Optional[str] = None,
-        check_out: Optional[str] = None,
+        destination: str | None = None,
+        check_in: str | None = None,
+        check_out: str | None = None,
         guests: int = 2,
         rooms: int = 1,
-        stars: Optional[List[int]] = None,
-        meal_plans: Optional[List[str]] = None,
-        free_cancellation: Optional[bool] = None,
-        hotel_name: Optional[str] = None,
+        stars: list[int] | None = None,
+        meal_plans: list[str] | None = None,
+        free_cancellation: bool | None = None,
+        hotel_name: str | None = None,
         sort_by: str = "popular",
-        bbox: Optional[str] = None,
+        bbox: str | None = None,
     ) -> HotelSearchResponse:
         raise NotImplementedError
-

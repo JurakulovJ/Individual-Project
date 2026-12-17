@@ -19,11 +19,7 @@ import {
   Utensils,
   MapPin,
 } from 'lucide-react';
-import {
-  extractConstraints,
-  generateItinerary,
-  quickGenerateItinerary,
-} from '../../services/api';
+import { extractConstraints, generateItinerary, quickGenerateItinerary } from '../../services/api';
 
 const SUGGESTED_PROMPTS = [
   {
@@ -116,10 +112,7 @@ export default function AITourBuilderPage({
         throw new Error('Не удалось сформировать варианты тура.');
       }
 
-      const destCity =
-        generated?.destination ||
-        searchParams?.selectedCityShort ||
-        'Бали';
+      const destCity = generated?.destination || searchParams?.selectedCityShort || 'Бали';
 
       const assistantMsg = {
         id: `ai-${Date.now()}`,
@@ -148,9 +141,7 @@ export default function AITourBuilderPage({
         bundle: bundles[0],
       });
     } catch {
-      setErrorState(
-        'Не удалось получить ответ от AI-сервиса. Проверьте подключение и повторите попытку.'
-      );
+      setErrorState('Не удалось получить ответ от AI-сервиса. Проверьте подключение и повторите попытку.');
     } finally {
       setIsTyping(false);
     }
@@ -179,10 +170,7 @@ export default function AITourBuilderPage({
         {/* 1. TOP BREADCRUMB & NEW CHAT HEADER                               */}
         {/* ================================================================= */}
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <nav
-            aria-label="Breadcrumb"
-            className="flex items-center gap-1.5 text-[14px]"
-          >
+          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[14px]">
             <button
               type="button"
               onClick={onBackToSearch}
@@ -256,13 +244,10 @@ export default function AITourBuilderPage({
                       <Sparkles className="w-5 h-5 text-[#2d3137]" />
                     </div>
                     <div>
-                      <h2 className="text-[18px] font-bold text-[#2d3137]">
-                        Какой тур соберём сегодня?
-                      </h2>
+                      <h2 className="text-[18px] font-bold text-[#2d3137]">Какой тур соберём сегодня?</h2>
                       <p className="text-[13.5px] text-[#868686] mt-1 leading-relaxed">
-                        Напишите направление, даты, бюджет или пожелания к отелю
-                        — я сразу соберу готовые связки из перелёта, отеля и
-                        трансфера с прямыми тарифами.
+                        Напишите направление, даты, бюджет или пожелания к отелю — я сразу соберу готовые
+                        связки из перелёта, отеля и трансфера с прямыми тарифами.
                       </p>
                     </div>
                   </div>
@@ -294,12 +279,8 @@ export default function AITourBuilderPage({
                   return (
                     <div key={msg.id} className="flex justify-end">
                       <div className="max-w-[82%] sm:max-w-[70%] bg-[#fdf3dc] text-[#2d3137] rounded-[12px] rounded-br-[4px] px-4 py-2.5 rh-card-shadow">
-                        <p className="text-[14px] leading-relaxed">
-                          {msg.text}
-                        </p>
-                        <div className="text-[11px] text-[#868686] text-right mt-1">
-                          {msg.timestamp}
-                        </div>
+                        <p className="text-[14px] leading-relaxed">{msg.text}</p>
+                        <div className="text-[11px] text-[#868686] text-right mt-1">{msg.timestamp}</div>
                       </div>
                     </div>
                   );
@@ -314,24 +295,18 @@ export default function AITourBuilderPage({
                         <Sparkles className="w-4 h-4" />
                       </div>
                       <div className="bg-white rounded-[12px] rounded-tl-[4px] px-4 py-3 rh-card-shadow">
-                        <p className="text-[14px] text-[#2d3137] leading-relaxed">
-                          {msg.text}
-                        </p>
+                        <p className="text-[14px] text-[#2d3137] leading-relaxed">{msg.text}</p>
                       </div>
                     </div>
 
                     {/* Inline Tour Cards (Reusing HotelResultsView Card Design System) */}
                     <div className="space-y-3 pl-0 sm:pl-10">
                       {msg.bundles.map((bundle, bIdx) => {
-                        const isSelected =
-                          selectedTour?.bundle?.id === bundle.id;
+                        const isSelected = selectedTour?.bundle?.id === bundle.id;
                         const isFav = favoriteBundles[bundle.id];
                         const ratingLabel = bIdx === 0 ? '9,4' : '9,0';
-                        const imgUrl =
-                          HOTEL_THUMBNAILS[bIdx % HOTEL_THUMBNAILS.length];
-                        const totalFormatted = Number(
-                          bundle.total_price || 3670
-                        ).toLocaleString('ru-RU');
+                        const imgUrl = HOTEL_THUMBNAILS[bIdx % HOTEL_THUMBNAILS.length];
+                        const totalFormatted = Number(bundle.total_price || 3670).toLocaleString('ru-RU');
 
                         return (
                           <div
@@ -354,9 +329,7 @@ export default function AITourBuilderPage({
                               >
                                 <Heart
                                   className={`w-4 h-4 ${
-                                    isFav
-                                      ? 'text-[#ce2121] fill-current'
-                                      : 'text-[#2d3137]'
+                                    isFav ? 'text-[#ce2121] fill-current' : 'text-[#2d3137]'
                                   }`}
                                 />
                               </button>
@@ -404,8 +377,7 @@ export default function AITourBuilderPage({
                                 {/* Green Rating Ribbon */}
                                 <div
                                   style={{
-                                    clipPath:
-                                      'polygon(0 0, 100% 0, 100% 100%, 50% 85%, 0 100%)',
+                                    clipPath: 'polygon(0 0, 100% 0, 100% 100%, 50% 85%, 0 100%)',
                                   }}
                                   className="-mt-3 w-[38px] h-[42px] bg-[#23A916] text-white font-bold text-[15px] flex items-center justify-center pb-1.5 shrink-0 rounded-t-[4px]"
                                 >
@@ -422,18 +394,14 @@ export default function AITourBuilderPage({
                                   <div className="flex items-center gap-1.5 text-[#2d3137]">
                                     <Plane className="w-3.5 h-3.5 text-[#4086e4] shrink-0" />
                                     <span className="font-medium truncate">
-                                      {bundle.flight?.route} (
-                                      {bundle.flight?.carrier})
+                                      {bundle.flight?.route} ({bundle.flight?.carrier})
                                     </span>
                                   </div>
                                   <div className="flex items-center gap-1.5 text-[#868686]">
                                     <Bus className="w-3.5 h-3.5 text-[#2d3137] shrink-0" />
                                     <span className="truncate">
                                       {bundle.transfer?.type} —{' '}
-                                      {Number(
-                                        bundle.transfer?.price || 45
-                                      ).toLocaleString('ru-RU')}{' '}
-                                      $
+                                      {Number(bundle.transfer?.price || 45).toLocaleString('ru-RU')} $
                                     </span>
                                   </div>
                                 </div>
@@ -442,15 +410,11 @@ export default function AITourBuilderPage({
                                 <div className="col-span-12 sm:col-span-3 space-y-1 text-[12.5px]">
                                   <div className="flex items-center gap-1.5 text-[#1FA614]">
                                     <Utensils className="w-3.5 h-3.5 shrink-0" />
-                                    <span className="truncate">
-                                      Завтрак вкл.
-                                    </span>
+                                    <span className="truncate">Завтрак вкл.</span>
                                   </div>
                                   <div className="flex items-center gap-1.5 text-[#1FA614]">
                                     <RotateCcw className="w-3.5 h-3.5 shrink-0" />
-                                    <span className="truncate">
-                                      Беспл. отмена
-                                    </span>
+                                    <span className="truncate">Беспл. отмена</span>
                                   </div>
                                 </div>
 
@@ -466,16 +430,10 @@ export default function AITourBuilderPage({
                                     type="button"
                                     onClick={() =>
                                       setSelectedTour({
-                                        destination:
-                                          msg.destination || 'Бали',
-                                        checkIn:
-                                          searchParams?.checkIn || '3 мар 2027',
-                                        checkOut:
-                                          searchParams?.checkOut ||
-                                          '10 мар 2027',
-                                        guests:
-                                          (searchParams?.adults || 2) +
-                                          (searchParams?.children || 0),
+                                        destination: msg.destination || 'Бали',
+                                        checkIn: searchParams?.checkIn || '3 мар 2027',
+                                        checkOut: searchParams?.checkOut || '10 мар 2027',
+                                        guests: (searchParams?.adults || 2) + (searchParams?.children || 0),
                                         bundle,
                                       })
                                     }
@@ -485,9 +443,7 @@ export default function AITourBuilderPage({
                                         : 'bg-[#fddd55] hover:bg-[#ffd300] active:bg-[#fdc500] text-[#2d3137]'
                                     }`}
                                   >
-                                    {isSelected
-                                      ? '✓ Выбран в тур'
-                                      : 'Выбрать этот тур'}
+                                    {isSelected ? '✓ Выбран в тур' : 'Выбрать этот тур'}
                                   </button>
                                 </div>
                               </div>
@@ -597,9 +553,7 @@ export default function AITourBuilderPage({
           <aside className="w-full xl:w-[340px] shrink-0 xl:sticky xl:top-[76px] space-y-3">
             <div className="bg-white rounded-[14px] p-4 rh-card-shadow space-y-3.5">
               <div className="flex items-center justify-between">
-                <h2 className="text-[16px] font-bold text-[#2d3137]">
-                  Собираемый тур
-                </h2>
+                <h2 className="text-[16px] font-bold text-[#2d3137]">Собираемый тур</h2>
                 {selectedTour && (
                   <span className="px-2 py-0.5 rounded bg-[#e8f7ee] text-[#1FA614] text-[11px] font-semibold">
                     Готов к брони
@@ -614,8 +568,7 @@ export default function AITourBuilderPage({
                     Параметры тура появятся здесь
                   </div>
                   <p className="text-[12.5px] text-[#868686] leading-snug">
-                    Отправьте запрос в чат — мы автоматически добавим отель,
-                    перелёт и трансфер в сводку.
+                    Отправьте запрос в чат — мы автоматически добавим отель, перелёт и трансфер в сводку.
                   </p>
                 </div>
               ) : (
@@ -654,10 +607,7 @@ export default function AITourBuilderPage({
                         </div>
                       </div>
                       <span className="font-bold text-[#2d3137] shrink-0">
-                        {Number(
-                          selectedTour.bundle.hotel?.price || 0
-                        ).toLocaleString('ru-RU')}{' '}
-                        $
+                        {Number(selectedTour.bundle.hotel?.price || 0).toLocaleString('ru-RU')} $
                       </span>
                     </div>
 
@@ -675,10 +625,7 @@ export default function AITourBuilderPage({
                         </div>
                       </div>
                       <span className="font-bold text-[#2d3137] shrink-0">
-                        {Number(
-                          selectedTour.bundle.flight?.price || 0
-                        ).toLocaleString('ru-RU')}{' '}
-                        $
+                        {Number(selectedTour.bundle.flight?.price || 0).toLocaleString('ru-RU')} $
                       </span>
                     </div>
 
@@ -690,16 +637,11 @@ export default function AITourBuilderPage({
                           <div className="font-semibold text-[#2d3137] truncate">
                             {selectedTour.bundle.transfer?.type}
                           </div>
-                          <div className="text-[12px] text-[#868686] truncate">
-                            Встреча в аэропорту
-                          </div>
+                          <div className="text-[12px] text-[#868686] truncate">Встреча в аэропорту</div>
                         </div>
                       </div>
                       <span className="font-bold text-[#2d3137] shrink-0">
-                        {Number(
-                          selectedTour.bundle.transfer?.price || 0
-                        ).toLocaleString('ru-RU')}{' '}
-                        $
+                        {Number(selectedTour.bundle.transfer?.price || 0).toLocaleString('ru-RU')} $
                       </span>
                     </div>
                   </div>
@@ -707,14 +649,9 @@ export default function AITourBuilderPage({
                   {/* Total Price & Loyalty */}
                   <div className="pt-2 border-t border-[#f4f4f4] flex items-end justify-between">
                     <div>
-                      <div className="text-[12px] text-[#868686]">
-                        Итого за пакет
-                      </div>
+                      <div className="text-[12px] text-[#868686]">Итого за пакет</div>
                       <div className="text-[24px] font-bold text-[#2d3137] leading-none mt-0.5">
-                        {Number(
-                          selectedTour.bundle.total_price || 0
-                        ).toLocaleString('ru-RU')}{' '}
-                        $
+                        {Number(selectedTour.bundle.total_price || 0).toLocaleString('ru-RU')} $
                       </div>
                     </div>
                     <div className="text-[12px] font-semibold text-[#4086e4] flex items-center gap-1">
@@ -729,10 +666,7 @@ export default function AITourBuilderPage({
                   <div className="space-y-2 pt-1">
                     <button
                       type="button"
-                      onClick={() =>
-                        onBookTourBundle &&
-                        onBookTourBundle(selectedTour.bundle)
-                      }
+                      onClick={() => onBookTourBundle && onBookTourBundle(selectedTour.bundle)}
                       className="w-full py-2.5 px-4 rounded-[8px] bg-[#fddd55] hover:bg-[#ffd300] active:bg-[#fdc500] text-[#2d3137] text-[14px] font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <CheckCircle2 className="w-4 h-4" />
@@ -741,10 +675,7 @@ export default function AITourBuilderPage({
 
                     <button
                       type="button"
-                      onClick={() =>
-                        onOpenHotelResults &&
-                        onOpenHotelResults(selectedTour.destination)
-                      }
+                      onClick={() => onOpenHotelResults && onOpenHotelResults(selectedTour.destination)}
                       className="w-full py-2 px-4 rounded-[8px] bg-[#e5e5e5] hover:bg-[#c7c7c7] text-[#2d3137] text-[13px] font-medium transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <span>Смотреть все отели на карте</span>

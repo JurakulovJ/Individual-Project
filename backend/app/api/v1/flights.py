@@ -1,5 +1,5 @@
-from typing import List, Optional
 from fastapi import APIRouter, Query
+
 from app.adapters.registry import provider_registry
 from app.providers.aviasales_provider import aviasales_flight_provider
 from app.schemas.booking import FlightPlaceSuggestion, FlightSearchResponse
@@ -9,7 +9,7 @@ from app.services.catalog_engine import CARRIER_CATALOG
 router = APIRouter(prefix="/flights", tags=["Flights Search & Official Airline APIs"])
 
 
-def _infer_carrier_from_flight_id(flight_id: str, carrier_hint: Optional[str] = None) -> tuple[str, str, str]:
+def _infer_carrier_from_flight_id(flight_id: str, carrier_hint: str | None = None) -> tuple[str, str, str]:
     """
     Infer `(carrier_code, origin_iata, dest_iata)` from a catalog `flight_id` such as `flt-bcn-lon-0`
     or `lh-fra-jfk-0`.
@@ -33,11 +33,11 @@ def _infer_carrier_from_flight_id(flight_id: str, carrier_hint: Optional[str] = 
     return (code or "LH"), orig, dest
 
 
-@router.get("/autocomplete", response_model=List[FlightPlaceSuggestion])
+@router.get("/autocomplete", response_model=list[FlightPlaceSuggestion])
 async def autocomplete_flight_places(
     term: str = Query("Барселона", description="City or airport search term"),
     locale: str = Query("ru", description="Language locale (ru, en)"),
-) -> List[FlightPlaceSuggestion]:
+) -> list[FlightPlaceSuggestion]:
     """
     IATA airport and city autocomplete with resilient offline/mock fallback.
     """
@@ -47,14 +47,14 @@ async def autocomplete_flight_places(
 @router.get("/search", response_model=FlightSearchResponse)
 async def search_flights(
     trip_type: str = Query("round_trip", description="one_way, round_trip, multi_city"),
-    origin: Optional[str] = Query(None, description="Origin city or airport IATA"),
-    destination: Optional[str] = Query(None, description="Destination city or airport IATA"),
-    departure_date: Optional[str] = Query(None),
-    return_date: Optional[str] = Query(None),
+    origin: str | None = Query(None, description="Origin city or airport IATA"),
+    destination: str | None = Query(None, description="Destination city or airport IATA"),
+    departure_date: str | None = Query(None),
+    return_date: str | None = Query(None),
     passengers: int = Query(1),
-    adults: Optional[int] = Query(None, description="Alias for passengers"),
+    adults: int | None = Query(None, description="Alias for passengers"),
     cabin_class: str = Query("economy", description="economy, premium, business, first"),
-    airline: Optional[str] = Query(None),
+    airline: str | None = Query(None),
     stops: str = Query("all", description="all, direct, max_1"),
     no_airport_change: bool = Query(False),
     baggage_included: bool = Query(False),
@@ -91,15 +91,15 @@ async def search_flights(
 @router.get("/{flight_id}/redirect", response_model=RedirectResponseSchema)
 async def get_flight_redirect(
     flight_id: str,
-    provider: Optional[str] = Query(None, description="Airline provider key e.g. lufthansa, turkish_airlines"),
-    carrier_code: Optional[str] = Query(None, description="2-letter IATA airline code e.g. LH, TK, HY, EK"),
-    origin: Optional[str] = Query(None, description="Origin IATA code"),
-    destination: Optional[str] = Query(None, description="Destination IATA code"),
-    departure_date: Optional[str] = Query("2026-11-19", description="Departure date YYYY-MM-DD"),
-    return_date: Optional[str] = Query(None, description="Return date YYYY-MM-DD"),
+    provider: str | None = Query(None, description="Airline provider key e.g. lufthansa, turkish_airlines"),
+    carrier_code: str | None = Query(None, description="2-letter IATA airline code e.g. LH, TK, HY, EK"),
+    origin: str | None = Query(None, description="Origin IATA code"),
+    destination: str | None = Query(None, description="Destination IATA code"),
+    departure_date: str | None = Query("2026-11-19", description="Departure date YYYY-MM-DD"),
+    return_date: str | None = Query(None, description="Return date YYYY-MM-DD"),
     adults: int = Query(1, ge=1, le=9, description="Number of passengers"),
     cabin_class: str = Query("economy", description="Cabin class"),
-    deep_link: Optional[str] = Query(None, description="Optional verified airline deep link"),
+    deep_link: str | None = Query(None, description="Optional verified airline deep link"),
 ) -> RedirectResponseSchema:
     """
     Stage 3: Return target redirect URL to the official airline booking page (`link_type="search"` or `"deep_link"`).
@@ -123,14 +123,14 @@ async def get_flight_redirect(
 async def get_flight_offer_provider_redirect(
     flight_id: str,
     provider: str,
-    carrier_code: Optional[str] = Query(None),
-    origin: Optional[str] = Query(None),
-    destination: Optional[str] = Query(None),
-    departure_date: Optional[str] = Query("2026-11-19"),
-    return_date: Optional[str] = Query(None),
+    carrier_code: str | None = Query(None),
+    origin: str | None = Query(None),
+    destination: str | None = Query(None),
+    departure_date: str | None = Query("2026-11-19"),
+    return_date: str | None = Query(None),
     adults: int = Query(1, ge=1, le=9),
     cabin_class: str = Query("economy"),
-    deep_link: Optional[str] = Query(None),
+    deep_link: str | None = Query(None),
 ) -> RedirectResponseSchema:
     """
     Alias route matching `/api/v1/flights/{flight_id}/offers/{provider}/redirect`.

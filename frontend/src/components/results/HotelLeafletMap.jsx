@@ -1,14 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import {
-  ChevronLeft,
-  ChevronRight,
-  Search,
-  Plus,
-  Minus,
-  MapPin,
-  Ruler,
-  Flag,
-} from 'lucide-react';
+import { ChevronLeft, ChevronRight, Search, Plus, Minus, MapPin, Ruler, Flag } from 'lucide-react';
 
 const CITY_COORD_LOOKUP = {
   бали: [-8.69, 115.175],
@@ -41,11 +32,7 @@ const CITY_COORD_LOOKUP = {
 };
 
 function resolveCenterCoords(cityCenter, cityLabel, hotels) {
-  if (
-    cityCenter &&
-    typeof cityCenter.lat === 'number' &&
-    typeof cityCenter.lng === 'number'
-  ) {
+  if (cityCenter && typeof cityCenter.lat === 'number' && typeof cityCenter.lng === 'number') {
     return [cityCenter.lat, cityCenter.lng];
   }
   const low = String(cityLabel || '').toLowerCase();
@@ -78,9 +65,7 @@ export default function HotelLeafletMap({
   const mapInstanceRef = useRef(null);
   const markersLayerRef = useRef(null);
   const lastCenterKeyRef = useRef('');
-  const [leafletReady, setLeafletReady] = useState(
-    typeof window !== 'undefined' && Boolean(window.L)
-  );
+  const [leafletReady, setLeafletReady] = useState(typeof window !== 'undefined' && Boolean(window.L));
   const [leafletFailed, setLeafletFailed] = useState(false);
   const [rulerActive, setRulerActive] = useState(false);
   const [flagActive, setFlagActive] = useState(true);
@@ -117,11 +102,7 @@ export default function HotelLeafletMap({
     return () => clearTimeout(timer);
   }, []);
 
-  const [centerLat, centerLng] = resolveCenterCoords(
-    cityCenter,
-    cityLabel,
-    hotels
-  );
+  const [centerLat, centerLng] = resolveCenterCoords(cityCenter, cityLabel, hotels);
 
   // Initialize Leaflet Map instance with official free OpenStreetMap tiles
   useEffect(() => {
@@ -261,7 +242,8 @@ export default function HotelLeafletMap({
       const priceText = `${Number(hotel.total_price || 0).toLocaleString('ru-RU')} $`;
 
       const pillHtml = `
-        <div style="display:flex;flex-direction:column;align-items:center;transform:${isActive ? 'scale(1.12)' : 'scale(1)'
+        <div style="display:flex;flex-direction:column;align-items:center;transform:${
+          isActive ? 'scale(1.12)' : 'scale(1)'
         };transition:transform 0.15s ease;">
           <div style="
             display:inline-flex;
@@ -326,7 +308,7 @@ export default function HotelLeafletMap({
           <div style="font-weight:700;color:#111827;">${hotel.name}</div>
           <div style="color:#1FA614;font-weight:700;">Оценка ${hotel.rating_label} • ${priceText}</div>
         </div>`,
-        { direction: 'top', offset: [0, -28] }
+        { direction: 'top', offset: [0, -28] },
       );
 
       layer.addLayer(marker);
@@ -403,20 +385,11 @@ export default function HotelLeafletMap({
       });
       flagMarker.bindTooltip(
         `<div style="font-family:Inter,sans-serif;font-size:12px;font-weight:600;color:#111827;">Центр (${cityLabel})</div>`,
-        { direction: 'top', offset: [6, -22] }
+        { direction: 'top', offset: [6, -22] },
       );
       layer.addLayer(flagMarker);
     }
-  }, [
-    hotels,
-    selectedHotelId,
-    onSelectPin,
-    onOpenHotelDetail,
-    flagActive,
-    centerLat,
-    centerLng,
-    cityLabel,
-  ]);
+  }, [hotels, selectedHotelId, onSelectPin, onOpenHotelDetail, flagActive, centerLat, centerLng, cityLabel]);
 
   if (leafletFailed) {
     return (
@@ -477,9 +450,7 @@ export default function HotelLeafletMap({
               <input
                 type="checkbox"
                 checked={searchOnMapMove}
-                onChange={(e) =>
-                  onToggleSearchOnMove && onToggleSearchOnMove(e.target.checked)
-                }
+                onChange={(e) => onToggleSearchOnMove && onToggleSearchOnMove(e.target.checked)}
                 className="w-4 h-4 rounded accent-[#fddd55] shrink-0 cursor-pointer"
               />
               <span>
@@ -493,10 +464,9 @@ export default function HotelLeafletMap({
               type="button"
               onClick={() => setRulerActive(!rulerActive)}
               title="Измерить расстояние"
-              className={`w-[40px] h-[40px] rounded-full shadow-[0_2px_8px_rgba(45,49,55,0.12)] flex items-center justify-center transition-colors cursor-pointer shrink-0 ${rulerActive
-                  ? 'bg-[#fddd55] text-[#2d3137]'
-                  : 'bg-white hover:bg-[#f4f4f4] text-[#2d3137]'
-                }`}
+              className={`w-[40px] h-[40px] rounded-full shadow-[0_2px_8px_rgba(45,49,55,0.12)] flex items-center justify-center transition-colors cursor-pointer shrink-0 ${
+                rulerActive ? 'bg-[#fddd55] text-[#2d3137]' : 'bg-white hover:bg-[#f4f4f4] text-[#2d3137]'
+              }`}
             >
               <Ruler className="w-[17px] h-[17px]" />
             </button>
@@ -505,10 +475,9 @@ export default function HotelLeafletMap({
               type="button"
               onClick={() => setFlagActive(!flagActive)}
               title="Точка ориентира"
-              className={`w-[40px] h-[40px] rounded-full shadow-[0_2px_8px_rgba(45,49,55,0.12)] flex items-center justify-center transition-colors cursor-pointer shrink-0 ${flagActive
-                  ? 'bg-white text-[#2d3137]'
-                  : 'bg-white/90 hover:bg-white text-[#868686]'
-                }`}
+              className={`w-[40px] h-[40px] rounded-full shadow-[0_2px_8px_rgba(45,49,55,0.12)] flex items-center justify-center transition-colors cursor-pointer shrink-0 ${
+                flagActive ? 'bg-white text-[#2d3137]' : 'bg-white/90 hover:bg-white text-[#868686]'
+              }`}
             >
               <Flag className="w-[17px] h-[17px] fill-current" />
             </button>
@@ -518,9 +487,7 @@ export default function HotelLeafletMap({
               <input
                 type="text"
                 value={mapSearchText}
-                onChange={(e) =>
-                  onChangeMapSearch && onChangeMapSearch(e.target.value)
-                }
+                onChange={(e) => onChangeMapSearch && onChangeMapSearch(e.target.value)}
                 placeholder="Введите местоположение"
                 className="w-full text-[13.5px] text-[#2d3137] placeholder-[#afafaf] bg-transparent focus:outline-none"
               />

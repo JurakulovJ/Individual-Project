@@ -3,6 +3,8 @@
 > **AI-Powered Travel Planning and Decision-Support Web Application**  
 > Final-Year Project Monorepo
 
+[![CI](https://github.com/JurakulovJ/Individual-Project/actions/workflows/ci.yml/badge.svg)](https://github.com/JurakulovJ/Individual-Project/actions/workflows/ci.yml)
+
 ---
 
 ## 🏛 Project Architecture
@@ -75,6 +77,19 @@ Before running the application, make sure you have the following installed on yo
 ---
 
 ## 🚀 Step-by-Step Guide: How to Run the Project
+
+### 🐳 Run with Docker (any OS)
+
+The quickest way to run everything. Requires [Docker Desktop](https://www.docker.com/products/docker-desktop/).
+
+```bash
+docker compose up --build
+```
+
+- Frontend: http://localhost:3000
+- Backend API docs: http://localhost:8000/docs
+
+The backend reads `backend/.env` if it exists; without it, the app runs in mock mode. Stop with `docker compose down`.
 
 ### ⚡ One-Click Full-Stack Launch (Windows)
 
@@ -182,6 +197,16 @@ To run each service manually in separate terminal windows:
 
 Both services work out of the box with default mock data (`USE_MOCK_PROVIDERS=true`), meaning **no external API keys are required for local development and testing**.
 
+### 🏨 Real hotels and photos (SerpApi)
+
+Without API keys, hotel search shows a **generated demo catalog**: invented hotels with illustrative stock photos, marked "Демо-данные" in the UI. For real hotels with their real photos, ratings and partner prices:
+
+1. Create a free account at [serpapi.com](https://serpapi.com) and copy your API key.
+2. Add it to `backend/.env`: `SERPAPI_API_KEY=your_key`
+3. Restart the backend.
+
+Each new search uses one SerpApi credit. Results are cached for 6 hours (`SERPAPI_CACHE_TTL_SECONDS`), so repeated searches are free. If the key is missing, invalid or out of credits, the app falls back to the demo catalog and reports the problem in the response's `errors` field.
+
 To customize API credentials, copy `.env.example` to `backend/.env`:
 
 ```bash
@@ -250,6 +275,35 @@ To run with verbose output and coverage:
 ```bash
 pytest -v
 ```
+
+---
+
+## 🧹 Code Quality & CI
+
+Every push and pull request to `main` or `develop` runs the [CI workflow](.github/workflows/ci.yml) on GitHub Actions: linting, formatting checks, backend tests, the frontend build and the Docker image builds. Run the same checks locally before pushing:
+
+**Backend** (from `backend/`, with the venv active):
+```bash
+pip install -r requirements-dev.txt
+ruff check .          # lint (add --fix to auto-fix)
+ruff format .         # format code
+pytest -q             # tests
+```
+
+**Frontend** (from `frontend/`):
+```bash
+npm run lint          # ESLint
+npm run format        # Prettier
+npm run build         # production build
+```
+
+---
+
+## 🌿 Branching Workflow
+
+- `main`: stable code only. Changes arrive through pull requests.
+- `develop`: integration branch for finished features.
+- `feature/<name>`, `fix/<name>`, `chore/<name>`: one branch per task, created from `develop` and merged back through a pull request.
 
 ---
 

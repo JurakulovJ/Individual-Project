@@ -1,12 +1,12 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.core.config import settings
-from app.api.v1.health import router as health_router
-from app.api.v1.plan import router as plan_router
-from app.api.v1.hotels import router as hotels_router
-from app.api.v1.flights import router as flights_router
-from app.api.v1.transfers import router as transfers_router
+
 from app.api.v1.dashboard_orders import router as dashboard_orders_router
+from app.api.v1.flights import router as flights_router
+from app.api.v1.health import router as health_router
+from app.api.v1.hotels import router as hotels_router
+from app.api.v1.plan import router as plan_router
+from app.api.v1.transfers import router as transfers_router
 
 app = FastAPI(
     title="TravelAI API",

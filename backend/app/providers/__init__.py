@@ -1,6 +1,6 @@
+from app.providers.aviasales_provider import AviasalesFlightProvider, aviasales_flight_provider
 from app.providers.base import BaseFlightProvider, BaseHotelProvider, TTLCache
-from app.providers.aviasales_provider import aviasales_flight_provider, AviasalesFlightProvider
-from app.providers.booking_provider import booking_hotel_provider, BookingHotelProvider
+from app.providers.booking_provider import BookingHotelProvider, booking_hotel_provider
 
 __all__ = [
     "BaseFlightProvider",
@@ -11,4 +11,3 @@ __all__ = [
     "aviasales_flight_provider",
     "booking_hotel_provider",
 ]
-

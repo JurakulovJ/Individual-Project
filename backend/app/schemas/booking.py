@@ -1,10 +1,11 @@
-from typing import List, Optional, Dict, Any
-from pydantic import BaseModel, Field
+from typing import Any
 
+from pydantic import BaseModel, Field
 
 # ============================================================================
 # 1. HOTELS SCHEMAS (/api/v1/hotels)
 # ============================================================================
+
 
 class HotelCoordinates(BaseModel):
     lat: float
@@ -40,7 +41,7 @@ class HotelItem(BaseModel):
     distance_center_label: str
     nearest_metro: str
     coordinates: HotelCoordinates
-    images: List[str] = Field(default_factory=list)
+    images: list[str] = Field(default_factory=list)
     slides_total: int = 40
     loyalty_points: int
     room_type: str
@@ -57,19 +58,19 @@ class HotelItem(BaseModel):
     guests: int = 2
     currency: str = "USD"
     is_highlighted_pin: bool = False
-    map_price_label: Optional[str] = None
+    map_price_label: str | None = None
     description: str = ""
-    amenities: List[str] = Field(default_factory=list)
-    nearby_places: List[Dict[str, str]] = Field(default_factory=list)
+    amenities: list[str] = Field(default_factory=list)
+    nearby_places: list[dict[str, str]] = Field(default_factory=list)
     check_in_time: str = "14:00"
     check_out_time: str = "12:00"
     cheapest_provider: str = "Booking.com"
-    provider_offers: List[HotelProviderOffer] = Field(default_factory=list)
+    provider_offers: list[HotelProviderOffer] = Field(default_factory=list)
 
 
 class HotelFilterFacets(BaseModel):
-    meal_counts: Dict[str, int] = Field(default_factory=dict)
-    star_counts: Dict[str, int] = Field(default_factory=dict)
+    meal_counts: dict[str, int] = Field(default_factory=dict)
+    star_counts: dict[str, int] = Field(default_factory=dict)
 
 
 class HotelLocationSuggestion(BaseModel):
@@ -88,16 +89,17 @@ class HotelSearchResponse(BaseModel):
     total_count: int
     displayed_count: int
     city_label: str
-    city_center: Optional[HotelCoordinates] = None
+    city_center: HotelCoordinates | None = None
     source: str = Field(default="mock", description="mock, live, or mixed")
     facets: HotelFilterFacets
-    items: List[HotelItem]
-    errors: List[Dict[str, Any]] = Field(default_factory=list)
+    items: list[HotelItem]
+    errors: list[dict[str, Any]] = Field(default_factory=list)
 
 
 # ============================================================================
 # 2. FLIGHTS SCHEMAS (/api/v1/flights)
 # ============================================================================
+
 
 class FlightLegInfo(BaseModel):
     date_label: str
@@ -108,13 +110,13 @@ class FlightLegInfo(BaseModel):
     arrival_time: str
     dep_minutes: int
     arr_minutes: int
-    next_day: Optional[str] = None
+    next_day: str | None = None
     duration_label: str
     duration_minutes: int
     stops_count: int
     stops_label: str
     stops_night: bool = False
-    stops_subtext: Optional[str] = None
+    stops_subtext: str | None = None
     flight_number: str
     aircraft: str = "Airbus A321neo"
     origin_terminal: str = "Терминал 1"
@@ -125,7 +127,7 @@ class FlightTariffItem(BaseModel):
     id: str
     name: str
     baggage_included: bool
-    baggage_weight: Optional[str] = None
+    baggage_weight: str | None = None
     carry_on: bool = True
     exchangeable: bool = True
     refundable: bool = False
@@ -135,7 +137,7 @@ class FlightTariffItem(BaseModel):
     price_label: str
     seats_left: int = 4
     few_tickets: bool = True
-    features: List[str] = Field(default_factory=list)
+    features: list[str] = Field(default_factory=list)
 
 
 class FlightProviderOffer(BaseModel):
@@ -153,7 +155,7 @@ class FlightPlaceSuggestion(BaseModel):
     name: str
     country_name: str
     type: str = "city"
-    main_airport_name: Optional[str] = None
+    main_airport_name: str | None = None
     source: str = "aviasales_live"
 
 
@@ -162,23 +164,23 @@ class FlightItem(BaseModel):
     validating_carrier: str
     airline_name: str
     carrier_code: str
-    airline_logo_url: Optional[str] = Field(None, description="Aviasales CDN logo https://pics.avs.io/200/200/{iata}.png")
+    airline_logo_url: str | None = Field(None, description="Aviasales CDN logo https://pics.avs.io/200/200/{iata}.png")
     airline_logo_bg: str = "#073590"
     airline_logo_text: str = "TK"
     carrier_symbol: str = "avs"
-    ticketing_time_limit: Optional[str] = None
+    ticketing_time_limit: str | None = None
     stops: int
     baggage_included: bool
     cabin_class: str = "economy"
     total_duration_minutes: int
     min_price: float
-    deep_link: Optional[str] = Field(None, description="Verified direct flight booking deep-link")
+    deep_link: str | None = Field(None, description="Verified direct flight booking deep-link")
     source: str = "catalog_live"
     cheapest_provider: str = "Skyscanner"
-    provider_offers: List[FlightProviderOffer] = Field(default_factory=list)
+    provider_offers: list[FlightProviderOffer] = Field(default_factory=list)
     outbound_leg: FlightLegInfo
     return_leg: FlightLegInfo
-    tariffs: List[FlightTariffItem]
+    tariffs: list[FlightTariffItem]
 
 
 class FlightSortSummary(BaseModel):
@@ -195,13 +197,14 @@ class FlightSearchResponse(BaseModel):
     total_count: int
     source: str = Field(default="mock", description="mock, live, or mixed")
     sort_summaries: FlightSortSummary
-    items: List[FlightItem]
-    errors: List[Dict[str, Any]] = Field(default_factory=list)
+    items: list[FlightItem]
+    errors: list[dict[str, Any]] = Field(default_factory=list)
 
 
 # ============================================================================
 # 3. TRANSFERS SCHEMAS (/api/v1/transfers)
 # ============================================================================
+
 
 class TransferProviderOffer(BaseModel):
     provider: str
@@ -230,18 +233,19 @@ class TransferItem(BaseModel):
     currency: str = "USD"
     image: str
     cheapest_provider: str = "Jayride"
-    provider_offers: List[TransferProviderOffer] = Field(default_factory=list)
+    provider_offers: list[TransferProviderOffer] = Field(default_factory=list)
 
 
 class TransferSearchResponse(BaseModel):
     total_count: int
     route_label: str
-    items: List[TransferItem]
+    items: list[TransferItem]
 
 
 # ============================================================================
 # 4. DASHBOARD & ORDERS SCHEMAS (/api/v1/dashboard & /api/v1/orders)
 # ============================================================================
+
 
 class PaymentInfoMetrics(BaseModel):
     not_due_amount: float = 0.0
@@ -275,14 +279,14 @@ class FinancialInfoSection(BaseModel):
 class OrderCreateRequest(BaseModel):
     order_type: str = Field(..., description="hotel, flight, transfer, ai-bundle")
     title: str
-    subtitle: Optional[str] = ""
+    subtitle: str | None = ""
     total_price: float
     currency: str = "USD"
     is_refundable: bool = True
     payment_status: str = Field(default="payment_required", description="not_due, payment_required, overdue, paid")
     loyalty_points: int = 25
-    details: List[str] = Field(default_factory=list)
-    customer_name: str = "ООО \"Shosh Prime\""
+    details: list[str] = Field(default_factory=list)
+    customer_name: str = 'ООО "Shosh Prime"'
 
 
 class OrderRecord(BaseModel):
@@ -296,7 +300,7 @@ class OrderRecord(BaseModel):
     is_refundable: bool
     payment_status: str
     loyalty_points: int
-    details: List[str]
+    details: list[str]
     customer_name: str
 
 
@@ -305,12 +309,13 @@ class DashboardSummaryResponse(BaseModel):
     financial_info: FinancialInfoSection
     active_orders_count: int
     loyalty_points_total: int
-    recent_orders: List[OrderRecord] = Field(default_factory=list)
+    recent_orders: list[OrderRecord] = Field(default_factory=list)
 
 
 # ============================================================================
 # 5. HYBRID AI ASSISTANT BUNDLE RESPONSE
 # ============================================================================
+
 
 class AIBundlePackage(BaseModel):
     id: str
@@ -324,4 +329,4 @@ class AIBundlePackage(BaseModel):
     hotel: HotelItem
     flight: FlightItem
     transfer: TransferItem
-    applied_filters: Dict[str, Any]
+    applied_filters: dict[str, Any]

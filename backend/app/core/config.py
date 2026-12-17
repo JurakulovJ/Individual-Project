@@ -1,4 +1,3 @@
-from typing import List
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 PLACEHOLDER_VALUES = {
@@ -89,7 +88,10 @@ class Settings(BaseSettings):
     AVIASALES_MARKER: str = ""
     RAPIDAPI_KEY: str = ""
     RAPIDAPI_BOOKING_HOST: str = "booking-com15.p.rapidapi.com"
+    # SerpApi Google Hotels: real hotels, photos and prices (https://serpapi.com/google-hotels-api)
     SERPAPI_API_KEY: str = ""
+    # Each uncached search costs one SerpApi credit, so results are cached (default: 6 hours)
+    SERPAPI_CACHE_TTL_SECONDS: int = 21600
 
     # HTTP & Cache Settings
     HTTP_TIMEOUT_SECONDS: float = 8.0
@@ -108,7 +110,7 @@ class Settings(BaseSettings):
     )
 
     @property
-    def cors_origin_list(self) -> List[str]:
+    def cors_origin_list(self) -> list[str]:
         return [origin.strip() for origin in self.CORS_ORIGINS.split(",") if origin.strip()]
 
     # Official Hotel Provider Activation Flags
@@ -151,19 +153,23 @@ class Settings(BaseSettings):
 
     @property
     def any_live_hotel_provider_active(self) -> bool:
-        return any([
-            self.is_booking_demand_active,
-            self.is_agoda_active,
-            self.is_tripcom_active,
-        ])
+        return any(
+            [
+                self.is_booking_demand_active,
+                self.is_agoda_active,
+                self.is_tripcom_active,
+            ]
+        )
 
     @property
     def any_live_flight_provider_active(self) -> bool:
-        return any([
-            self.is_lufthansa_active,
-            self.is_turkish_ndc_active,
-            self.is_transavia_active,
-        ])
+        return any(
+            [
+                self.is_lufthansa_active,
+                self.is_turkish_ndc_active,
+                self.is_transavia_active,
+            ]
+        )
 
     @property
     def effective_mock_mode(self) -> bool:
@@ -185,7 +191,8 @@ class Settings(BaseSettings):
 
     @property
     def has_valid_serpapi_key(self) -> bool:
-        return self.USE_LIVE_APIS and _is_real_secret(self.SERPAPI_API_KEY)
+        # Setting the key is the explicit opt-in; it does not depend on USE_LIVE_APIS
+        return _is_real_secret(self.SERPAPI_API_KEY)
 
 
 settings = Settings()

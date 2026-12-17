@@ -1,5 +1,5 @@
-from typing import List
 from fastapi import APIRouter
+
 from app.schemas.booking import (
     DashboardSummaryResponse,
     OrderCreateRequest,
@@ -18,8 +18,8 @@ async def get_dashboard_summary() -> DashboardSummaryResponse:
     return booking_repo.get_dashboard_summary()
 
 
-@router.get("/orders", response_model=List[OrderRecord])
-async def list_orders() -> List[OrderRecord]:
+@router.get("/orders", response_model=list[OrderRecord])
+async def list_orders() -> list[OrderRecord]:
     """
     Return all created B2B/B2C bookings in reverse chronological order.
     """
@@ -33,4 +33,3 @@ async def create_order(body: OrderCreateRequest) -> OrderRecord:
     the financial and order status dashboard counters.
     """
     return booking_repo.create_order(body)
-

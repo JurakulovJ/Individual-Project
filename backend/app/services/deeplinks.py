@@ -1,9 +1,8 @@
 import re
-from typing import Dict, List, Any, Optional
+from typing import Any
 from urllib.parse import quote_plus
 
-
-RU_MONTH_MAP: Dict[str, str] = {
+RU_MONTH_MAP: dict[str, str] = {
     "янв": "01",
     "фев": "02",
     "мар": "03",
@@ -19,7 +18,7 @@ RU_MONTH_MAP: Dict[str, str] = {
     "дек": "12",
 }
 
-CITY_IATA_LOOKUP: Dict[str, str] = {
+CITY_IATA_LOOKUP: dict[str, str] = {
     "стамбул": "IST",
     "istanbul": "IST",
     "ist": "IST",
@@ -91,7 +90,7 @@ CITY_IATA_LOOKUP: Dict[str, str] = {
 }
 
 
-def resolve_iata_code(raw: Optional[str], default_iata: str = "IST") -> str:
+def resolve_iata_code(raw: str | None, default_iata: str = "IST") -> str:
     if not raw or not str(raw).strip():
         return default_iata
     txt = str(raw).strip()
@@ -107,7 +106,7 @@ def resolve_iata_code(raw: Optional[str], default_iata: str = "IST") -> str:
     return default_iata
 
 
-def normalize_to_iso_date(date_str: Optional[str], default_iso: str = "2026-11-12") -> str:
+def normalize_to_iso_date(date_str: str | None, default_iso: str = "2026-11-12") -> str:
     """
     Convert Russian formatted dates (e.g. '12 нояб. 2026 г.' or '19 Нояб, Чт') or ISO strings
     into clean 'YYYY-MM-DD' format.
@@ -145,11 +144,12 @@ def iso_to_yymmdd(iso_date: str) -> str:
 # 1. VERIFIED HOTELS DEEP-LINK ROUTERS (ZERO HOMEPAGE REDIRECTS)
 # ============================================================================
 
+
 def build_booking_com_hotel_link(
     hotel_name: str,
     city: str,
-    check_in: Optional[str] = None,
-    check_out: Optional[str] = None,
+    check_in: str | None = None,
+    check_out: str | None = None,
     adults: int = 2,
     rooms: int = 1,
 ) -> str:
@@ -166,8 +166,8 @@ def build_booking_com_hotel_link(
 def build_hotels_com_link(
     hotel_name: str,
     city: str,
-    check_in: Optional[str] = None,
-    check_out: Optional[str] = None,
+    check_in: str | None = None,
+    check_out: str | None = None,
     adults: int = 2,
     rooms: int = 1,
 ) -> str:
@@ -183,24 +183,21 @@ def build_hotels_com_link(
 def build_agoda_google_hotels_link(
     hotel_name: str,
     city: str,
-    check_in: Optional[str] = None,
-    check_out: Optional[str] = None,
+    check_in: str | None = None,
+    check_out: str | None = None,
 ) -> str:
     ci = normalize_to_iso_date(check_in, "2026-11-12")
     co = normalize_to_iso_date(check_out, "2026-11-19")
     city_q = quote_plus(city.strip() or "Istanbul")
     prop_q = quote_plus(f"{hotel_name} {city} agoda".strip())
-    return (
-        f"https://www.google.com/travel/hotels/{city_q}"
-        f"?q={prop_q}&dates={ci}_{co}&ap=MAA"
-    )
+    return f"https://www.google.com/travel/hotels/{city_q}?q={prop_q}&dates={ci}_{co}&ap=MAA"
 
 
 def build_trip_com_hotel_link(
     hotel_name: str,
     city: str,
-    check_in: Optional[str] = None,
-    check_out: Optional[str] = None,
+    check_in: str | None = None,
+    check_out: str | None = None,
     adults: int = 2,
     rooms: int = 1,
 ) -> str:
@@ -222,11 +219,11 @@ def build_hotel_provider_offers(
     base_price: float,
     meal_label: str = "Завтрак вкл.",
     free_cancellation: bool = True,
-    check_in: Optional[str] = None,
-    check_out: Optional[str] = None,
+    check_in: str | None = None,
+    check_out: str | None = None,
     adults: int = 2,
     rooms: int = 1,
-) -> List[Dict[str, Any]]:
+) -> list[dict[str, Any]]:
     """
     Generate verified multi-OTA direct comparison offers across:
     1. Booking.com
@@ -329,12 +326,13 @@ def build_hotel_provider_offers(
 # 2. VERIFIED FLIGHTS DEEP-LINK ROUTERS (EXACT IATA-TO-IATA + EXACT DATES)
 # ============================================================================
 
+
 def build_google_flights_carrier_link(
     airline_name: str,
     origin_iata: str,
     dest_iata: str,
-    departure_date: Optional[str] = None,
-    return_date: Optional[str] = None,
+    departure_date: str | None = None,
+    return_date: str | None = None,
     is_one_way: bool = False,
 ) -> str:
     orig = resolve_iata_code(origin_iata, "IST")
@@ -344,8 +342,7 @@ def build_google_flights_carrier_link(
     carrier_q = quote_plus(airline_name or "")
     if is_one_way:
         return (
-            f"https://www.google.com/travel/flights?q=Flights+from+{orig}+to+{dest}"
-            f"+on+{dep}+{carrier_q}&curr=USD&hl=ru"
+            f"https://www.google.com/travel/flights?q=Flights+from+{orig}+to+{dest}+on+{dep}+{carrier_q}&curr=USD&hl=ru"
         )
     return (
         f"https://www.google.com/travel/flights?q=Flights+from+{orig}+to+{dest}"
@@ -356,8 +353,8 @@ def build_google_flights_carrier_link(
 def build_skyscanner_flight_link(
     origin_iata: str,
     dest_iata: str,
-    departure_date: Optional[str] = None,
-    return_date: Optional[str] = None,
+    departure_date: str | None = None,
+    return_date: str | None = None,
     adults: int = 1,
     cabin_class: str = "economy",
     is_one_way: bool = False,
@@ -395,8 +392,8 @@ def build_skyscanner_flight_link(
 def build_kayak_flight_link(
     origin_iata: str,
     dest_iata: str,
-    departure_date: Optional[str] = None,
-    return_date: Optional[str] = None,
+    departure_date: str | None = None,
+    return_date: str | None = None,
     adults: int = 1,
     is_one_way: bool = False,
 ) -> str:
@@ -413,8 +410,8 @@ def build_kayak_flight_link(
 def build_trip_com_flight_link(
     origin_iata: str,
     dest_iata: str,
-    departure_date: Optional[str] = None,
-    return_date: Optional[str] = None,
+    departure_date: str | None = None,
+    return_date: str | None = None,
     adults: int = 1,
     is_one_way: bool = False,
 ) -> str:
@@ -440,12 +437,12 @@ def build_flight_provider_offers(
     origin_iata: str,
     dest_iata: str,
     base_price: float,
-    departure_date: Optional[str] = None,
-    return_date: Optional[str] = None,
+    departure_date: str | None = None,
+    return_date: str | None = None,
     adults: int = 1,
     cabin_class: str = "economy",
     is_one_way: bool = False,
-) -> List[Dict[str, Any]]:
+) -> list[dict[str, Any]]:
     """
     Build verified direct checkout comparison offers:
     1. Official Airline Tariff via Google Flights Direct Carrier Checkout
@@ -534,19 +531,17 @@ def build_flight_provider_offers(
 # 3. VERIFIED TRANSFERS DEEP-LINK ROUTERS
 # ============================================================================
 
+
 def build_transfer_provider_offers(
     pickup: str,
     dropoff: str,
     base_price: float,
-    date_str: Optional[str] = None,
-) -> List[Dict[str, Any]]:
+    date_str: str | None = None,
+) -> list[dict[str, Any]]:
     clean_pickup = (pickup or "Istanbul Airport IST").strip()
     clean_dropoff = (dropoff or "Sultanahmet City Center").strip()
 
-    kiwitaxi_url = (
-        f"https://kiwitaxi.com/en/search?from={quote_plus(clean_pickup)}"
-        f"&to={quote_plus(clean_dropoff)}"
-    )
+    kiwitaxi_url = f"https://kiwitaxi.com/en/search?from={quote_plus(clean_pickup)}&to={quote_plus(clean_dropoff)}"
     jayride_url = (
         f"https://www.jayride.com/airport-transfer?pickup={quote_plus(clean_pickup)}"
         f"&dropoff={quote_plus(clean_dropoff)}"
@@ -595,11 +590,12 @@ def build_transfer_provider_offers(
 # 4. OFFICIAL PLATFORM REDIRECT HELPERS (STAGE 2 & STAGE 3 ADAPTERS)
 # ============================================================================
 
+
 def build_booking_hotel_url(
     hotel_name: str,
     city: str,
-    check_in: Optional[str] = None,
-    check_out: Optional[str] = None,
+    check_in: str | None = None,
+    check_out: str | None = None,
     adults: int = 2,
     rooms: int = 1,
 ) -> str:
@@ -616,8 +612,8 @@ def build_booking_hotel_url(
 def build_agoda_hotel_url(
     hotel_name: str,
     city: str,
-    check_in: Optional[str] = None,
-    check_out: Optional[str] = None,
+    check_in: str | None = None,
+    check_out: str | None = None,
     adults: int = 2,
     rooms: int = 1,
 ) -> str:
@@ -635,8 +631,8 @@ def build_agoda_hotel_url(
 def build_tripcom_hotel_url(
     hotel_name: str,
     city: str,
-    check_in: Optional[str] = None,
-    check_out: Optional[str] = None,
+    check_in: str | None = None,
+    check_out: str | None = None,
     adults: int = 2,
     rooms: int = 1,
 ) -> str:
@@ -654,8 +650,8 @@ def build_official_airline_url(
     carrier_code: str,
     origin_iata: str,
     dest_iata: str,
-    departure_date: Optional[str] = None,
-    return_date: Optional[str] = None,
+    departure_date: str | None = None,
+    return_date: str | None = None,
     adults: int = 1,
 ) -> str:
     code = (carrier_code or "LH").upper()
@@ -686,10 +682,7 @@ def build_official_airline_url(
             f"?route={quote_plus(orig)}-{quote_plus(dest)}&date={dep}&adults={adt}"
         )
     if code == "HY":
-        return (
-            f"https://www.uzairways.com/ru?from={quote_plus(orig)}&to={quote_plus(dest)}"
-            f"&date={dep}&adults={adt}"
-        )
+        return f"https://www.uzairways.com/ru?from={quote_plus(orig)}&to={quote_plus(dest)}&date={dep}&adults={adt}"
     return build_google_flights_carrier_link(
         airline_name=code,
         origin_iata=orig,
@@ -698,5 +691,3 @@ def build_official_airline_url(
         return_date=ret or None,
         is_one_way=not bool(ret),
     )
-
-

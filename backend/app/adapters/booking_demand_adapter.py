@@ -14,8 +14,9 @@ Official Documentation:
 """
 
 from datetime import datetime
-from typing import Any, Dict, List, Optional
+from typing import Any
 from urllib.parse import quote_plus
+
 import httpx
 
 from app.adapters.base import (
@@ -34,7 +35,7 @@ from app.schemas.providers import (
 from app.services.deeplinks import normalize_to_iso_date
 
 
-def _compute_nights(check_in: Optional[str], check_out: Optional[str]) -> int:
+def _compute_nights(check_in: str | None, check_out: str | None) -> int:
     try:
         ci = datetime.strptime(normalize_to_iso_date(check_in, "2026-11-12"), "%Y-%m-%d")
         co = datetime.strptime(normalize_to_iso_date(check_out, "2026-11-19"), "%Y-%m-%d")
@@ -56,10 +57,10 @@ class BookingDemandAdapter(HotelProvider):
 
     def __init__(
         self,
-        api_token: Optional[str] = None,
-        affiliate_id: Optional[str] = None,
-        base_url: Optional[str] = None,
-        http_client: Optional[httpx.AsyncClient] = None,
+        api_token: str | None = None,
+        affiliate_id: str | None = None,
+        base_url: str | None = None,
+        http_client: httpx.AsyncClient | None = None,
         rate_limit_per_min: int = 50,
     ) -> None:
         self._api_token = api_token
@@ -87,7 +88,7 @@ class BookingDemandAdapter(HotelProvider):
             return bool(self.api_token and self.affiliate_id)
         return settings.is_booking_demand_active
 
-    def _headers(self) -> Dict[str, str]:
+    def _headers(self) -> dict[str, str]:
         return {
             "Authorization": f"Bearer {self.api_token}",
             "X-Affiliate-Id": str(self.affiliate_id),
@@ -98,12 +99,12 @@ class BookingDemandAdapter(HotelProvider):
     async def search_hotels(
         self,
         query: str,
-        check_in: Optional[str] = None,
-        check_out: Optional[str] = None,
+        check_in: str | None = None,
+        check_out: str | None = None,
         adults: int = 2,
         rooms: int = 1,
         currency: str = "USD",
-    ) -> List[NormalizedHotel]:
+    ) -> list[NormalizedHotel]:
         if not self.is_enabled():
             return []
 
@@ -124,7 +125,7 @@ class BookingDemandAdapter(HotelProvider):
             )
 
         # Official Demand API v3.1 POST /accommodations/search payload
-        payload: Dict[str, Any] = {
+        payload: dict[str, Any] = {
             "checkin": ci,
             "checkout": co,
             "booker": {
@@ -150,7 +151,7 @@ class BookingDemandAdapter(HotelProvider):
         if not isinstance(data_rows, list) or not data_rows:
             return []
 
-        results: List[NormalizedHotel] = []
+        results: list[NormalizedHotel] = []
         for item in data_rows:
             acc_id = str(item.get("id") or "")
             if not acc_id:
@@ -203,14 +204,14 @@ class BookingDemandAdapter(HotelProvider):
     async def get_offers(
         self,
         hotel_id: str,
-        check_in: Optional[str] = None,
-        check_out: Optional[str] = None,
+        check_in: str | None = None,
+        check_out: str | None = None,
         adults: int = 2,
         rooms: int = 1,
         currency: str = "USD",
-        hotel_name: Optional[str] = None,
-        city: Optional[str] = None,
-    ) -> List[NormalizedHotelOffer]:
+        hotel_name: str | None = None,
+        city: str | None = None,
+    ) -> list[NormalizedHotelOffer]:
         if not self.is_enabled():
             return []
 
@@ -231,7 +232,7 @@ class BookingDemandAdapter(HotelProvider):
             )
 
         acc_int = int(hotel_id) if str(hotel_id).isdigit() else 10001
-        payload: Dict[str, Any] = {
+        payload: dict[str, Any] = {
             "checkin": ci,
             "checkout": co,
             "accommodations": [acc_int],
@@ -256,7 +257,7 @@ class BookingDemandAdapter(HotelProvider):
         if not isinstance(data_rows, list) or not data_rows:
             return []
 
-        offers: List[NormalizedHotelOffer] = []
+        offers: list[NormalizedHotelOffer] = []
         for item in data_rows:
             price_obj = item.get("price", {}) if isinstance(item.get("price"), dict) else {}
             total_val = float(price_obj.get("total") or price_obj.get("book") or 0.0)
@@ -293,13 +294,13 @@ class BookingDemandAdapter(HotelProvider):
     async def build_redirect_url(
         self,
         hotel_id: str,
-        check_in: Optional[str] = None,
-        check_out: Optional[str] = None,
+        check_in: str | None = None,
+        check_out: str | None = None,
         adults: int = 2,
         rooms: int = 1,
-        hotel_name: Optional[str] = None,
-        city: Optional[str] = None,
-        deep_link: Optional[str] = None,
+        hotel_name: str | None = None,
+        city: str | None = None,
+        deep_link: str | None = None,
     ) -> RedirectResponseSchema:
         if deep_link and deep_link.startswith("http"):
             return RedirectResponseSchema(
@@ -336,4 +337,3 @@ class BookingDemandAdapter(HotelProvider):
             link_type="search",
             source="live" if self.is_enabled() else "mock",
         )
-
