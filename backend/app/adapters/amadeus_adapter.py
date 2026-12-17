@@ -10,7 +10,6 @@ by default in Settings (`AMADEUS_ENABLED = False`) so it never crashes the appli
 
 import logging
 import warnings
-from typing import List, Optional
 
 from app.adapters.base import FlightProvider, HotelProvider
 from app.schemas.providers import (
@@ -55,26 +54,26 @@ class AmadeusAdapter(HotelProvider, FlightProvider):
     async def search_hotels(
         self,
         query: str,
-        check_in: Optional[str] = None,
-        check_out: Optional[str] = None,
+        check_in: str | None = None,
+        check_out: str | None = None,
         adults: int = 2,
         rooms: int = 1,
         currency: str = "USD",
-    ) -> List[NormalizedHotel]:
+    ) -> list[NormalizedHotel]:
         self._warn_deprecated()
         return []
 
     async def get_offers(
         self,
         hotel_id: str,
-        check_in: Optional[str] = None,
-        check_out: Optional[str] = None,
+        check_in: str | None = None,
+        check_out: str | None = None,
         adults: int = 2,
         rooms: int = 1,
         currency: str = "USD",
-        hotel_name: Optional[str] = None,
-        city: Optional[str] = None,
-    ) -> List[NormalizedHotelOffer]:
+        hotel_name: str | None = None,
+        city: str | None = None,
+    ) -> list[NormalizedHotelOffer]:
         self._warn_deprecated()
         return []
 
@@ -83,24 +82,24 @@ class AmadeusAdapter(HotelProvider, FlightProvider):
         origin: str,
         destination: str,
         departure_date: str,
-        return_date: Optional[str] = None,
+        return_date: str | None = None,
         adults: int = 1,
         cabin_class: str = "economy",
         currency: str = "USD",
-    ) -> List[NormalizedFlightOffer]:
+    ) -> list[NormalizedFlightOffer]:
         self._warn_deprecated()
         return []
 
     async def build_redirect_url(
         self,
         hotel_id: str = "",
-        check_in: Optional[str] = None,
-        check_out: Optional[str] = None,
+        check_in: str | None = None,
+        check_out: str | None = None,
         adults: int = 2,
         rooms: int = 1,
-        hotel_name: Optional[str] = None,
-        city: Optional[str] = None,
-        deep_link: Optional[str] = None,
+        hotel_name: str | None = None,
+        city: str | None = None,
+        deep_link: str | None = None,
         **kwargs,
     ) -> RedirectResponseSchema:
         self._warn_deprecated()
@@ -115,4 +114,3 @@ class AmadeusAdapter(HotelProvider, FlightProvider):
 
 
 amadeus_adapter = AmadeusAdapter()
-

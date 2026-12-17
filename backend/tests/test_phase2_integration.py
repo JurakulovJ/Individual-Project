@@ -1,5 +1,5 @@
-import pytest
 from fastapi.testclient import TestClient
+
 from app.main import app
 
 client = TestClient(app)
@@ -115,6 +115,3 @@ def test_istanbul_hotel_search_with_lower_stars_and_bb():
     assert data["total_count"] >= 2
     assert len(data["items"]) >= 2
     assert all(h["stars"] in (0, 2) for h in data["items"])
-
-
-

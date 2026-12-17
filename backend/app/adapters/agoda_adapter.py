@@ -14,8 +14,9 @@ Official Documentation:
 """
 
 from datetime import datetime
-from typing import Any, Dict, List, Optional
+from typing import Any
 from urllib.parse import quote_plus
+
 import httpx
 
 from app.adapters.base import AsyncHttpHelper, HotelProvider, TTLCache
@@ -28,7 +29,7 @@ from app.schemas.providers import (
 from app.services.deeplinks import normalize_to_iso_date
 
 
-def _compute_nights(check_in: Optional[str], check_out: Optional[str]) -> int:
+def _compute_nights(check_in: str | None, check_out: str | None) -> int:
     try:
         ci = datetime.strptime(normalize_to_iso_date(check_in, "2026-11-12"), "%Y-%m-%d")
         co = datetime.strptime(normalize_to_iso_date(check_out, "2026-11-19"), "%Y-%m-%d")
@@ -50,10 +51,10 @@ class AgodaAdapter(HotelProvider):
 
     def __init__(
         self,
-        site_id: Optional[str] = None,
-        api_key: Optional[str] = None,
-        base_url: Optional[str] = None,
-        http_client: Optional[httpx.AsyncClient] = None,
+        site_id: str | None = None,
+        api_key: str | None = None,
+        base_url: str | None = None,
+        http_client: httpx.AsyncClient | None = None,
     ) -> None:
         self._site_id = site_id
         self._api_key = api_key
@@ -79,7 +80,7 @@ class AgodaAdapter(HotelProvider):
             return bool(self.site_id and self.api_key)
         return settings.is_agoda_active
 
-    def _headers(self) -> Dict[str, str]:
+    def _headers(self) -> dict[str, str]:
         return {
             "Authorization": f"{self.site_id}:{self.api_key}",
             "Content-Type": "application/json",
@@ -89,12 +90,12 @@ class AgodaAdapter(HotelProvider):
     async def search_hotels(
         self,
         query: str,
-        check_in: Optional[str] = None,
-        check_out: Optional[str] = None,
+        check_in: str | None = None,
+        check_out: str | None = None,
         adults: int = 2,
         rooms: int = 1,
         currency: str = "USD",
-    ) -> List[NormalizedHotel]:
+    ) -> list[NormalizedHotel]:
         if not self.is_enabled():
             return []
 
@@ -108,7 +109,7 @@ class AgodaAdapter(HotelProvider):
             return cached
 
         city_id = int(query) if query and query.strip().isdigit() else 9395
-        payload: Dict[str, Any] = {
+        payload: dict[str, Any] = {
             "criteria": {
                 "checkInDate": ci,
                 "checkOutDate": co,
@@ -133,7 +134,7 @@ class AgodaAdapter(HotelProvider):
         if not isinstance(rows, list) or not rows:
             return []
 
-        hotels: List[NormalizedHotel] = []
+        hotels: list[NormalizedHotel] = []
         for item in rows:
             hid = str(item.get("hotelId") or "")
             if not hid:
@@ -186,14 +187,14 @@ class AgodaAdapter(HotelProvider):
     async def get_offers(
         self,
         hotel_id: str,
-        check_in: Optional[str] = None,
-        check_out: Optional[str] = None,
+        check_in: str | None = None,
+        check_out: str | None = None,
         adults: int = 2,
         rooms: int = 1,
         currency: str = "USD",
-        hotel_name: Optional[str] = None,
-        city: Optional[str] = None,
-    ) -> List[NormalizedHotelOffer]:
+        hotel_name: str | None = None,
+        city: str | None = None,
+    ) -> list[NormalizedHotelOffer]:
         if not self.is_enabled():
             return []
 
@@ -207,7 +208,7 @@ class AgodaAdapter(HotelProvider):
             return cached
 
         numeric_id = int(hotel_id) if str(hotel_id).isdigit() else 10001
-        payload: Dict[str, Any] = {
+        payload: dict[str, Any] = {
             "criteria": {
                 "checkInDate": ci,
                 "checkOutDate": co,
@@ -232,7 +233,7 @@ class AgodaAdapter(HotelProvider):
         if not isinstance(rows, list) or not rows:
             return []
 
-        offers: List[NormalizedHotelOffer] = []
+        offers: list[NormalizedHotelOffer] = []
         for item in rows:
             daily = float(item.get("dailyRate") or 0.0)
             if daily <= 0:
@@ -268,13 +269,13 @@ class AgodaAdapter(HotelProvider):
     async def build_redirect_url(
         self,
         hotel_id: str,
-        check_in: Optional[str] = None,
-        check_out: Optional[str] = None,
+        check_in: str | None = None,
+        check_out: str | None = None,
         adults: int = 2,
         rooms: int = 1,
-        hotel_name: Optional[str] = None,
-        city: Optional[str] = None,
-        deep_link: Optional[str] = None,
+        hotel_name: str | None = None,
+        city: str | None = None,
+        deep_link: str | None = None,
     ) -> RedirectResponseSchema:
         if deep_link and deep_link.startswith("http"):
             return RedirectResponseSchema(
@@ -310,4 +311,3 @@ class AgodaAdapter(HotelProvider):
             link_type="search",
             source="live" if self.is_enabled() else "mock",
         )
-

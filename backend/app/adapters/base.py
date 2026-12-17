@@ -3,7 +3,8 @@ import logging
 import re
 import time
 from abc import ABC, abstractmethod
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
+
 import httpx
 
 from app.core.config import settings
@@ -54,9 +55,9 @@ class TTLCache:
 
     def __init__(self, default_ttl_seconds: int = 600) -> None:
         self.default_ttl = default_ttl_seconds
-        self._store: Dict[str, Tuple[float, Any]] = {}
+        self._store: dict[str, tuple[float, Any]] = {}
 
-    def get(self, key: str) -> Optional[Any]:
+    def get(self, key: str) -> Any | None:
         entry = self._store.get(key)
         if not entry:
             return None
@@ -66,7 +67,7 @@ class TTLCache:
             return None
         return val
 
-    def set(self, key: str, value: Any, ttl_seconds: Optional[int] = None) -> None:
+    def set(self, key: str, value: Any, ttl_seconds: int | None = None) -> None:
         ttl = ttl_seconds if ttl_seconds is not None else self.default_ttl
         self._store[key] = (time.time() + ttl, value)
 
@@ -80,7 +81,7 @@ class SlidingWindowRateLimiter:
     def __init__(self, max_requests: int = 50, window_seconds: float = 60.0) -> None:
         self.max_requests = max_requests
         self.window_seconds = window_seconds
-        self._timestamps: List[float] = []
+        self._timestamps: list[float] = []
 
     def allow_request(self) -> bool:
         now = time.time()
@@ -103,10 +104,10 @@ class AsyncHttpHelper:
     def __init__(
         self,
         provider_name: str,
-        timeout_seconds: Optional[float] = None,
-        max_retries: Optional[int] = None,
+        timeout_seconds: float | None = None,
+        max_retries: int | None = None,
         backoff_base: float = 0.25,
-        client: Optional[httpx.AsyncClient] = None,
+        client: httpx.AsyncClient | None = None,
     ) -> None:
         self.provider_name = provider_name
         self.timeout_seconds = timeout_seconds or settings.HTTP_TIMEOUT_SECONDS
@@ -119,14 +120,14 @@ class AsyncHttpHelper:
         method: str,
         url: str,
         *,
-        headers: Optional[Dict[str, str]] = None,
-        params: Optional[Dict[str, Any]] = None,
-        json_body: Optional[Dict[str, Any]] = None,
-        data: Optional[Dict[str, Any]] = None,
+        headers: dict[str, str] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: dict[str, Any] | None = None,
+        data: dict[str, Any] | None = None,
     ) -> httpx.Response:
         safe_url = scrub_secrets(url)
         attempts = max(1, self.max_retries + 1)
-        last_exc: Optional[Exception] = None
+        last_exc: Exception | None = None
 
         for attempt in range(1, attempts + 1):
             try:
@@ -191,7 +192,7 @@ class AsyncHttpHelper:
 
                 return resp
 
-            except (httpx.TimeoutException, asyncio.TimeoutError) as exc:
+            except (TimeoutError, httpx.TimeoutException) as exc:
                 last_exc = exc
                 logger.warning(
                     "[%s] Timeout on %s (attempt %d/%d)",
@@ -245,12 +246,12 @@ class HotelProvider(ABC):
     async def search_hotels(
         self,
         query: str,
-        check_in: Optional[str] = None,
-        check_out: Optional[str] = None,
+        check_in: str | None = None,
+        check_out: str | None = None,
         adults: int = 2,
         rooms: int = 1,
         currency: str = "USD",
-    ) -> List[NormalizedHotel]:
+    ) -> list[NormalizedHotel]:
         """Search hotels for a given destination query."""
         raise NotImplementedError
 
@@ -258,14 +259,14 @@ class HotelProvider(ABC):
     async def get_offers(
         self,
         hotel_id: str,
-        check_in: Optional[str] = None,
-        check_out: Optional[str] = None,
+        check_in: str | None = None,
+        check_out: str | None = None,
         adults: int = 2,
         rooms: int = 1,
         currency: str = "USD",
-        hotel_name: Optional[str] = None,
-        city: Optional[str] = None,
-    ) -> List[NormalizedHotelOffer]:
+        hotel_name: str | None = None,
+        city: str | None = None,
+    ) -> list[NormalizedHotelOffer]:
         """Fetch room/rate offers for a specific hotel."""
         raise NotImplementedError
 
@@ -273,13 +274,13 @@ class HotelProvider(ABC):
     async def build_redirect_url(
         self,
         hotel_id: str,
-        check_in: Optional[str] = None,
-        check_out: Optional[str] = None,
+        check_in: str | None = None,
+        check_out: str | None = None,
         adults: int = 2,
         rooms: int = 1,
-        hotel_name: Optional[str] = None,
-        city: Optional[str] = None,
-        deep_link: Optional[str] = None,
+        hotel_name: str | None = None,
+        city: str | None = None,
+        deep_link: str | None = None,
     ) -> RedirectResponseSchema:
         """Build an official affiliate/deep link or documented search URL on the partner platform."""
         raise NotImplementedError
@@ -305,11 +306,11 @@ class FlightProvider(ABC):
         origin: str,
         destination: str,
         departure_date: str,
-        return_date: Optional[str] = None,
+        return_date: str | None = None,
         adults: int = 1,
         cabin_class: str = "economy",
         currency: str = "USD",
-    ) -> List[NormalizedFlightOffer]:
+    ) -> list[NormalizedFlightOffer]:
         """Search flight schedules/offers from the official airline API."""
         raise NotImplementedError
 
@@ -320,11 +321,10 @@ class FlightProvider(ABC):
         origin: str,
         destination: str,
         departure_date: str,
-        return_date: Optional[str] = None,
+        return_date: str | None = None,
         adults: int = 1,
         cabin_class: str = "economy",
-        deep_link: Optional[str] = None,
+        deep_link: str | None = None,
     ) -> RedirectResponseSchema:
         """Build an official airline booking redirect URL."""
         raise NotImplementedError
-

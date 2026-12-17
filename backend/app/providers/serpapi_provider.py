@@ -1,9 +1,9 @@
-from typing import List, Optional, Dict, Any
 import httpx
+
 from app.core.config import settings
 from app.schemas.booking import (
-    HotelItem,
     HotelCoordinates,
+    HotelItem,
     HotelProviderOffer,
 )
 from app.services.deeplinks import build_hotel_provider_offers, normalize_to_iso_date
@@ -20,10 +20,10 @@ class SerpApiComparisonProvider:
     async def fetch_live_hotels(
         self,
         city: str,
-        check_in: Optional[str] = None,
-        check_out: Optional[str] = None,
+        check_in: str | None = None,
+        check_out: str | None = None,
         adults: int = 2,
-    ) -> List[HotelItem]:
+    ) -> list[HotelItem]:
         if not settings.has_valid_serpapi_key:
             return []
         ci = normalize_to_iso_date(check_in, "2026-11-12")
@@ -45,7 +45,7 @@ class SerpApiComparisonProvider:
                     return []
                 payload = resp.json()
                 props = payload.get("properties", [])
-                results: List[HotelItem] = []
+                results: list[HotelItem] = []
                 for idx, prop in enumerate(props[:25]):
                     name = prop.get("name") or f"Hotel {city} {idx + 1}"
                     stars = int(prop.get("extracted_hotel_class") or 5)
@@ -119,4 +119,3 @@ class SerpApiComparisonProvider:
 
 
 serpapi_provider = SerpApiComparisonProvider()
-

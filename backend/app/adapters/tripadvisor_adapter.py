@@ -16,7 +16,8 @@ Official Documentation:
 """
 
 import logging
-from typing import Any, Dict, List, Optional
+from typing import Any
+
 import httpx
 
 from app.adapters.base import AsyncHttpHelper, RateLimitException, TTLCache
@@ -38,10 +39,10 @@ class TripadvisorContentAdapter:
 
     def __init__(
         self,
-        api_key: Optional[str] = None,
-        base_url: Optional[str] = None,
-        daily_quota: Optional[int] = None,
-        http_client: Optional[httpx.AsyncClient] = None,
+        api_key: str | None = None,
+        base_url: str | None = None,
+        daily_quota: int | None = None,
+        http_client: httpx.AsyncClient | None = None,
     ) -> None:
         self._api_key = api_key
         self._base_url = (base_url or settings.TRIPADVISOR_BASE_URL).rstrip("/")
@@ -73,16 +74,16 @@ class TripadvisorContentAdapter:
             )
         self.call_count += 1
 
-    async def get_offers(self, *args, **kwargs) -> List[NormalizedHotelOffer]:
+    async def get_offers(self, *args, **kwargs) -> list[NormalizedHotelOffer]:
         """Tripadvisor Content API does NOT provide hotel pricing or booking offers."""
         return []
 
     async def fetch_hotel_content(
         self,
         hotel_name: str,
-        city: Optional[str] = None,
+        city: str | None = None,
         language: str = "ru",
-    ) -> Optional[TripadvisorContentData]:
+    ) -> TripadvisorContentData | None:
         if not self.is_enabled():
             return None
 
@@ -127,10 +128,10 @@ class TripadvisorContentAdapter:
             headers=headers,
             params={"key": self.api_key, "language": language},
         )
-        details: Dict[str, Any] = details_resp.json() if details_resp.status_code == 200 else {}
+        details: dict[str, Any] = details_resp.json() if details_resp.status_code == 200 else {}
 
         # Step 3: Location Photos (`GET /location/{locationId}/photos`)
-        photos: List[str] = []
+        photos: list[str] = []
         if self.call_count < self.daily_quota:
             self._consume_quota()
             photos_resp = await self._http.request(
@@ -152,7 +153,7 @@ class TripadvisorContentAdapter:
                         photos.append(url)
 
         # Step 4: Location Reviews (`GET /location/{locationId}/reviews`)
-        reviews: List[Dict[str, Any]] = []
+        reviews: list[dict[str, Any]] = []
         if self.call_count < self.daily_quota:
             self._consume_quota()
             rev_resp = await self._http.request(
@@ -187,4 +188,3 @@ class TripadvisorContentAdapter:
         )
         self._cache.set(cache_key, content)
         return content
-

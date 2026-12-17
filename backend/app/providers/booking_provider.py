@@ -1,7 +1,8 @@
 from datetime import datetime
-from typing import List, Optional, Dict, Any
+
 import httpx
 
+from app.adapters.mock_provider import mock_provider
 from app.core.config import settings
 from app.providers.base import BaseHotelProvider, TTLCache
 from app.providers.serpapi_provider import serpapi_provider
@@ -10,12 +11,10 @@ from app.schemas.booking import (
     HotelFilterFacets,
     HotelItem,
     HotelLocationSuggestion,
-    HotelProviderOffer,
     HotelSearchResponse,
 )
-from app.adapters.mock_provider import mock_provider
-from app.services.catalog_engine import generate_city_hotels, CITY_PROFILES
-from app.services.deeplinks import build_hotel_provider_offers, normalize_to_iso_date
+from app.services.catalog_engine import CITY_PROFILES, generate_city_hotels
+from app.services.deeplinks import normalize_to_iso_date
 
 
 class BookingHotelProvider(BaseHotelProvider):
@@ -30,13 +29,13 @@ class BookingHotelProvider(BaseHotelProvider):
     def __init__(self) -> None:
         self._cache = TTLCache(default_ttl_seconds=300)
 
-    def _headers(self) -> Dict[str, str]:
+    def _headers(self) -> dict[str, str]:
         return {
             "X-RapidAPI-Key": settings.RAPIDAPI_KEY.strip(),
             "X-RapidAPI-Host": settings.RAPIDAPI_BOOKING_HOST.strip(),
         }
 
-    def _compute_nights(self, check_in: Optional[str], check_out: Optional[str]) -> int:
+    def _compute_nights(self, check_in: str | None, check_out: str | None) -> int:
         try:
             ci = datetime.strptime(normalize_to_iso_date(check_in, "2026-11-12"), "%Y-%m-%d")
             co = datetime.strptime(normalize_to_iso_date(check_out, "2026-11-19"), "%Y-%m-%d")
@@ -45,9 +44,7 @@ class BookingHotelProvider(BaseHotelProvider):
         except Exception:
             return 7
 
-    async def search_locations(
-        self, query: str, locale: str = "ru"
-    ) -> List[HotelLocationSuggestion]:
+    async def search_locations(self, query: str, locale: str = "ru") -> list[HotelLocationSuggestion]:
         q = (query or "").strip() or "Стамбул"
         cache_key = f"booking_loc:{locale}:{q.lower()}"
         cached = self._cache.get(cache_key)
@@ -68,7 +65,7 @@ class BookingHotelProvider(BaseHotelProvider):
                         payload = resp.json()
                         data_list = payload.get("data", []) if isinstance(payload, dict) else payload
                         if isinstance(data_list, list) and len(data_list) > 0:
-                            results: List[HotelLocationSuggestion] = []
+                            results: list[HotelLocationSuggestion] = []
                             for item in data_list[:8]:
                                 name = item.get("name") or q
                                 country = item.get("country") or ""
@@ -92,7 +89,7 @@ class BookingHotelProvider(BaseHotelProvider):
 
         # 2. Local fast match from CITY_PROFILES + MockProvider destinations
         q_low = q.lower()
-        local_matches: List[HotelLocationSuggestion] = []
+        local_matches: list[HotelLocationSuggestion] = []
         for idx, (key, prof) in enumerate(CITY_PROFILES.items()):
             if (
                 q_low in prof["city_ru"].lower()
@@ -130,7 +127,7 @@ class BookingHotelProvider(BaseHotelProvider):
                     if resp.status_code == 200:
                         data = resp.json()
                         if isinstance(data, list) and len(data) > 0:
-                            live_results: List[HotelLocationSuggestion] = []
+                            live_results: list[HotelLocationSuggestion] = []
                             for idx, item in enumerate(data[:8]):
                                 code = item.get("code") or "IST"
                                 name = item.get("name") or q
@@ -172,17 +169,17 @@ class BookingHotelProvider(BaseHotelProvider):
 
     async def search_hotels(
         self,
-        destination: Optional[str] = None,
-        check_in: Optional[str] = None,
-        check_out: Optional[str] = None,
+        destination: str | None = None,
+        check_in: str | None = None,
+        check_out: str | None = None,
         guests: int = 2,
         rooms: int = 1,
-        stars: Optional[List[int]] = None,
-        meal_plans: Optional[List[str]] = None,
-        free_cancellation: Optional[bool] = None,
-        hotel_name: Optional[str] = None,
+        stars: list[int] | None = None,
+        meal_plans: list[str] | None = None,
+        free_cancellation: bool | None = None,
+        hotel_name: str | None = None,
         sort_by: str = "popular",
-        bbox: Optional[str] = None,
+        bbox: str | None = None,
     ) -> HotelSearchResponse:
         raw_dest = (destination or "Нью-Йорк").strip()
         q_city = raw_dest.split(",")[0].strip()
@@ -227,16 +224,16 @@ class BookingHotelProvider(BaseHotelProvider):
 
     def _filter_and_sort_hotels(
         self,
-        pool: List[HotelItem],
+        pool: list[HotelItem],
         city_label: str,
         city_center: HotelCoordinates,
         source: str,
-        stars: Optional[List[int]],
-        meal_plans: Optional[List[str]],
-        free_cancellation: Optional[bool],
-        hotel_name: Optional[str],
+        stars: list[int] | None,
+        meal_plans: list[str] | None,
+        free_cancellation: bool | None,
+        hotel_name: str | None,
         sort_by: str,
-        bbox: Optional[str],
+        bbox: str | None,
     ) -> HotelSearchResponse:
         meal_counts = {"RO": 0, "BB": 0, "HB": 0, "FB": 0, "AI": 0}
         star_counts = {"5": 0, "4": 0, "3": 0, "2": 0, "0": 0}
@@ -262,9 +259,9 @@ class BookingHotelProvider(BaseHotelProvider):
                     min_lat, min_lng, max_lat, max_lng = parts
                     if abs(min_lat) <= 90 and abs(max_lat) <= 90:
                         in_bounds = [
-                            h for h in filtered
-                            if min_lat <= h.coordinates.lat <= max_lat
-                            and min_lng <= h.coordinates.lng <= max_lng
+                            h
+                            for h in filtered
+                            if min_lat <= h.coordinates.lat <= max_lat and min_lng <= h.coordinates.lng <= max_lng
                         ]
                         if in_bounds:
                             filtered = in_bounds

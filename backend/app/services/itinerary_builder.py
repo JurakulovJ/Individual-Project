@@ -1,17 +1,18 @@
 import asyncio
 import uuid
 from datetime import datetime, timedelta
-from typing import List, Dict, Any
-from app.schemas.plan import (
-    TravelConstraints,
-    ItineraryResponse,
-    DayPlan,
-    ActivityItem,
-)
+from typing import Any
+
 from app.adapters.mock_provider import mock_provider
-from app.services.booking_repository import booking_repo
 from app.providers.aviasales_provider import aviasales_flight_provider
 from app.providers.booking_provider import booking_hotel_provider
+from app.schemas.plan import (
+    ActivityItem,
+    DayPlan,
+    ItineraryResponse,
+    TravelConstraints,
+)
+from app.services.booking_repository import booking_repo
 from app.services.deeplinks import build_transfer_provider_offers
 
 
@@ -80,7 +81,7 @@ async def build_itinerary_async(constraints: TravelConstraints) -> ItineraryResp
     bundle_2_price = round(alt_hotel.total_price + alt_flight.tariffs[0].price + vip_transfer.price, 2)
     bundle_2_old = round(alt_hotel.old_price + alt_flight.tariffs[0].old_price + vip_transfer.old_price, 2)
 
-    recommended_bundles: List[Dict[str, Any]] = [
+    recommended_bundles: list[dict[str, Any]] = [
         {
             "id": f"ai-bundle-{top_hotel.id}",
             "title": f"AI Пакет: {city_ru} ({top_hotel.name} {top_hotel.stars}★)",
@@ -216,13 +217,13 @@ async def build_itinerary_async(constraints: TravelConstraints) -> ItineraryResp
     }
 
     curated_activities = mock_provider.get_curated_activities(dest_info.get("city", city))
-    days_plan: List[DayPlan] = []
+    days_plan: list[DayPlan] = []
     act_idx = 0
     num_curated = len(curated_activities)
 
     for d in range(1, total_days + 1):
         day_date = (start_dt + timedelta(days=d - 1)).isoformat()
-        day_activities: List[ActivityItem] = []
+        day_activities: list[ActivityItem] = []
 
         if d == 1:
             day_title = f"Прилёт и заселение в {top_hotel.name} ({city_ru})"

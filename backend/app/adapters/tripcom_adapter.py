@@ -11,8 +11,8 @@ Official Documentation:
 """
 
 from datetime import datetime
-from typing import Any, Dict, List, Optional
 from urllib.parse import quote_plus
+
 import httpx
 
 from app.adapters.base import AsyncHttpHelper, HotelProvider, TTLCache
@@ -25,7 +25,7 @@ from app.schemas.providers import (
 from app.services.deeplinks import normalize_to_iso_date
 
 
-def _compute_nights(check_in: Optional[str], check_out: Optional[str]) -> int:
+def _compute_nights(check_in: str | None, check_out: str | None) -> int:
     try:
         ci = datetime.strptime(normalize_to_iso_date(check_in, "2026-11-12"), "%Y-%m-%d")
         co = datetime.strptime(normalize_to_iso_date(check_out, "2026-11-19"), "%Y-%m-%d")
@@ -47,11 +47,11 @@ class TripComAdapter(HotelProvider):
 
     def __init__(
         self,
-        alliance_id: Optional[str] = None,
-        sid: Optional[str] = None,
-        api_key: Optional[str] = None,
-        base_url: Optional[str] = None,
-        http_client: Optional[httpx.AsyncClient] = None,
+        alliance_id: str | None = None,
+        sid: str | None = None,
+        api_key: str | None = None,
+        base_url: str | None = None,
+        http_client: httpx.AsyncClient | None = None,
     ) -> None:
         self._alliance_id = alliance_id
         self._sid = sid
@@ -85,12 +85,12 @@ class TripComAdapter(HotelProvider):
     async def search_hotels(
         self,
         query: str,
-        check_in: Optional[str] = None,
-        check_out: Optional[str] = None,
+        check_in: str | None = None,
+        check_out: str | None = None,
         adults: int = 2,
         rooms: int = 1,
         currency: str = "USD",
-    ) -> List[NormalizedHotel]:
+    ) -> list[NormalizedHotel]:
         if not self.is_enabled():
             return []
 
@@ -126,7 +126,7 @@ class TripComAdapter(HotelProvider):
             if resp.status_code == 200:
                 body = resp.json()
                 items = body.get("hotels", []) if isinstance(body, dict) else []
-                results: List[NormalizedHotel] = []
+                results: list[NormalizedHotel] = []
                 for row in items:
                     hid = str(row.get("hotelId") or "")
                     if not hid:
@@ -156,14 +156,14 @@ class TripComAdapter(HotelProvider):
     async def get_offers(
         self,
         hotel_id: str,
-        check_in: Optional[str] = None,
-        check_out: Optional[str] = None,
+        check_in: str | None = None,
+        check_out: str | None = None,
         adults: int = 2,
         rooms: int = 1,
         currency: str = "USD",
-        hotel_name: Optional[str] = None,
-        city: Optional[str] = None,
-    ) -> List[NormalizedHotelOffer]:
+        hotel_name: str | None = None,
+        city: str | None = None,
+    ) -> list[NormalizedHotelOffer]:
         if not self.is_enabled():
             return []
 
@@ -193,7 +193,7 @@ class TripComAdapter(HotelProvider):
             if resp.status_code == 200:
                 body = resp.json()
                 rows = body.get("offers", []) if isinstance(body, dict) else []
-                offers: List[NormalizedHotelOffer] = []
+                offers: list[NormalizedHotelOffer] = []
                 for row in rows:
                     total = float(row.get("totalPrice") or 0.0)
                     if total <= 0:
@@ -225,13 +225,13 @@ class TripComAdapter(HotelProvider):
     async def build_redirect_url(
         self,
         hotel_id: str,
-        check_in: Optional[str] = None,
-        check_out: Optional[str] = None,
+        check_in: str | None = None,
+        check_out: str | None = None,
         adults: int = 2,
         rooms: int = 1,
-        hotel_name: Optional[str] = None,
-        city: Optional[str] = None,
-        deep_link: Optional[str] = None,
+        hotel_name: str | None = None,
+        city: str | None = None,
+        deep_link: str | None = None,
     ) -> RedirectResponseSchema:
         if deep_link and deep_link.startswith("http"):
             return RedirectResponseSchema(
@@ -269,4 +269,3 @@ class TripComAdapter(HotelProvider):
             link_type="search",
             source="live" if self.is_enabled() else "mock",
         )
-

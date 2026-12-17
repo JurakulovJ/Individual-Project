@@ -5,6 +5,7 @@ All external HTTP calls are mocked via `httpx.MockTransport` — zero real netwo
 """
 
 import warnings
+
 import httpx
 import pytest
 from fastapi.testclient import TestClient
@@ -398,9 +399,7 @@ async def test_registry_partial_failure_resilience():
         )
     )
     fail_client = httpx.AsyncClient(
-        transport=httpx.MockTransport(
-            lambda req: httpx.Response(429, headers={"Retry-After": "0.01"})
-        )
+        transport=httpx.MockTransport(lambda req: httpx.Response(429, headers={"Retry-After": "0.01"}))
     )
 
     booking_ok = BookingDemandAdapter(api_token="b_tok", affiliate_id="123", http_client=ok_client)
@@ -467,4 +466,3 @@ def test_stage3_rest_endpoints_mock_mode():
     f_redir = resp_flt_redir.json()
     assert f_redir["target_url"].startswith("https://")
     assert f_redir["link_type"] == "search"
-

@@ -1,13 +1,15 @@
-from typing import List, Dict, Any
+from typing import Any
+
 from fastapi import APIRouter, HTTPException
+
+from app.adapters.mock_provider import mock_provider
 from app.schemas.plan import (
     ConstraintExtractionRequest,
-    TravelConstraints,
     ItineraryResponse,
+    TravelConstraints,
 )
 from app.services.extractor import extract_constraints_from_prompt
 from app.services.itinerary_builder import build_itinerary_async
-from app.adapters.mock_provider import mock_provider
 
 router = APIRouter(prefix="", tags=["Travel Planning & Itineraries"])
 
@@ -33,8 +35,8 @@ async def generate_itinerary(constraints: TravelConstraints) -> ItineraryRespons
     return await build_itinerary_async(constraints)
 
 
-@router.get("/plan/destinations", response_model=List[Dict[str, Any]])
-async def get_destinations() -> List[Dict[str, Any]]:
+@router.get("/plan/destinations", response_model=list[dict[str, Any]])
+async def get_destinations() -> list[dict[str, Any]]:
     """
     Retrieve curated destination catalog and supported cities.
     """

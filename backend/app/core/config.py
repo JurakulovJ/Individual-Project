@@ -1,4 +1,3 @@
-from typing import List
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 PLACEHOLDER_VALUES = {
@@ -108,7 +107,7 @@ class Settings(BaseSettings):
     )
 
     @property
-    def cors_origin_list(self) -> List[str]:
+    def cors_origin_list(self) -> list[str]:
         return [origin.strip() for origin in self.CORS_ORIGINS.split(",") if origin.strip()]
 
     # Official Hotel Provider Activation Flags
@@ -151,19 +150,23 @@ class Settings(BaseSettings):
 
     @property
     def any_live_hotel_provider_active(self) -> bool:
-        return any([
-            self.is_booking_demand_active,
-            self.is_agoda_active,
-            self.is_tripcom_active,
-        ])
+        return any(
+            [
+                self.is_booking_demand_active,
+                self.is_agoda_active,
+                self.is_tripcom_active,
+            ]
+        )
 
     @property
     def any_live_flight_provider_active(self) -> bool:
-        return any([
-            self.is_lufthansa_active,
-            self.is_turkish_ndc_active,
-            self.is_transavia_active,
-        ])
+        return any(
+            [
+                self.is_lufthansa_active,
+                self.is_turkish_ndc_active,
+                self.is_transavia_active,
+            ]
+        )
 
     @property
     def effective_mock_mode(self) -> bool:
