@@ -197,6 +197,16 @@ To run each service manually in separate terminal windows:
 
 Both services work out of the box with default mock data (`USE_MOCK_PROVIDERS=true`), meaning **no external API keys are required for local development and testing**.
 
+### 🏨 Real hotels and photos (SerpApi)
+
+Without API keys, hotel search shows a **generated demo catalog**: invented hotels with illustrative stock photos, marked "Демо-данные" in the UI. For real hotels with their real photos, ratings and partner prices:
+
+1. Create a free account at [serpapi.com](https://serpapi.com) and copy your API key.
+2. Add it to `backend/.env`: `SERPAPI_API_KEY=your_key`
+3. Restart the backend.
+
+Each new search uses one SerpApi credit. Results are cached for 6 hours (`SERPAPI_CACHE_TTL_SECONDS`), so repeated searches are free. If the key is missing, invalid or out of credits, the app falls back to the demo catalog and reports the problem in the response's `errors` field.
+
 To customize API credentials, copy `.env.example` to `backend/.env`:
 
 ```bash
