@@ -44,28 +44,28 @@ export default function FlightDetailView({
   );
 
   return (
-    <div className="min-h-screen bg-[#F4F5F7] py-5 px-4">
-      <div className="max-w-[1120px] mx-auto space-y-5">
+    <div className="min-h-screen bg-[#f4f4f4] text-[#2d3137] py-4 px-3 sm:px-5">
+      <div className="max-w-[1120px] mx-auto space-y-4">
         {/* Top Breadcrumb (`← Назад к результатам поиска`) */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
             onClick={onBackToResults}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-gray-200 hover:bg-gray-50 text-[13px] font-semibold text-[#111827] shadow-2xs transition-colors"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[8px] bg-white hover:bg-[#fafafa] text-[13.5px] font-medium text-[#2d3137] rh-card-shadow transition-colors cursor-pointer"
           >
-            <ArrowLeft className="w-4 h-4 text-[#2563EB]" />
+            <ArrowLeft className="w-4 h-4 text-[#4086e4]" />
             <span>Назад к результатам поиска рейсов</span>
           </button>
 
-          <div className="text-[12px] text-[#6B7280]">
+          <div className="text-[13px] text-[#868686]">
             Пассажиров: {searchParams?.flightPassengers || 1} • Класс:{' '}
             {searchParams?.cabinClass || 'Эконом'}
           </div>
         </div>
 
         {/* 1. HEADER & TARIFF SELECTOR */}
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
-          <div className="bg-[#3B424C] text-white px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div className="bg-white rounded-[14px] rh-card-shadow overflow-hidden">
+          <div className="bg-[#2d3137] text-white px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <div
                 style={{ backgroundColor: flight.airline_logo_bg || '#073590' }}
@@ -242,11 +242,10 @@ export default function FlightDetailView({
                 Ручная кладь: 1×8 кг (55×40×23 см)
               </span>
               <span
-                className={`inline-flex items-center gap-1.5 font-medium ${
-                  activeTariff.baggage_included
+                className={`inline-flex items-center gap-1.5 font-medium ${activeTariff.baggage_included
                     ? 'text-[#16A34A]'
                     : 'text-[#6B7280]'
-                }`}
+                  }`}
               >
                 <Luggage className="w-4 h-4" />
                 {activeTariff.baggage_included
@@ -269,11 +268,10 @@ export default function FlightDetailView({
                     key={t.id}
                     type="button"
                     onClick={() => setSelectedTariffId(t.id)}
-                    className={`px-4 py-2 rounded-xl text-[12px] font-bold border transition-all ${
-                      isSelected
+                    className={`px-4 py-2 rounded-xl text-[12px] font-bold border transition-all ${isSelected
                         ? 'bg-[#FFF8DB] border-[#F6D04D] text-[#111827] shadow-2xs'
                         : 'bg-gray-50 border-gray-200 text-[#4B5563] hover:bg-gray-100'
-                    }`}
+                      }`}
                   >
                     Тариф {t.name} • {t.price_label}
                   </button>
@@ -312,11 +310,10 @@ export default function FlightDetailView({
             {directOffers.map((offer) => (
               <div
                 key={offer.provider}
-                className={`p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors ${
-                  offer.is_cheapest || offer.provider_type === 'official_airline'
+                className={`p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors ${offer.is_cheapest || offer.provider_type === 'official_airline'
                     ? 'bg-[#FFFDF5] hover:bg-[#FFF9E2]'
                     : 'bg-white hover:bg-gray-50/70'
-                }`}
+                  }`}
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2.5 flex-wrap">

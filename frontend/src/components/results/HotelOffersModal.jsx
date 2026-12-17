@@ -345,8 +345,8 @@ export default function HotelOffersModal({
                       key={offer.provider}
                       onClick={() => handlePlatformRedirect(offer)}
                       className={`grid grid-cols-1 sm:grid-cols-12 items-center gap-3 px-4 py-3.5 transition-colors cursor-pointer ${offer.is_cheapest
-                          ? 'bg-[#fdf3dc]/60 hover:bg-[#fdf3dc]'
-                          : 'bg-white hover:bg-[#fafafa]'
+                        ? 'bg-[#fdf3dc]/60 hover:bg-[#fdf3dc]'
+                        : 'bg-white hover:bg-[#fafafa]'
                         }`}
                     >
                       {/* Col 1: Partner Logo & Name */}
@@ -387,8 +387,8 @@ export default function HotelOffersModal({
                         </div>
                         <div
                           className={`flex items-center gap-1.5 text-[12.5px] ${offer.free_cancellation
-                              ? 'text-[#1FA614]'
-                              : 'text-[#868686]'
+                            ? 'text-[#1FA614]'
+                            : 'text-[#868686]'
                             }`}
                         >
                           <RotateCcw className="w-3.5 h-3.5 shrink-0" />

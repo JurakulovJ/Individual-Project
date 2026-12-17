@@ -64,11 +64,10 @@ function RateHawkCheckbox({ checked, onChange }) {
       role="checkbox"
       aria-checked={checked}
       onClick={onChange}
-      className={`w-[18px] h-[18px] rounded-[4px] flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
-        checked
+      className={`w-[18px] h-[18px] rounded-[4px] flex items-center justify-center shrink-0 transition-colors cursor-pointer ${checked
           ? 'bg-[#fddd55] text-[#2d3137]'
           : 'bg-[#f4f4f4] hover:bg-[#e5e5e5]'
-      }`}
+        }`}
     >
       {checked && <Check className="w-3.5 h-3.5 stroke-[3] text-[#2d3137]" />}
     </button>
@@ -111,9 +110,8 @@ function TripadvisorRatingRow({ rating = 9.2 }) {
         {Array.from({ length: numCircles }).map((_, idx) => (
           <span
             key={idx}
-            className={`w-[11px] h-[11px] rounded-full border border-[#00AA6C] ${
-              idx < fullCount ? 'bg-[#00AA6C]' : 'bg-white'
-            }`}
+            className={`w-[11px] h-[11px] rounded-full border border-[#00AA6C] ${idx < fullCount ? 'bg-[#00AA6C]' : 'bg-white'
+              }`}
           />
         ))}
       </div>
@@ -201,8 +199,8 @@ export default function HotelResultsView({
   const [cityCenter, setCityCenter] = useState(null);
   const [cityLabel, setCityLabel] = useState(
     searchParams.selectedCityShort ||
-      (searchParams.hotelDestination || 'Бали').split(',')[0].trim() ||
-      'Бали'
+    (searchParams.hotelDestination || 'Бали').split(',')[0].trim() ||
+    'Бали'
   );
   const [facets, setFacets] = useState({
     meal_counts: { RO: 329, BB: 329, HB: 329, FB: 329, AI: 329 },
@@ -243,9 +241,9 @@ export default function HotelResultsView({
       }
       setCityLabel(
         data.city_label ||
-          searchParams.selectedCityShort ||
-          (searchParams.hotelDestination || 'Бали').split(',')[0].trim() ||
-          'Бали'
+        searchParams.selectedCityShort ||
+        (searchParams.hotelDestination || 'Бали').split(',')[0].trim() ||
+        'Бали'
       );
       if (list.length > 0) {
         setSelectedHotelPin(list[0].id);
@@ -527,13 +525,11 @@ export default function HotelResultsView({
           {/* COLUMN 1: LEFT FILTERS SIDEBAR (NO GRAY STROKES, SOFT SHADOW)     */}
           {/* ================================================================= */}
           <aside
-            className={`${
-              mobileFiltersOpen ? 'block' : 'hidden'
-            } lg:block w-full ${
-              mapExpanded
+            className={`${mobileFiltersOpen ? 'block' : 'hidden'
+              } lg:block w-full ${mapExpanded
                 ? 'lg:w-[226px] xl:w-[234px]'
                 : 'lg:w-[232px] xl:w-[242px]'
-            } shrink-0 space-y-2.5`}
+              } shrink-0 space-y-2.5`}
           >
             {/* 1. Search Summary Box */}
             <div
@@ -582,11 +578,10 @@ export default function HotelResultsView({
                     setViewMode('list');
                     setMapExpanded(false);
                   }}
-                  className={`relative h-full text-[14.5px] flex items-center justify-center transition-colors cursor-pointer ${
-                    !mapExpanded
+                  className={`relative h-full text-[14.5px] flex items-center justify-center transition-colors cursor-pointer ${!mapExpanded
                       ? 'font-medium text-[#2d3137]'
                       : 'font-normal text-[#868686] hover:text-[#2d3137]'
-                  }`}
+                    }`}
                 >
                   <span>Список</span>
                   {!mapExpanded && (
@@ -601,11 +596,10 @@ export default function HotelResultsView({
                     setMapHidden(false);
                     setMapExpanded(true);
                   }}
-                  className={`relative h-full text-[14.5px] flex items-center justify-center border-l border-[#f4f4f4] transition-colors cursor-pointer ${
-                    mapExpanded
+                  className={`relative h-full text-[14.5px] flex items-center justify-center border-l border-[#f4f4f4] transition-colors cursor-pointer ${mapExpanded
                       ? 'font-medium text-[#2d3137]'
                       : 'font-normal text-[#868686] hover:text-[#2d3137]'
-                  }`}
+                    }`}
                 >
                   <span>Карта</span>
                   {mapExpanded && (
@@ -626,14 +620,12 @@ export default function HotelResultsView({
               <button
                 type="button"
                 onClick={() => setFavoritesOnly(!favoritesOnly)}
-                className={`w-[42px] h-[24px] rounded-full transition-colors p-0.5 cursor-pointer ${
-                  favoritesOnly ? 'bg-[#fddd55]' : 'bg-[#c8c8c8]'
-                }`}
+                className={`w-[42px] h-[24px] rounded-full transition-colors p-0.5 cursor-pointer ${favoritesOnly ? 'bg-[#fddd55]' : 'bg-[#c8c8c8]'
+                  }`}
               >
                 <div
-                  className={`w-[20px] h-[20px] rounded-full bg-white shadow-xs transition-transform ${
-                    favoritesOnly ? 'translate-x-[18px]' : 'translate-x-0'
-                  }`}
+                  className={`w-[20px] h-[20px] rounded-full bg-white shadow-xs transition-transform ${favoritesOnly ? 'translate-x-[18px]' : 'translate-x-0'
+                    }`}
                 />
               </button>
             </div>
@@ -715,7 +707,7 @@ export default function HotelResultsView({
                       <div className="mt-0.5">
                         <RateHawkCheckbox
                           checked={checked}
-                          onChange={() => {}}
+                          onChange={() => { }}
                         />
                       </div>
                       <span className="text-[13.5px] text-[#2d3137] leading-[1.3]">
@@ -753,7 +745,7 @@ export default function HotelResultsView({
                     className="flex items-center justify-between cursor-pointer select-none"
                   >
                     <div className="flex items-center gap-2.5">
-                      <RateHawkCheckbox checked={checked} onChange={() => {}} />
+                      <RateHawkCheckbox checked={checked} onChange={() => { }} />
                       {row.stars === 0 ? (
                         <div className="flex items-center gap-1.5 text-[13.5px] text-[#2d3137]">
                           <Star className="w-[17px] h-[17px] text-[#F5A623] fill-current shrink-0" />
@@ -792,7 +784,7 @@ export default function HotelResultsView({
                 <div className="flex items-center gap-2.5">
                   <RateHawkCheckbox
                     checked={freeCancelOnly}
-                    onChange={() => {}}
+                    onChange={() => { }}
                   />
                   <span className="text-[13.5px] text-[#2d3137]">
                     Бесплатная отмена{' '}
@@ -816,7 +808,7 @@ export default function HotelResultsView({
                     className="flex items-center justify-between gap-2 cursor-pointer select-none"
                   >
                     <div className="flex items-center gap-2.5">
-                      <RateHawkCheckbox checked={checked} onChange={() => {}} />
+                      <RateHawkCheckbox checked={checked} onChange={() => { }} />
                       <span className="text-[13.5px] text-[#2d3137]">
                         {item.label}
                       </span>
@@ -873,7 +865,7 @@ export default function HotelResultsView({
                     className="flex items-center justify-between cursor-pointer select-none"
                   >
                     <div className="flex items-center gap-2.5">
-                      <RateHawkCheckbox checked={checked} onChange={() => {}} />
+                      <RateHawkCheckbox checked={checked} onChange={() => { }} />
                       <span className="text-[13.5px] text-[#2d3137]">
                         {r.label}
                       </span>
@@ -911,7 +903,7 @@ export default function HotelResultsView({
                     className="flex items-center justify-between cursor-pointer select-none"
                   >
                     <div className="flex items-center gap-2.5">
-                      <RateHawkCheckbox checked={checked} onChange={() => {}} />
+                      <RateHawkCheckbox checked={checked} onChange={() => { }} />
                       <span className="text-[13.5px] text-[#2d3137]">
                         {am.label}
                       </span>
@@ -945,7 +937,7 @@ export default function HotelResultsView({
                     className="flex items-center justify-between cursor-pointer select-none"
                   >
                     <div className="flex items-center gap-2.5">
-                      <RateHawkCheckbox checked={checked} onChange={() => {}} />
+                      <RateHawkCheckbox checked={checked} onChange={() => { }} />
                       <span className="text-[13.5px] text-[#2d3137]">
                         {pt.label}
                       </span>
@@ -972,7 +964,7 @@ export default function HotelResultsView({
                       onClick={() => toggleArrayItem(setSelectedBedTypes, b.id)}
                       className="flex items-center gap-2.5 cursor-pointer select-none"
                     >
-                      <RateHawkCheckbox checked={checked} onChange={() => {}} />
+                      <RateHawkCheckbox checked={checked} onChange={() => { }} />
                       <span className="text-[13.5px] text-[#2d3137]">
                         {b.label}
                       </span>
@@ -1169,7 +1161,7 @@ export default function HotelResultsView({
                   ).toLocaleString('ru-RU');
                   const formattedOld = Number(
                     hotel.old_price ||
-                      Math.round((hotel.total_price || 0) * 1.11)
+                    Math.round((hotel.total_price || 0) * 1.11)
                   ).toLocaleString('ru-RU');
                   const paymentLabel =
                     idx % 2 === 0 ? 'Оплата на сайте' : 'Оплата по безналу';
@@ -1262,11 +1254,10 @@ export default function HotelResultsView({
                             className="absolute top-2 left-2 w-[30px] h-[30px] rounded-full bg-white/95 hover:bg-white flex items-center justify-center shadow-sm z-10 cursor-pointer"
                           >
                             <Heart
-                              className={`w-4 h-4 ${
-                                isFav
+                              className={`w-4 h-4 ${isFav
                                   ? 'text-[#ce2121] fill-current'
                                   : 'text-[#2d3137]'
-                              }`}
+                                }`}
                             />
                           </button>
 
@@ -1382,11 +1373,10 @@ export default function HotelResultsView({
                           className="absolute top-3 left-3 w-[32px] h-[32px] rounded-full bg-white/95 hover:bg-white flex items-center justify-center shadow-sm z-10 cursor-pointer"
                         >
                           <Heart
-                            className={`w-[17px] h-[17px] ${
-                              isFav
+                            className={`w-[17px] h-[17px] ${isFav
                                 ? 'text-[#ce2121] fill-current'
                                 : 'text-[#2d3137]'
-                            }`}
+                              }`}
                           />
                         </button>
 
@@ -1472,7 +1462,7 @@ export default function HotelResultsView({
 
                             {hotel.nearest_metro &&
                               hotel.nearest_metro !==
-                                hotel.distance_center_label && (
+                              hotel.distance_center_label && (
                                 <div className="text-[13px] text-[#2d3137] truncate leading-[1.25]">
                                   {hotel.nearest_metro}
                                 </div>
@@ -1551,11 +1541,10 @@ export default function HotelResultsView({
                           {/* Col 2: Meal, Cancellation, Payment */}
                           <div className="col-span-12 sm:col-span-4 space-y-1 min-w-0">
                             <div
-                              className={`flex items-center gap-1.5 text-[13.5px] leading-[1.3] ${
-                                hotel.meal_included
+                              className={`flex items-center gap-1.5 text-[13.5px] leading-[1.3] ${hotel.meal_included
                                   ? 'text-[#1FA614]'
                                   : 'text-[#2d3137]'
-                              }`}
+                                }`}
                             >
                               <Utensils className="w-[14px] h-[14px] shrink-0 stroke-[2]" />
                               <span className="truncate">
@@ -1564,11 +1553,10 @@ export default function HotelResultsView({
                             </div>
 
                             <div
-                              className={`flex items-center gap-1.5 text-[13.5px] leading-[1.3] ${
-                                hotel.free_cancellation
+                              className={`flex items-center gap-1.5 text-[13.5px] leading-[1.3] ${hotel.free_cancellation
                                   ? 'text-[#1FA614]'
                                   : 'text-[#2d3137]'
-                              }`}
+                                }`}
                             >
                               <RotateCcw className="w-[14px] h-[14px] shrink-0 stroke-[2]" />
                               <span className="truncate">
@@ -1652,11 +1640,10 @@ export default function HotelResultsView({
           {/* ================================================================= */}
           {!mapHidden && (
             <div
-              className={`${
-                mapExpanded
+              className={`${mapExpanded
                   ? 'block w-full min-[1101px]:flex-1'
                   : 'hidden min-[1101px]:block min-[1101px]:flex-1'
-              } min-w-0 min-[1101px]:sticky min-[1101px]:top-[64px]`}
+                } min-w-0 min-[1101px]:sticky min-[1101px]:top-[64px]`}
             >
               <HotelLeafletMap
                 hotels={filteredHotels}

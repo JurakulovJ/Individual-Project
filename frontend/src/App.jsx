@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import Header from './components/layout/Header';
 import HeroSearch from './components/search/HeroSearch';
-import AITravelAssistant from './components/ai-assistant/AITravelAssistant';
+import AITourBuilderPage from './components/ai-assistant/AITourBuilderPage';
 import DashboardWidgets from './components/dashboard/DashboardWidgets';
 import FlightResultsView from './components/results/FlightResultsView';
 import HotelResultsView from './components/results/HotelResultsView';
@@ -376,12 +376,18 @@ export default function App() {
 
   const recentOrders = dashboardSummary?.recent_orders || [];
 
+  const handleOpenAITourPage = () => {
+    setActiveTopNav('search');
+    setCurrentView('ai-tour');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
-    <div className="min-h-screen bg-[#F4F5F7] text-[#111827] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#f4f4f4] text-[#2d3137] flex flex-col font-sans">
       {/* Live Toast Notification */}
       {toastMessage && (
-        <div className="fixed top-16 right-5 z-50 bg-[#1C2026] text-white px-4 py-3 rounded-xl shadow-2xl border border-[#F6D04D] flex items-center gap-2.5 text-xs font-medium animate-in fade-in slide-in-from-top-2">
-          <CheckCircle2 className="w-4 h-4 text-[#F6D04D] shrink-0" />
+        <div className="fixed top-16 right-5 z-50 bg-[#2d3137] text-white px-4 py-3 rounded-[12px] shadow-2xl flex items-center gap-2.5 text-xs font-medium animate-in fade-in slide-in-from-top-2">
+          <CheckCircle2 className="w-4 h-4 text-[#fddd55] shrink-0" />
           <span>{toastMessage}</span>
           <button
             type="button"
@@ -405,6 +411,7 @@ export default function App() {
         setCurrentView={setCurrentView}
         activeVertical={activeVertical}
         setActiveVertical={setActiveVertical}
+        onOpenAITourPage={handleOpenAITourPage}
         activeOrdersCount={dashboardSummary?.active_orders_count ?? 1}
         loyaltyPointsTotal={dashboardSummary?.loyalty_points_total ?? 4}
         apiOnline={apiOnline}
@@ -413,23 +420,18 @@ export default function App() {
 
       {/* Main Content Router */}
       <main className="flex-1">
-        {activeTopNav !== 'search' ? (
-          /* Secondary B2B Navigation Tabs (Поездки, Заказы, Отчётность, Клиенты) */
-          <div className="max-w-[1220px] mx-auto px-4 py-10">
-            <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-200 space-y-4">
-              <div className="flex items-center justify-between border-b border-gray-100 pb-4">
+        {activeTopNav === 'orders' ? (
+          /* Unified B2B Orders & Financial Registry (Поездки removed, Отчётность merged here) */
+          <div className="max-w-[1220px] mx-auto px-4 py-6 space-y-4">
+            <div className="bg-white rounded-[14px] p-6 rh-card-shadow space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#f4f4f4] pb-4">
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#6B7280]">
-                    B2B Кабинет Агента • ООО &quot;Shosh Prime&quot;
+                  <span className="text-[11.5px] font-semibold uppercase tracking-wider text-[#868686]">
+                    Кабинет агента • ООО &quot;Shosh Prime&quot;
                   </span>
-                  <h1 className="text-2xl font-bold text-[#111827] mt-1">
-                    {activeTopNav === 'trips' &&
-                      `Активные поездки (${dashboardSummary?.active_orders_count ?? 1
-                      })`}
-                    {activeTopNav === 'orders' && 'Архив и реестр заказов'}
-                    {activeTopNav === 'reports' &&
-                      'Финансовая отчётность и акты'}
-                    {activeTopNav === 'clients' && 'База клиентов и туристов'}
+                  <h1 className="text-[22px] font-bold text-[#2d3137] mt-0.5">
+                    Заказы и финансовая отчётность (
+                    {dashboardSummary?.active_orders_count ?? 1})
                   </h1>
                 </div>
                 <button
@@ -438,70 +440,120 @@ export default function App() {
                     setActiveTopNav('search');
                     setCurrentView('dashboard');
                   }}
-                  className="px-4 py-2 rounded-xl bg-[#F6D04D] hover:bg-[#F5C400] text-[#111827] text-xs font-semibold"
+                  className="px-4 py-2 rounded-[8px] bg-[#fddd55] hover:bg-[#ffd300] text-[#2d3137] text-[13.5px] font-medium cursor-pointer"
                 >
                   Вернуться к поиску
                 </button>
               </div>
 
-              {/* Dynamic Orders List from Backend */}
-              <div className="space-y-3">
-                {recentOrders.map((ord) => (
-                  <div
-                    key={ord.order_id}
-                    className="p-4 rounded-xl bg-[#FDF9EE] border border-[#F6D04D] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
-                  >
-                    <div className="space-y-1">
-                      <div className="flex items-center gap-2">
-                        <span className="px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-xs font-bold">
-                          Требуется оплата
-                        </span>
-                        <span className="text-sm font-bold text-[#111827]">
-                          Заказ #{ord.order_id} • {ord.title}
-                        </span>
-                      </div>
-                      <p className="text-xs text-[#6B7280]">
-                        Создан: {ord.created_at} • {ord.subtitle}
-                      </p>
+              {/* RateHawk Dark-Header Orders Table */}
+              <div className="overflow-x-auto rounded-[10px]">
+                <div className="min-w-[680px]">
+                  <div className="bg-[#2d3137] text-white text-[12px] font-medium grid grid-cols-12 px-4 py-2.5">
+                    <div className="col-span-2">Номер заказа</div>
+                    <div className="col-span-5 border-l border-white/15 pl-3">
+                      Услуга и детали
                     </div>
-                    <div className="text-right">
-                      <div className="text-lg font-extrabold text-[#2563EB]">
-                        {ord.total_price} $
-                      </div>
-                      <div className="text-[11px] text-emerald-700 font-semibold">
-                        Начислено +{ord.loyalty_points} P
-                      </div>
+                    <div className="col-span-2 border-l border-white/15 pl-3">
+                      Статус
+                    </div>
+                    <div className="col-span-3 border-l border-white/15 pl-3 text-right">
+                      Стоимость
                     </div>
                   </div>
-                ))}
 
-                {/* Default Seeded Order */}
-                <div className="p-4 rounded-xl bg-[#F4F5F7] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold">
-                        Подтверждено
-                      </span>
-                      <span className="text-sm font-bold text-[#111827]">
-                        Заказ #RH-948210 • Нью-Йорк (The Knickerbocker Hotel 5★)
-                      </span>
-                    </div>
-                    <p className="text-xs text-[#6B7280]">
-                      12 нояб. 2026 — 19 нояб. 2026 • 2 взрослых • Оплачено по безналу
-                    </p>
-                  </div>
-                  <div className="text-right">
-                    <div className="text-lg font-extrabold text-[#111827]">
-                      3 670 $
-                    </div>
-                    <div className="text-[11px] text-emerald-700 font-semibold">
-                      Начислено +4 P
+                  <div className="divide-y divide-[#f4f4f4]">
+                    {recentOrders.map((ord) => (
+                      <div
+                        key={ord.order_id}
+                        className="grid grid-cols-12 items-center px-4 py-3.5 bg-[#fdf3dc]/50 hover:bg-[#fdf3dc] transition-colors"
+                      >
+                        <div className="col-span-2 font-bold text-[13.5px] text-[#2d3137]">
+                          #{ord.order_id}
+                        </div>
+                        <div className="col-span-5 border-l border-[#f4f4f4] pl-3 min-w-0">
+                          <div className="text-[14px] font-semibold text-[#4086e4] truncate">
+                            {ord.title}
+                          </div>
+                          <div className="text-[12px] text-[#868686] truncate">
+                            {ord.created_at} • {ord.subtitle}
+                          </div>
+                        </div>
+                        <div className="col-span-2 border-l border-[#f4f4f4] pl-3">
+                          <span className="px-2 py-0.5 rounded bg-[#fdf3dc] text-[#2d3137] text-[11.5px] font-semibold">
+                            Требуется оплата
+                          </span>
+                        </div>
+                        <div className="col-span-3 border-l border-[#f4f4f4] pl-3 text-right">
+                          <div className="text-[16px] font-bold text-[#2d3137]">
+                            {ord.total_price} $
+                          </div>
+                          <div className="text-[11.5px] text-[#4086e4] font-semibold">
+                            +{ord.loyalty_points} P
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+
+                    <div className="grid grid-cols-12 items-center px-4 py-3.5 hover:bg-[#fafafa] transition-colors">
+                      <div className="col-span-2 font-bold text-[13.5px] text-[#2d3137]">
+                        #RH-948210
+                      </div>
+                      <div className="col-span-5 border-l border-[#f4f4f4] pl-3 min-w-0">
+                        <div className="text-[14px] font-semibold text-[#4086e4] truncate">
+                          Нью-Йорк (The Knickerbocker Hotel 5★)
+                        </div>
+                        <div className="text-[12px] text-[#868686] truncate">
+                          12 нояб. 2026 — 19 нояб. 2026 • 2 взрослых • Оплата по
+                          безналу
+                        </div>
+                      </div>
+                      <div className="col-span-2 border-l border-[#f4f4f4] pl-3">
+                        <span className="px-2 py-0.5 rounded bg-[#e8f7ee] text-[#1FA614] text-[11.5px] font-semibold">
+                          Подтверждено
+                        </span>
+                      </div>
+                      <div className="col-span-3 border-l border-[#f4f4f4] pl-3 text-right">
+                        <div className="text-[16px] font-bold text-[#2d3137]">
+                          3 670 $
+                        </div>
+                        <div className="text-[11.5px] text-[#4086e4] font-semibold">
+                          +4 P
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
+
+            {/* Embedded Financial Summary Widgets */}
+            <DashboardWidgets
+              dashboardSummary={dashboardSummary}
+              loadingSummary={loadingSummary}
+              onRefreshSummary={refreshDashboard}
+            />
           </div>
+        ) : currentView === 'ai-tour' ? (
+          <AITourBuilderPage
+            searchParams={searchParams}
+            onBackToSearch={() => {
+              setActiveVertical('hotels');
+              setCurrentView('dashboard');
+            }}
+            onBookTourBundle={handleApplyAIBundle}
+            onOpenHotelResults={(destCity) => {
+              if (destCity) {
+                setSearchParams((prev) => ({
+                  ...prev,
+                  hotelDestination: destCity,
+                  selectedCityShort: destCity.split(',')[0].trim(),
+                }));
+              }
+              setCurrentView('hotels-results');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
         ) : currentView === 'dashboard' ? (
           <>
             <HeroSearch
@@ -510,37 +562,18 @@ export default function App() {
               searchParams={searchParams}
               setSearchParams={setSearchParams}
               onTriggerSearch={handleTriggerSearch}
+              onOpenAITourPage={handleOpenAITourPage}
               aiPrompt={aiPrompt}
               setAiPrompt={setAiPrompt}
               onRunAISearch={handleRunAISearch}
               isGeneratingAI={isGeneratingAI}
             />
-            {activeVertical === 'ai-planner' && (
-              <AITravelAssistant
-                isGenerating={isGeneratingAI}
-                loadingStep={aiLoadingStep}
-                itineraryData={aiItineraryData}
-                aiSummaryText={aiSummaryText}
-                onSendFollowUp={(followUp) => {
-                  const nextPrompt = `${aiPrompt}. Уточнение: ${followUp}`;
-                  setAiPrompt(nextPrompt);
-                  handleRunAISearch(nextPrompt);
-                }}
-                onApplyBundle={handleApplyAIBundle}
-                onApplyFiltersToSearch={handleApplyAISuggestedFilters}
-                onJumpToHotels={() => handleTriggerSearch('hotels')}
-                onJumpToFlights={() => handleTriggerSearch('flights')}
-              />
-            )}
             <DashboardWidgets
               dashboardSummary={dashboardSummary}
               loadingSummary={loadingSummary}
               onRefreshSummary={refreshDashboard}
               onSelectCuratedRoute={(target) => handleTriggerSearch(target)}
-              onOpenAIMode={() => {
-                setActiveVertical('ai-planner');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
+              onOpenAIMode={handleOpenAITourPage}
             />
           </>
         ) : currentView === 'flights-results' ? (
@@ -667,8 +700,7 @@ export default function App() {
         onNavigateToStep={(target) => {
           setActiveTopNav('search');
           if (target === 'ai') {
-            setCurrentView('dashboard');
-            setActiveVertical('ai-planner');
+            setCurrentView('ai-tour');
           } else if (target === 'hotels') {
             setCurrentView('hotels-results');
           }

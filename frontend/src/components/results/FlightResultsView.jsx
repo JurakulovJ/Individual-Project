@@ -185,11 +185,11 @@ export default function FlightResultsView({
   };
 
   return (
-    <div className="min-h-screen bg-[#F4F5F7] pb-16">
+    <div className="min-h-screen bg-[#f4f4f4] text-[#2d3137] pb-16">
       {/* ===================================================================== */}
-      {/* COMPACT TOP FLIGHT SEARCH HEADER (SCREENSHOT 4)                       */}
+      {/* COMPACT TOP FLIGHT SEARCH HEADER                                      */}
       {/* ===================================================================== */}
-      <div className="bg-white border-b border-gray-200 py-4 px-4 shadow-sm">
+      <div className="bg-white py-4 px-4 rh-card-shadow">
         <div className="max-w-[1220px] mx-auto space-y-3">
           {/* Top Radio Group */}
           <div className="flex items-center gap-6">

@@ -75,6 +75,7 @@ export default function HeroSearch({
   searchParams,
   setSearchParams,
   onTriggerSearch,
+  onOpenAITourPage,
   aiPrompt,
   setAiPrompt,
   onRunAISearch,
@@ -269,15 +270,17 @@ export default function HeroSearch({
             );
           })}
 
-          {/* Signature Killer Feature: ✨ Собрать тур */}
+          {/* Signature Killer Feature: ✨ Собрать тур (Opens Dedicated AI Chat Page) */}
           <button
             type="button"
-            onClick={() => setActiveVertical('ai-planner')}
-            className={`h-[44px] px-5 rounded-xl flex items-center gap-2 text-[14px] text-white font-semibold bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 shadow-md shadow-purple-500/25 transition-all whitespace-nowrap shrink-0 ${
-              activeVertical === 'ai-planner'
-                ? 'ring-2 ring-white shadow-lg shadow-purple-600/40 scale-[1.01]'
-                : ''
-            }`}
+            onClick={() => {
+              if (onOpenAITourPage) {
+                onOpenAITourPage();
+              } else {
+                setActiveVertical('ai-planner');
+              }
+            }}
+            className="h-[44px] px-5 rounded-xl flex items-center gap-2 text-[14px] text-white font-semibold bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 shadow-md shadow-purple-500/25 transition-all whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Sparkles className="w-4 h-4 text-white shrink-0" />
             <span>Собрать тур</span>

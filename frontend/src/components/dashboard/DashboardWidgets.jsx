@@ -45,7 +45,7 @@ export default function DashboardWidgets({
         <div className="space-y-4">
           <div className="flex items-center justify-between flex-wrap gap-2">
             <div className="flex items-center gap-3">
-              <h2 className="text-[22px] font-bold text-[#111827] tracking-tight">
+              <h2 className="text-[22px] font-bold text-[#2d3137] tracking-tight">
                 Состояние заказов
               </h2>
               {onRefreshSummary && (
@@ -53,11 +53,11 @@ export default function DashboardWidgets({
                   type="button"
                   onClick={onRefreshSummary}
                   title="Обновить данные"
-                  className="p-1.5 rounded-lg bg-white border border-gray-200 text-gray-500 hover:text-gray-900 shadow-2xs"
+                  className="p-1.5 rounded-[8px] bg-white text-[#868686] hover:text-[#2d3137] rh-card-shadow cursor-pointer"
                 >
                   <RefreshCw
                     className={`w-3.5 h-3.5 ${
-                      loadingSummary ? 'animate-spin text-[#6B7280]' : ''
+                      loadingSummary ? 'animate-spin text-[#868686]' : ''
                     }`}
                   />
                 </button>
@@ -67,8 +67,8 @@ export default function DashboardWidgets({
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5">
             {/* Card 1: Информация об оплате (6 cols) */}
-            <div className="md:col-span-2 lg:col-span-6 bg-white rounded-2xl p-6 shadow-[0_2px_12px_rgb(0,0,0,0.03)] border border-gray-100 flex flex-col justify-between">
-              <h3 className="text-[16px] font-bold text-[#111827] mb-4">
+            <div className="md:col-span-2 lg:col-span-6 bg-white rounded-[14px] p-6 rh-card-shadow flex flex-col justify-between">
+              <h3 className="text-[16px] font-bold text-[#2d3137] mb-4">
                 Информация об оплате
               </h3>
 
@@ -143,8 +143,8 @@ export default function DashboardWidgets({
             </div>
 
             {/* Card 2: Бесплатная отмена (3 cols) */}
-            <div className="md:col-span-1 lg:col-span-3 bg-white rounded-2xl p-6 shadow-[0_2px_12px_rgb(0,0,0,0.03)] border border-gray-100 flex flex-col justify-between">
-              <h3 className="text-[16px] font-bold text-[#111827] mb-3">
+            <div className="md:col-span-1 lg:col-span-3 bg-white rounded-[14px] p-6 rh-card-shadow flex flex-col justify-between">
+              <h3 className="text-[16px] font-bold text-[#2d3137] mb-3">
                 Бесплатная отмена
               </h3>
 
@@ -181,8 +181,8 @@ export default function DashboardWidgets({
             </div>
 
             {/* Card 3: Автоотмена (3 cols) */}
-            <div className="md:col-span-1 lg:col-span-3 bg-white rounded-2xl p-6 shadow-[0_2px_12px_rgb(0,0,0,0.03)] border border-gray-100 flex flex-col justify-between">
-              <h3 className="text-[16px] font-bold text-[#111827] mb-3">
+            <div className="md:col-span-1 lg:col-span-3 bg-white rounded-[14px] p-6 rh-card-shadow flex flex-col justify-between">
+              <h3 className="text-[16px] font-bold text-[#2d3137] mb-3">
                 Автоотмена
               </h3>
 
@@ -222,14 +222,14 @@ export default function DashboardWidgets({
 
         {/* Section: Финансовая информация */}
         <div className="space-y-4 pt-2">
-          <h2 className="text-[22px] font-bold text-[#111827] tracking-tight">
+          <h2 className="text-[22px] font-bold text-[#2d3137] tracking-tight">
             Финансовая информация
           </h2>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             {/* Left Card: Неоплаченные заказы */}
-            <div className="bg-white rounded-2xl p-6 shadow-[0_2px_12px_rgb(0,0,0,0.03)] border border-gray-100 space-y-5">
-              <h3 className="text-[16px] font-bold text-[#111827]">
+            <div className="bg-white rounded-[14px] p-6 rh-card-shadow space-y-5">
+              <h3 className="text-[16px] font-bold text-[#2d3137]">
                 Неоплаченные заказы
               </h3>
 
@@ -273,8 +273,8 @@ export default function DashboardWidgets({
             </div>
 
             {/* Right Card: Лимиты по контракту */}
-            <div className="bg-white rounded-2xl p-6 shadow-[0_2px_12px_rgb(0,0,0,0.03)] border border-gray-100 space-y-5">
-              <h3 className="text-[16px] font-bold text-[#111827]">
+            <div className="bg-white rounded-[14px] p-6 rh-card-shadow space-y-5">
+              <h3 className="text-[16px] font-bold text-[#2d3137]">
                 Лимиты по контракту
               </h3>
 
