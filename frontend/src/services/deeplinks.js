@@ -97,7 +97,7 @@ export function getHotelProviderOffers(
   hotel,
   searchParams = {},
   priceMultiplier = 1,
-  overrideMealLabel = null
+  overrideMealLabel = null,
 ) {
   const hotelName = (hotel?.name || 'Grand Hotel').replace(/\.\.\.$/, '').trim();
   const city =
@@ -107,35 +107,20 @@ export function getHotelProviderOffers(
     (searchParams?.hotelDestination || 'Istanbul').split(',')[0].trim() ||
     'Istanbul';
 
-  const checkIn = toIsoDate(
-    searchParams?.checkInIso || searchParams?.checkIn,
-    '2026-11-12'
-  );
-  const checkOut = toIsoDate(
-    searchParams?.checkOutIso || searchParams?.checkOut,
-    '2026-11-19'
-  );
-  const adults = Math.max(
-    1,
-    Number(searchParams?.adults || 2) + Number(searchParams?.children || 0)
-  );
+  const checkIn = toIsoDate(searchParams?.checkInIso || searchParams?.checkIn, '2026-11-12');
+  const checkOut = toIsoDate(searchParams?.checkOutIso || searchParams?.checkOut, '2026-11-19');
+  const adults = Math.max(1, Number(searchParams?.adults || 2) + Number(searchParams?.children || 0));
   const rooms = Math.max(1, Number(searchParams?.rooms || 1));
 
-  const basePrice = Math.round(
-    Number(hotel?.total_price ?? hotel?.price ?? 2450) * priceMultiplier
-  );
+  const basePrice = Math.round(Number(hotel?.total_price ?? hotel?.price ?? 2450) * priceMultiplier);
 
   const ss = encodeURIComponent(`${hotelName} ${city}`.trim());
   const cityEnc = encodeURIComponent(city);
   const nameEnc = encodeURIComponent(hotelName);
   const agodaQuery = encodeURIComponent(`${hotelName} ${city} agoda`.trim());
 
-  const mealLabel =
-    overrideMealLabel || hotel?.meal_label || 'Завтрак включён (BB)';
-  const cancelLabel =
-    hotel?.free_cancellation !== false
-      ? 'Бесплатная отмена'
-      : 'Специальный тариф';
+  const mealLabel = overrideMealLabel || hotel?.meal_label || 'Завтрак включён (BB)';
+  const cancelLabel = hotel?.free_cancellation !== false ? 'Бесплатная отмена' : 'Специальный тариф';
 
   const seed =
     String(hotel?.id || hotelName)
@@ -197,32 +182,18 @@ export function getHotelProviderOffers(
   return offers;
 }
 
-export function getFlightProviderOffers(
-  flight,
-  selectedTariffPrice = null,
-  searchParams = {}
-) {
+export function getFlightProviderOffers(flight, selectedTariffPrice = null, searchParams = {}) {
   const out = flight?.outbound_leg || {};
   const ret = flight?.return_leg || {};
-  const orig = resolveIata(
-    out.origin_code || searchParams?.flightOrigin,
-    'BCN'
-  );
-  const dest = resolveIata(
-    out.destination_code || searchParams?.flightDestination,
-    'LON'
-  );
+  const orig = resolveIata(out.origin_code || searchParams?.flightOrigin, 'BCN');
+  const dest = resolveIata(out.destination_code || searchParams?.flightDestination, 'LON');
   const dep = toIsoDate(
-    searchParams?.flightDepIso ||
-    searchParams?.flightDepDate ||
-    out.date_label,
-    '2026-11-19'
+    searchParams?.flightDepIso || searchParams?.flightDepDate || out.date_label,
+    '2026-11-19',
   );
   const retDate = toIsoDate(
-    searchParams?.flightRetIso ||
-    searchParams?.flightRetDate ||
-    ret.date_label,
-    '2026-11-26'
+    searchParams?.flightRetIso || searchParams?.flightRetDate || ret.date_label,
+    '2026-11-26',
   );
   const isOneWay = searchParams?.flightTripType === 'one-way';
   const depYyMmDd = isoToYyMmDd(dep);
@@ -235,9 +206,7 @@ export function getFlightProviderOffers(
     бизнес: 'business',
     первый: 'first',
   };
-  const cabinClass =
-    cabinMap[String(searchParams?.cabinClass || 'эконом').toLowerCase()] ||
-    'economy';
+  const cabinClass = cabinMap[String(searchParams?.cabinClass || 'эконом').toLowerCase()] || 'economy';
 
   const basePrice = Number(selectedTariffPrice ?? flight?.min_price ?? 273.63);
   const airlineName = flight?.airline_name || 'Turkish Airlines';
@@ -306,17 +275,11 @@ export function getFlightProviderOffers(
 }
 
 export function getTransferProviderOffers(transfer, searchParams = {}) {
-  const pickupRaw = (
-    searchParams?.transferFrom || 'Istanbul Airport (IST)'
-  ).trim();
-  const dropoffRaw = (
-    searchParams?.transferTo || 'Sultanahmet City Center'
-  ).trim();
+  const pickupRaw = (searchParams?.transferFrom || 'Istanbul Airport (IST)').trim();
+  const dropoffRaw = (searchParams?.transferTo || 'Sultanahmet City Center').trim();
   const pickup = encodeURIComponent(pickupRaw);
   const dropoff = encodeURIComponent(dropoffRaw);
-  const wpQuery = encodeURIComponent(
-    `Welcome Pickups transfer ${pickupRaw} to ${dropoffRaw}`
-  );
+  const wpQuery = encodeURIComponent(`Welcome Pickups transfer ${pickupRaw} to ${dropoffRaw}`);
   const basePrice = Math.round(Number(transfer?.price || 68));
 
   return [
@@ -349,4 +312,3 @@ export function getTransferProviderOffers(transfer, searchParams = {}) {
     },
   ];
 }
-

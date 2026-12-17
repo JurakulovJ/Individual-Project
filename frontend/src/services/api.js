@@ -81,10 +81,7 @@ export const getHotelOffers = async (hotelId, params = {}) => {
     hotel_name: params.hotelName || undefined,
     city: params.city || undefined,
   };
-  const response = await api.get(
-    `/hotels/${encodeURIComponent(hotelId)}/offers`,
-    { params: queryParams }
-  );
+  const response = await api.get(`/hotels/${encodeURIComponent(hotelId)}/offers`, { params: queryParams });
   return response.data;
 };
 
@@ -100,7 +97,7 @@ export const getHotelOfferRedirect = async (hotelId, provider, params = {}) => {
   };
   const response = await api.get(
     `/hotels/${encodeURIComponent(hotelId)}/offers/${encodeURIComponent(provider)}/redirect`,
-    { params: queryParams }
+    { params: queryParams },
   );
   return response.data;
 };
@@ -148,10 +145,9 @@ export const getFlightRedirect = async (flightId, params = {}) => {
     cabin_class: params.cabinClass || 'economy',
     deep_link: params.deepLink || undefined,
   };
-  const response = await api.get(
-    `/flights/${encodeURIComponent(flightId)}/redirect`,
-    { params: queryParams }
-  );
+  const response = await api.get(`/flights/${encodeURIComponent(flightId)}/redirect`, {
+    params: queryParams,
+  });
   return response.data;
 };
 

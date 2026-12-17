@@ -19,17 +19,14 @@ export default function FlightDetailView({
   onBackToResults,
   onCreateB2BOrder,
 }) {
-  const [selectedTariffId, setSelectedTariffId] = useState(
-    initialTariff?.id || flight?.tariffs?.[0]?.id
-  );
+  const [selectedTariffId, setSelectedTariffId] = useState(initialTariff?.id || flight?.tariffs?.[0]?.id);
   const [logoBroken, setLogoBroken] = useState(false);
 
   if (!flight) return null;
 
   const out = flight.outbound_leg || {};
   const ret = flight.return_leg || {};
-  const activeTariff =
-    flight.tariffs?.find((t) => t.id === selectedTariffId) ||
+  const activeTariff = flight.tariffs?.find((t) => t.id === selectedTariffId) ||
     flight.tariffs?.[0] || {
       name: 'Basic',
       price: flight.min_price,
@@ -37,11 +34,7 @@ export default function FlightDetailView({
       baggage_included: flight.baggage_included,
     };
 
-  const directOffers = getFlightProviderOffers(
-    flight,
-    activeTariff.price,
-    searchParams
-  );
+  const directOffers = getFlightProviderOffers(flight, activeTariff.price, searchParams);
 
   return (
     <div className="min-h-screen bg-[#f4f4f4] text-[#2d3137] py-4 px-3 sm:px-5">
@@ -58,8 +51,7 @@ export default function FlightDetailView({
           </button>
 
           <div className="text-[13px] text-[#868686]">
-            Пассажиров: {searchParams?.flightPassengers || 1} • Класс:{' '}
-            {searchParams?.cabinClass || 'Эконом'}
+            Пассажиров: {searchParams?.flightPassengers || 1} • Класс: {searchParams?.cabinClass || 'Эконом'}
           </div>
         </div>
 
@@ -84,12 +76,10 @@ export default function FlightDetailView({
               </div>
               <div>
                 <h1 className="text-[17px] font-bold leading-tight">
-                  {flight.airline_name} • {out.origin_code} ⇄{' '}
-                  {out.destination_code}
+                  {flight.airline_name} • {out.origin_code} ⇄ {out.destination_code}
                 </h1>
                 <p className="text-[11px] text-gray-300">
-                  {flight.validating_carrier} • Рейсы {out.flight_number} /{' '}
-                  {ret.flight_number}
+                  {flight.validating_carrier} • Рейсы {out.flight_number} / {ret.flight_number}
                 </p>
               </div>
             </div>
@@ -119,12 +109,8 @@ export default function FlightDetailView({
                   <div className="text-[22px] font-extrabold text-[#111827] leading-none">
                     {out.departure_time}
                   </div>
-                  <div className="text-[12px] font-bold text-[#2563EB] mt-1">
-                    {out.origin_code}
-                  </div>
-                  <div className="text-[11px] text-[#6B7280]">
-                    {out.origin_terminal || 'Терминал 1'}
-                  </div>
+                  <div className="text-[12px] font-bold text-[#2563EB] mt-1">{out.origin_code}</div>
+                  <div className="text-[11px] text-[#6B7280]">{out.origin_terminal || 'Терминал 1'}</div>
                 </div>
 
                 <div className="flex-1 px-3 text-center">
@@ -135,31 +121,17 @@ export default function FlightDetailView({
                   <div className="relative h-[2px] bg-gray-300 w-full flex items-center justify-center">
                     <Plane className="w-4 h-4 text-[#111827] bg-[#F8F9FA] px-0.5" />
                   </div>
-                  <div className="text-[11px] font-semibold text-[#16A34A] mt-1">
-                    {out.stops_label}
-                  </div>
-                  {out.stops_subtext && (
-                    <div className="text-[10px] text-[#6B7280]">
-                      {out.stops_subtext}
-                    </div>
-                  )}
+                  <div className="text-[11px] font-semibold text-[#16A34A] mt-1">{out.stops_label}</div>
+                  {out.stops_subtext && <div className="text-[10px] text-[#6B7280]">{out.stops_subtext}</div>}
                 </div>
 
                 <div className="text-right">
                   <div className="text-[22px] font-extrabold text-[#111827] leading-none">
                     {out.arrival_time}
-                    {out.next_day && (
-                      <sup className="text-[11px] text-[#D97706] ml-0.5">
-                        {out.next_day}
-                      </sup>
-                    )}
+                    {out.next_day && <sup className="text-[11px] text-[#D97706] ml-0.5">{out.next_day}</sup>}
                   </div>
-                  <div className="text-[12px] font-bold text-[#2563EB] mt-1">
-                    {out.destination_code}
-                  </div>
-                  <div className="text-[11px] text-[#6B7280]">
-                    {out.destination_terminal || 'Терминал 2'}
-                  </div>
+                  <div className="text-[12px] font-bold text-[#2563EB] mt-1">{out.destination_code}</div>
+                  <div className="text-[11px] text-[#6B7280]">{out.destination_terminal || 'Терминал 2'}</div>
                 </div>
               </div>
 
@@ -184,12 +156,8 @@ export default function FlightDetailView({
                   <div className="text-[22px] font-extrabold text-[#111827] leading-none">
                     {ret.departure_time}
                   </div>
-                  <div className="text-[12px] font-bold text-[#2563EB] mt-1">
-                    {ret.origin_code}
-                  </div>
-                  <div className="text-[11px] text-[#6B7280]">
-                    {ret.origin_terminal || 'Терминал 2'}
-                  </div>
+                  <div className="text-[12px] font-bold text-[#2563EB] mt-1">{ret.origin_code}</div>
+                  <div className="text-[11px] text-[#6B7280]">{ret.origin_terminal || 'Терминал 2'}</div>
                 </div>
 
                 <div className="flex-1 px-3 text-center">
@@ -200,31 +168,17 @@ export default function FlightDetailView({
                   <div className="relative h-[2px] bg-gray-300 w-full flex items-center justify-center">
                     <Plane className="w-4 h-4 text-[#111827] bg-[#F8F9FA] px-0.5 -scale-x-100" />
                   </div>
-                  <div className="text-[11px] font-semibold text-[#16A34A] mt-1">
-                    {ret.stops_label}
-                  </div>
-                  {ret.stops_subtext && (
-                    <div className="text-[10px] text-[#6B7280]">
-                      {ret.stops_subtext}
-                    </div>
-                  )}
+                  <div className="text-[11px] font-semibold text-[#16A34A] mt-1">{ret.stops_label}</div>
+                  {ret.stops_subtext && <div className="text-[10px] text-[#6B7280]">{ret.stops_subtext}</div>}
                 </div>
 
                 <div className="text-right">
                   <div className="text-[22px] font-extrabold text-[#111827] leading-none">
                     {ret.arrival_time}
-                    {ret.next_day && (
-                      <sup className="text-[11px] text-[#D97706] ml-0.5">
-                        {ret.next_day}
-                      </sup>
-                    )}
+                    {ret.next_day && <sup className="text-[11px] text-[#D97706] ml-0.5">{ret.next_day}</sup>}
                   </div>
-                  <div className="text-[12px] font-bold text-[#2563EB] mt-1">
-                    {ret.destination_code}
-                  </div>
-                  <div className="text-[11px] text-[#6B7280]">
-                    {ret.destination_terminal || 'Терминал 1'}
-                  </div>
+                  <div className="text-[12px] font-bold text-[#2563EB] mt-1">{ret.destination_code}</div>
+                  <div className="text-[11px] text-[#6B7280]">{ret.destination_terminal || 'Терминал 1'}</div>
                 </div>
               </div>
 
@@ -242,10 +196,9 @@ export default function FlightDetailView({
                 Ручная кладь: 1×8 кг (55×40×23 см)
               </span>
               <span
-                className={`inline-flex items-center gap-1.5 font-medium ${activeTariff.baggage_included
-                    ? 'text-[#16A34A]'
-                    : 'text-[#6B7280]'
-                  }`}
+                className={`inline-flex items-center gap-1.5 font-medium ${
+                  activeTariff.baggage_included ? 'text-[#16A34A]' : 'text-[#6B7280]'
+                }`}
               >
                 <Luggage className="w-4 h-4" />
                 {activeTariff.baggage_included
@@ -254,9 +207,7 @@ export default function FlightDetailView({
               </span>
               <span className="inline-flex items-center gap-1.5 text-[#374151]">
                 <RefreshCw className="w-3.5 h-3.5 text-[#2563EB]" />
-                {activeTariff.refundable
-                  ? 'Гибкий обмен и возврат'
-                  : 'Обмен со сбором перевозчика'}
+                {activeTariff.refundable ? 'Гибкий обмен и возврат' : 'Обмен со сбором перевозчика'}
               </span>
             </div>
 
@@ -268,10 +219,11 @@ export default function FlightDetailView({
                     key={t.id}
                     type="button"
                     onClick={() => setSelectedTariffId(t.id)}
-                    className={`px-4 py-2 rounded-xl text-[12px] font-bold border transition-all ${isSelected
+                    className={`px-4 py-2 rounded-xl text-[12px] font-bold border transition-all ${
+                      isSelected
                         ? 'bg-[#FFF8DB] border-[#F6D04D] text-[#111827] shadow-2xs'
                         : 'bg-gray-50 border-gray-200 text-[#4B5563] hover:bg-gray-100'
-                      }`}
+                    }`}
                   >
                     Тариф {t.name} • {t.price_label}
                   </button>
@@ -285,13 +237,10 @@ export default function FlightDetailView({
         <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h2 className="text-[20px] font-bold text-[#111827]">
-                Где купить этот билет без посредников
-              </h2>
+              <h2 className="text-[20px] font-bold text-[#111827]">Где купить этот билет без посредников</h2>
               <p className="text-[12px] text-[#6B7280] mt-0.5">
-                Прямые ссылки на маршрут {out.origin_code} ⇄{' '}
-                {out.destination_code} с предзаполненными датами и числом
-                пассажиров
+                Прямые ссылки на маршрут {out.origin_code} ⇄ {out.destination_code} с предзаполненными датами
+                и числом пассажиров
               </p>
             </div>
 
@@ -310,16 +259,15 @@ export default function FlightDetailView({
             {directOffers.map((offer) => (
               <div
                 key={offer.provider}
-                className={`p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors ${offer.is_cheapest || offer.provider_type === 'official_airline'
+                className={`p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors ${
+                  offer.is_cheapest || offer.provider_type === 'official_airline'
                     ? 'bg-[#FFFDF5] hover:bg-[#FFF9E2]'
                     : 'bg-white hover:bg-gray-50/70'
-                  }`}
+                }`}
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2.5 flex-wrap">
-                    <span className="text-[16px] font-extrabold text-[#111827]">
-                      {offer.provider}
-                    </span>
+                    <span className="text-[16px] font-extrabold text-[#111827]">{offer.provider}</span>
                     {offer.provider_type === 'official_airline' && (
                       <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#EFF6FF] text-[#1D4ED8] text-[11px] font-bold">
                         <ShieldCheck className="w-3 h-3" /> Официальный перевозчик
@@ -333,9 +281,7 @@ export default function FlightDetailView({
                   </div>
                   <div className="text-[12px] text-[#4B5563]">
                     {offer.badge} • Тариф {activeTariff.name} •{' '}
-                    {activeTariff.baggage_included
-                      ? 'Багаж 23 кг включён'
-                      : 'Ручная кладь 8 кг'}
+                    {activeTariff.baggage_included ? 'Багаж 23 кг включён' : 'Ручная кладь 8 кг'}
                   </div>
                 </div>
 
@@ -348,9 +294,7 @@ export default function FlightDetailView({
                       })}{' '}
                       $
                     </div>
-                    <div className="text-[10px] text-[#6B7280] mt-1">
-                      за всех пассажиров, туда-обратно
-                    </div>
+                    <div className="text-[10px] text-[#6B7280] mt-1">за всех пассажиров, туда-обратно</div>
                   </div>
 
                   <a
@@ -371,4 +315,3 @@ export default function FlightDetailView({
     </div>
   );
 }
-

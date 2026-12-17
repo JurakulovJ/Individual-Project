@@ -1,13 +1,69 @@
 // Comprehensive Mock Data Layer for RateHawk / TravelAI Prototype (Phase 1)
 
 export const POPULAR_DESTINATIONS = [
-  { id: 'nyc', name: 'Нью-Йорк, Соединенные Штаты Америки', shortName: 'Нью-Йорк', country: 'США', code: 'NYC', type: 'city', hotelsCount: 512 },
-  { id: 'bcn', name: 'Барселона, Испания', shortName: 'Барселона', country: 'Испания', code: 'BCN', type: 'city', hotelsCount: 840 },
-  { id: 'lon', name: 'Лондон, Великобритания', shortName: 'Лондон', country: 'Великобритания', code: 'LON', type: 'city', hotelsCount: 1240 },
-  { id: 'dxb', name: 'Дубай, ОАЭ', shortName: 'Дубай', country: 'ОАЭ', code: 'DXB', type: 'city', hotelsCount: 930 },
-  { id: 'ist', name: 'Стамбул, Турция', shortName: 'Стамбул', country: 'Турция', code: 'IST', type: 'city', hotelsCount: 1120 },
-  { id: 'par', name: 'Париж, Франция', shortName: 'Париж', country: 'Франция', code: 'PAR', type: 'city', hotelsCount: 980 },
-  { id: 'tas', name: 'Ташкент, Узбекистан', shortName: 'Ташкент', country: 'Узбекистан', code: 'TAS', type: 'city', hotelsCount: 215 },
+  {
+    id: 'nyc',
+    name: 'Нью-Йорк, Соединенные Штаты Америки',
+    shortName: 'Нью-Йорк',
+    country: 'США',
+    code: 'NYC',
+    type: 'city',
+    hotelsCount: 512,
+  },
+  {
+    id: 'bcn',
+    name: 'Барселона, Испания',
+    shortName: 'Барселона',
+    country: 'Испания',
+    code: 'BCN',
+    type: 'city',
+    hotelsCount: 840,
+  },
+  {
+    id: 'lon',
+    name: 'Лондон, Великобритания',
+    shortName: 'Лондон',
+    country: 'Великобритания',
+    code: 'LON',
+    type: 'city',
+    hotelsCount: 1240,
+  },
+  {
+    id: 'dxb',
+    name: 'Дубай, ОАЭ',
+    shortName: 'Дубай',
+    country: 'ОАЭ',
+    code: 'DXB',
+    type: 'city',
+    hotelsCount: 930,
+  },
+  {
+    id: 'ist',
+    name: 'Стамбул, Турция',
+    shortName: 'Стамбул',
+    country: 'Турция',
+    code: 'IST',
+    type: 'city',
+    hotelsCount: 1120,
+  },
+  {
+    id: 'par',
+    name: 'Париж, Франция',
+    shortName: 'Париж',
+    country: 'Франция',
+    code: 'PAR',
+    type: 'city',
+    hotelsCount: 980,
+  },
+  {
+    id: 'tas',
+    name: 'Ташкент, Узбекистан',
+    shortName: 'Ташкент',
+    country: 'Узбекистан',
+    code: 'TAS',
+    type: 'city',
+    hotelsCount: 215,
+  },
 ];
 
 export const CITIZENSHIPS = [
@@ -22,8 +78,23 @@ export const CITIZENSHIPS = [
 
 export const TIME_OPTIONS = [
   'Выберите время',
-  '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00',
-  '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00'
+  '06:00',
+  '07:00',
+  '08:00',
+  '09:00',
+  '10:00',
+  '11:00',
+  '12:00',
+  '13:00',
+  '14:00',
+  '15:00',
+  '16:00',
+  '17:00',
+  '18:00',
+  '19:00',
+  '20:00',
+  '21:00',
+  '22:00',
 ];
 
 export const AIRLINES = [
@@ -137,7 +208,7 @@ export const MOCK_HOTELS = [
     slidesTotal: 40,
     coordinates: { x: 69, y: 54 },
     isHighlightedPin: false,
-     mapPriceLabel: '3715 $',
+    mapPriceLabel: '3715 $',
     amenities: ['wifi', 'parking', 'luggage', 'restaurant', 'accessible'],
     images: [
       'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=800&q=80',
@@ -173,9 +244,7 @@ export const MOCK_HOTELS = [
     coordinates: { x: 64, y: 38 },
     isHighlightedPin: false,
     amenities: ['wifi', 'parking', 'luggage', 'restaurant', 'accessible'],
-    images: [
-      'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=80',
-    ],
+    images: ['https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=80'],
   },
   {
     id: 'artiem-madrid-bcn',
@@ -206,9 +275,7 @@ export const MOCK_HOTELS = [
     coordinates: { x: 52, y: 58 },
     isHighlightedPin: false,
     amenities: ['wifi', 'parking', 'restaurant', 'accessible'],
-    images: [
-      'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=80',
-    ],
+    images: ['https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=80'],
   },
   {
     id: 'catalonia-plaza-bcn',
@@ -239,9 +306,7 @@ export const MOCK_HOTELS = [
     coordinates: { x: 48, y: 63 },
     isHighlightedPin: false,
     amenities: ['wifi', 'restaurant', 'accessible'],
-    images: [
-      'https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=800&q=80',
-    ],
+    images: ['https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=800&q=80'],
   },
 ];
 
@@ -544,21 +609,24 @@ export const AI_PRESET_PROMPTS = [
     id: 'bcn-lon',
     badge: '🔥 Хит B2B тура',
     title: 'Барселона + Лондон (7 ночей)',
-    prompt: 'Собери тур в Барселону и Лондон на 7 дней в ноябре для 2 взрослых: отель 4-5* с завтраком, прямой перелет и трансфер из аэропорта, бюджет до $3500',
+    prompt:
+      'Собери тур в Барселону и Лондон на 7 дней в ноябре для 2 взрослых: отель 4-5* с завтраком, прямой перелет и трансфер из аэропорта, бюджет до $3500',
     destination: 'Нью-Йорк / Барселона — Лондон',
   },
   {
     id: 'nyc-lux',
     badge: '🗽 Премиум США',
     title: 'Нью-Йорк: Манхэттен 5* на 7 ночей',
-    prompt: 'Подбери отель 5 звёзд в центре Нью-Йорка возле Таймс-сквер или Центрального парка с 12 по 19 ноября для 2 гостей, бюджет до $4500, желательно бесплатная отмена',
+    prompt:
+      'Подбери отель 5 звёзд в центре Нью-Йорка возле Таймс-сквер или Центрального парка с 12 по 19 ноября для 2 гостей, бюджет до $4500, желательно бесплатная отмена',
     destination: 'Нью-Йорк, США',
   },
   {
     id: 'dubai-family',
     badge: '🌴 Семейный отдых',
     title: 'Дубай: Всё включено + Прямой рейс',
-    prompt: 'Семейный тур в Дубай на 7 ночей для 2 взрослых и 1 ребенка: отель 5* на первой линии с питанием HB/AI, прямой перелет и индивидуальный минивэн-трансфер',
+    prompt:
+      'Семейный тур в Дубай на 7 ночей для 2 взрослых и 1 ребенка: отель 5* на первой линии с питанием HB/AI, прямой перелет и индивидуальный минивэн-трансфер',
     destination: 'Дубай, ОАЭ',
   },
 ];
@@ -572,7 +640,8 @@ export const AI_BUNDLES = [
     totalPrice: 2778,
     oldTotalPrice: 3190,
     budgetLimit: 3500,
-    summary: 'Прямой перелет Ryanair (BCN ⇄ STN) + 7 ночей в 5* отеле с высокой оценкой + индивидуальный трансфер с табличкой.',
+    summary:
+      'Прямой перелет Ryanair (BCN ⇄ STN) + 7 ночей в 5* отеле с высокой оценкой + индивидуальный трансфер с табличкой.',
     flight: {
       carrier: 'Ryanair (FR-8231 / FR-8214)',
       route: 'Барселона (BCN) ⇄ Лондон Стенстед (STN)',
@@ -609,7 +678,8 @@ export const AI_BUNDLES = [
     totalPrice: 3670,
     oldTotalPrice: 4078,
     budgetLimit: 4500,
-    summary: 'Легендарный отель The Knickerbocker Hotel 5* на Таймс-Сквер + прямой перелет British Airways и VIP-трансфер.',
+    summary:
+      'Легендарный отель The Knickerbocker Hotel 5* на Таймс-Сквер + прямой перелет British Airways и VIP-трансфер.',
     flight: {
       carrier: 'British Airways (BA-479)',
       route: 'Лондон Хитроу (LHR) ⇄ Нью-Йорк (JFK)',
@@ -639,4 +709,3 @@ export const AI_BUNDLES = [
     },
   },
 ];
-

@@ -70,8 +70,8 @@ export default function AITravelAssistant({
                       isCurrent
                         ? 'border-[#F6D04D] bg-[#FFFDF5]'
                         : isDone
-                        ? 'border-gray-200 bg-gray-50/70'
-                        : 'border-gray-100 bg-white opacity-50'
+                          ? 'border-gray-200 bg-gray-50/70'
+                          : 'border-gray-100 bg-white opacity-50'
                     }`}
                   >
                     {isDone ? (
@@ -81,9 +81,7 @@ export default function AITravelAssistant({
                     ) : (
                       <span className="w-4 h-4 rounded-full border border-gray-300 shrink-0" />
                     )}
-                    <span className="text-[13px] font-medium text-[#111827]">
-                      {label}
-                    </span>
+                    <span className="text-[13px] font-medium text-[#111827]">{label}</span>
                   </div>
                 );
               })}
@@ -92,10 +90,7 @@ export default function AITravelAssistant({
 
           {/* Clean RateHawk-style Skeleton Package Cards */}
           {[1, 2].map((sk) => (
-            <div
-              key={sk}
-              className="bg-white rounded-xl border border-gray-200 shadow-sm p-6 animate-pulse"
-            >
+            <div key={sk} className="bg-white rounded-xl border border-gray-200 shadow-sm p-6 animate-pulse">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 <div className="lg:col-span-9 space-y-3">
                   <div className="h-5 bg-gray-200 rounded w-1/3" />
@@ -127,9 +122,7 @@ export default function AITravelAssistant({
               <div className="w-8 h-8 rounded-lg bg-[#FFF8DB] border border-[#F6D04D] flex items-center justify-center shrink-0 mt-0.5">
                 <Sparkles className="w-4 h-4 text-[#111827]" />
               </div>
-              <p className="text-[14px] text-[#111827] leading-relaxed">
-                {aiSummaryText}
-              </p>
+              <p className="text-[14px] text-[#111827] leading-relaxed">{aiSummaryText}</p>
             </div>
 
             <form
@@ -158,9 +151,7 @@ export default function AITravelAssistant({
             {bundles.map((bundle, idx) => {
               const isExpanded = Boolean(expandedBundleDays[bundle.id]);
               const ratingLabel = idx === 0 ? '9,2' : '8,8';
-              const totalFormatted = Number(
-                bundle.total_price || 3670
-              ).toLocaleString('ru-RU');
+              const totalFormatted = Number(bundle.total_price || 3670).toLocaleString('ru-RU');
               const oldFormatted = bundle.old_total_price
                 ? Number(bundle.old_total_price).toLocaleString('ru-RU')
                 : null;
@@ -190,9 +181,7 @@ export default function AITravelAssistant({
                               до {bundle.loyalty_points || 112} P
                             </span>
                           </div>
-                          <h3 className="text-[18px] font-bold text-[#111827]">
-                            {bundle.title}
-                          </h3>
+                          <h3 className="text-[18px] font-bold text-[#111827]">{bundle.title}</h3>
                         </div>
                       </div>
 
@@ -212,9 +201,7 @@ export default function AITravelAssistant({
                                 <span className="text-[14px] font-semibold text-[#111827]">
                                   {bundle.flight.route}
                                 </span>
-                                <span className="text-[12px] text-[#6B7280]">
-                                  • {bundle.flight.carrier}
-                                </span>
+                                <span className="text-[12px] text-[#6B7280]">• {bundle.flight.carrier}</span>
                               </div>
                               <div className="text-[12px] text-[#6B7280] mt-0.5">
                                 {bundle.flight.dates} • {bundle.flight.tariff}
@@ -257,10 +244,7 @@ export default function AITravelAssistant({
                                   {Array.from({
                                     length: bundle.hotel.stars || 5,
                                   }).map((_, sIdx) => (
-                                    <Star
-                                      key={sIdx}
-                                      className="w-3 h-3 text-[#F59E0B] fill-current"
-                                    />
+                                    <Star key={sIdx} className="w-3 h-3 text-[#F59E0B] fill-current" />
                                   ))}
                                 </div>
                                 <span className="px-1.5 py-0.5 rounded bg-[#16A34A] text-white text-[11px] font-bold leading-none">
@@ -269,9 +253,7 @@ export default function AITravelAssistant({
                               </div>
                               <div className="text-[12px] text-[#6B7280] mt-0.5">
                                 {bundle.hotel.room} •{' '}
-                                <span className="text-[#16A34A] font-medium">
-                                  {bundle.hotel.perks}
-                                </span>
+                                <span className="text-[#16A34A] font-medium">{bundle.hotel.perks}</span>
                               </div>
                             </div>
                           </div>
@@ -364,9 +346,7 @@ export default function AITravelAssistant({
                                       День {day.day_number} • {day.date}
                                     </span>
                                   </div>
-                                  <div className="text-[13px] font-medium text-[#374151]">
-                                    {day.title}
-                                  </div>
+                                  <div className="text-[13px] font-medium text-[#374151]">{day.title}</div>
                                   <div className="space-y-1 pt-1">
                                     {day.activities?.map((act, aIdx) => (
                                       <div
@@ -374,10 +354,8 @@ export default function AITravelAssistant({
                                         className="text-[12px] text-[#6B7280] flex items-start justify-between gap-2"
                                       >
                                         <span>
-                                          <strong className="text-[#111827] font-medium">
-                                            {act.time}
-                                          </strong>{' '}
-                                          — {act.title}
+                                          <strong className="text-[#111827] font-medium">{act.time}</strong> —{' '}
+                                          {act.title}
                                         </span>
                                       </div>
                                     ))}
@@ -394,22 +372,14 @@ export default function AITravelAssistant({
                     <div className="lg:col-span-4 lg:border-l lg:border-gray-100 lg:pl-6 flex flex-col justify-between h-full space-y-4">
                       <div className="space-y-1 lg:text-right">
                         {oldFormatted && (
-                          <div className="text-[13px] text-gray-400 line-through">
-                            {oldFormatted} $
-                          </div>
+                          <div className="text-[13px] text-gray-400 line-through">{oldFormatted} $</div>
                         )}
                         <div className="text-[24px] font-bold text-[#111827] leading-tight">
                           {totalFormatted} ${' '}
-                          <span className="text-[14px] font-normal text-[#6B7280]">
-                            за весь пакет
-                          </span>
+                          <span className="text-[14px] font-normal text-[#6B7280]">за весь пакет</span>
                         </div>
-                        <p className="text-[12px] text-[#6B7280]">
-                          Перелёт + Отель 7 ночей + Трансфер
-                        </p>
-                        <p className="text-[11px] text-[#6B7280]">
-                          Для 2 взрослых, включая налоги и сборы
-                        </p>
+                        <p className="text-[12px] text-[#6B7280]">Перелёт + Отель 7 ночей + Трансфер</p>
+                        <p className="text-[11px] text-[#6B7280]">Для 2 взрослых, включая налоги и сборы</p>
                       </div>
 
                       <div className="space-y-2.5 pt-2">

@@ -17,12 +17,7 @@ import {
   generateItinerary,
   quickGenerateItinerary,
 } from './services/api';
-import {
-  CheckCircle2,
-  X,
-  Loader2,
-  Sparkles,
-} from 'lucide-react';
+import { CheckCircle2, X, Loader2, Sparkles } from 'lucide-react';
 
 export default function App() {
   // Top navigation bar active section ('search' | 'trips' | 'orders' | 'reports' | 'clients')
@@ -78,21 +73,22 @@ export default function App() {
 
   // AI Tour Builder State (rendered below the yellow Hero banner)
   const [aiPrompt, setAiPrompt] = useState(
-    'Хочу в Нью-Йорк на 7 ночей в ноябре для 2 взрослых, отель 5★ в Манхэттене с бесплатной отменой и прямой перелёт'
+    'Хочу в Нью-Йорк на 7 ночей в ноябре для 2 взрослых, отель 5★ в Манхэттене с бесплатной отменой и прямой перелёт',
   );
   const [isGeneratingAI, setIsGeneratingAI] = useState(false);
   const [aiLoadingStep, setAiLoadingStep] = useState(0);
   const [aiItineraryData, setAiItineraryData] = useState(null);
   const [aiSummaryText, setAiSummaryText] = useState(
-    'Подобрал для вас 2 оптимальных пакета в Нью-Йорк с 12 по 19 ноября (2 взрослых, отели 5★ в Манхэттене + прямой перелёт и трансфер).'
+    'Подобрал для вас 2 оптимальных пакета в Нью-Йорк с 12 по 19 ноября (2 взрослых, отели 5★ в Манхэттене + прямой перелёт и трансфер).',
   );
 
   const handleRunAISearch = useCallback(
     async (customPrompt = null) => {
       const promptToUse = (customPrompt ?? aiPrompt) || '';
       const enrichedPrompt = searchParams.aiDestination
-        ? `${promptToUse} (${searchParams.aiDestination}, гостей: ${searchParams.adults + searchParams.children
-        }, бюджет до $${searchParams.aiBudget || 4000})`
+        ? `${promptToUse} (${searchParams.aiDestination}, гостей: ${
+            searchParams.adults + searchParams.children
+          }, бюджет до $${searchParams.aiBudget || 4000})`
         : promptToUse;
 
       if (!enrichedPrompt.trim()) return;
@@ -118,9 +114,11 @@ export default function App() {
                 ? 'Дубай'
                 : 'Нью-Йорк');
           setAiSummaryText(
-            `Подобрал для вас ${count} оптимальных пакета в ${destRu} (${searchParams.checkIn || '12 нояб. 2026 г.'
-            } — ${searchParams.checkOut || '19 нояб. 2026 г.'}, ${searchParams.adults + searchParams.children
-            } взрослых, отели 5★ + прямой перелёт и трансфер).`
+            `Подобрал для вас ${count} оптимальных пакета в ${destRu} (${
+              searchParams.checkIn || '12 нояб. 2026 г.'
+            } — ${searchParams.checkOut || '19 нояб. 2026 г.'}, ${
+              searchParams.adults + searchParams.children
+            } взрослых, отели 5★ + прямой перелёт и трансфер).`,
           );
           setIsGeneratingAI(false);
         }, 950);
@@ -130,9 +128,11 @@ export default function App() {
           setAiItineraryData(quick);
           const count = quick.recommended_bundles?.length || 2;
           setAiSummaryText(
-            `Подобрал для вас ${count} оптимальных пакета (${searchParams.checkIn || '12 нояб. 2026 г.'
-            } — ${searchParams.checkOut || '19 нояб. 2026 г.'}, ${searchParams.adults + searchParams.children
-            } взрослых, отели 5★ + прямой перелёт и трансфер).`
+            `Подобрал для вас ${count} оптимальных пакета (${
+              searchParams.checkIn || '12 нояб. 2026 г.'
+            } — ${searchParams.checkOut || '19 нояб. 2026 г.'}, ${
+              searchParams.adults + searchParams.children
+            } взрослых, отели 5★ + прямой перелёт и трансфер).`,
           );
         } catch {
           // Keep existing data if offline
@@ -152,16 +152,12 @@ export default function App() {
       searchParams.aiBudget,
       searchParams.checkIn,
       searchParams.checkOut,
-    ]
+    ],
   );
 
   // Pre-load initial AI tour packages when entering ai-planner tab for the first time
   useEffect(() => {
-    if (
-      activeVertical === 'ai-planner' &&
-      !aiItineraryData &&
-      !isGeneratingAI
-    ) {
+    if (activeVertical === 'ai-planner' && !aiItineraryData && !isGeneratingAI) {
       handleRunAISearch(aiPrompt);
     }
   }, [activeVertical, aiItineraryData, isGeneratingAI, handleRunAISearch, aiPrompt]);
@@ -259,16 +255,16 @@ export default function App() {
       selectedCityShort: suggested.selectedCityShort || prev.selectedCityShort,
       stars: suggested.stars || [5],
       meals: suggested.meals || [],
-      freeCancellation:
-        suggested.freeCancellation ?? prev.freeCancellation,
+      freeCancellation: suggested.freeCancellation ?? prev.freeCancellation,
       flightOrigin: suggested.flightOrigin || prev.flightOrigin,
       flightDestination: suggested.flightDestination || prev.flightDestination,
     }));
     setActiveVertical('hotels');
     setCurrentView('hotels-results');
     showToast(
-      `Фильтры AI (${suggested.selectedCityShort || 'Нью-Йорк'}, ${(suggested.stars || [5]).join(',')
-      }★) применены к поиску!`
+      `Фильтры AI (${suggested.selectedCityShort || 'Нью-Йорк'}, ${(suggested.stars || [5]).join(
+        ',',
+      )}★) применены к поиску!`,
     );
   };
 
@@ -364,7 +360,7 @@ export default function App() {
       setCurrentView('dashboard');
       setActiveTopNav('search');
       showToast(
-        `Заказ #${created.order_id} на сумму ${created.total_price} $ создан! Финансовый дашборд обновлён.`
+        `Заказ #${created.order_id} на сумму ${created.total_price} $ создан! Финансовый дашборд обновлён.`,
       );
       window.scrollTo({ top: 380, behavior: 'smooth' });
     } catch {
@@ -430,8 +426,7 @@ export default function App() {
                     Кабинет агента • ООО &quot;Shosh Prime&quot;
                   </span>
                   <h1 className="text-[22px] font-bold text-[#2d3137] mt-0.5">
-                    Заказы и финансовая отчётность (
-                    {dashboardSummary?.active_orders_count ?? 1})
+                    Заказы и финансовая отчётность ({dashboardSummary?.active_orders_count ?? 1})
                   </h1>
                 </div>
                 <button
@@ -451,15 +446,9 @@ export default function App() {
                 <div className="min-w-[680px]">
                   <div className="bg-[#2d3137] text-white text-[12px] font-medium grid grid-cols-12 px-4 py-2.5">
                     <div className="col-span-2">Номер заказа</div>
-                    <div className="col-span-5 border-l border-white/15 pl-3">
-                      Услуга и детали
-                    </div>
-                    <div className="col-span-2 border-l border-white/15 pl-3">
-                      Статус
-                    </div>
-                    <div className="col-span-3 border-l border-white/15 pl-3 text-right">
-                      Стоимость
-                    </div>
+                    <div className="col-span-5 border-l border-white/15 pl-3">Услуга и детали</div>
+                    <div className="col-span-2 border-l border-white/15 pl-3">Статус</div>
+                    <div className="col-span-3 border-l border-white/15 pl-3 text-right">Стоимость</div>
                   </div>
 
                   <div className="divide-y divide-[#f4f4f4]">
@@ -472,9 +461,7 @@ export default function App() {
                           #{ord.order_id}
                         </div>
                         <div className="col-span-5 border-l border-[#f4f4f4] pl-3 min-w-0">
-                          <div className="text-[14px] font-semibold text-[#4086e4] truncate">
-                            {ord.title}
-                          </div>
+                          <div className="text-[14px] font-semibold text-[#4086e4] truncate">{ord.title}</div>
                           <div className="text-[12px] text-[#868686] truncate">
                             {ord.created_at} • {ord.subtitle}
                           </div>
@@ -485,9 +472,7 @@ export default function App() {
                           </span>
                         </div>
                         <div className="col-span-3 border-l border-[#f4f4f4] pl-3 text-right">
-                          <div className="text-[16px] font-bold text-[#2d3137]">
-                            {ord.total_price} $
-                          </div>
+                          <div className="text-[16px] font-bold text-[#2d3137]">{ord.total_price} $</div>
                           <div className="text-[11.5px] text-[#4086e4] font-semibold">
                             +{ord.loyalty_points} P
                           </div>
@@ -496,16 +481,13 @@ export default function App() {
                     ))}
 
                     <div className="grid grid-cols-12 items-center px-4 py-3.5 hover:bg-[#fafafa] transition-colors">
-                      <div className="col-span-2 font-bold text-[13.5px] text-[#2d3137]">
-                        #RH-948210
-                      </div>
+                      <div className="col-span-2 font-bold text-[13.5px] text-[#2d3137]">#RH-948210</div>
                       <div className="col-span-5 border-l border-[#f4f4f4] pl-3 min-w-0">
                         <div className="text-[14px] font-semibold text-[#4086e4] truncate">
                           Нью-Йорк (The Knickerbocker Hotel 5★)
                         </div>
                         <div className="text-[12px] text-[#868686] truncate">
-                          12 нояб. 2026 — 19 нояб. 2026 • 2 взрослых • Оплата по
-                          безналу
+                          12 нояб. 2026 — 19 нояб. 2026 • 2 взрослых • Оплата по безналу
                         </div>
                       </div>
                       <div className="col-span-2 border-l border-[#f4f4f4] pl-3">
@@ -514,12 +496,8 @@ export default function App() {
                         </span>
                       </div>
                       <div className="col-span-3 border-l border-[#f4f4f4] pl-3 text-right">
-                        <div className="text-[16px] font-bold text-[#2d3137]">
-                          3 670 $
-                        </div>
-                        <div className="text-[11.5px] text-[#4086e4] font-semibold">
-                          +4 P
-                        </div>
+                        <div className="text-[16px] font-bold text-[#2d3137]">3 670 $</div>
+                        <div className="text-[11.5px] text-[#4086e4] font-semibold">+4 P</div>
                       </div>
                     </div>
                   </div>
@@ -635,12 +613,8 @@ export default function App() {
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[11px] font-bold">
                   <CheckCircle2 className="w-3.5 h-3.5" /> Подтверждение заказа
                 </span>
-                <h3 className="text-[18px] font-bold text-[#111827] mt-1">
-                  {bookingModal.title}
-                </h3>
-                <p className="text-xs text-[#6B7280] mt-0.5">
-                  {bookingModal.subtitle}
-                </p>
+                <h3 className="text-[18px] font-bold text-[#111827] mt-1">{bookingModal.title}</h3>
+                <p className="text-xs text-[#6B7280] mt-0.5">{bookingModal.subtitle}</p>
               </div>
               <button
                 type="button"
@@ -662,12 +636,8 @@ export default function App() {
 
             <div className="flex items-center justify-between pt-2">
               <div>
-                <span className="text-xs text-[#6B7280] block">
-                  Итоговая стоимость B2B (Нетто):
-                </span>
-                <span className="text-2xl font-extrabold text-[#2563EB]">
-                  {bookingModal.priceLabel}
-                </span>
+                <span className="text-xs text-[#6B7280] block">Итоговая стоимость B2B (Нетто):</span>
+                <span className="text-2xl font-extrabold text-[#2563EB]">{bookingModal.priceLabel}</span>
               </div>
 
               <div className="flex items-center gap-2">
@@ -684,9 +654,7 @@ export default function App() {
                   onClick={handleConfirmBooking}
                   className="px-5 py-2.5 rounded-xl bg-[#F6D04D] hover:bg-[#F5C400] text-[#111827] text-xs font-bold shadow-sm flex items-center gap-1.5"
                 >
-                  {submittingOrder && (
-                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  )}
+                  {submittingOrder && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>Забронировать</span>
                 </button>
               </div>

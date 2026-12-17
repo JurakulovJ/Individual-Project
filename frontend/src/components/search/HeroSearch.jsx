@@ -14,11 +14,7 @@ import {
   Plus,
   Minus,
 } from 'lucide-react';
-import {
-  fetchDestinations,
-  searchHotelLocations,
-  autocompleteFlightPlaces,
-} from '../../services/api';
+import { fetchDestinations, searchHotelLocations, autocompleteFlightPlaces } from '../../services/api';
 import DatePickerPopover from './DatePickerPopover';
 
 const AI_QUICK_CHIPS = [
@@ -54,8 +50,23 @@ const CITIZENSHIPS = [
 
 const TIME_OPTIONS = [
   'Выберите время',
-  '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00',
-  '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00',
+  '06:00',
+  '07:00',
+  '08:00',
+  '09:00',
+  '10:00',
+  '11:00',
+  '12:00',
+  '13:00',
+  '14:00',
+  '15:00',
+  '16:00',
+  '17:00',
+  '18:00',
+  '19:00',
+  '20:00',
+  '21:00',
+  '22:00',
 ];
 
 const AIRLINES = [
@@ -120,7 +131,7 @@ export default function HeroSearch({
             setHotelLocationSuggestions(items);
           }
         })
-        .catch(() => { });
+        .catch(() => {});
     }, 180);
     return () => {
       active = false;
@@ -138,7 +149,7 @@ export default function HeroSearch({
             setFlightOriginSuggestions(items);
           }
         })
-        .catch(() => { });
+        .catch(() => {});
     }, 180);
     return () => {
       active = false;
@@ -156,7 +167,7 @@ export default function HeroSearch({
             setFlightDestSuggestions(items);
           }
         })
-        .catch(() => { });
+        .catch(() => {});
     }, 180);
     return () => {
       active = false;
@@ -186,9 +197,7 @@ export default function HeroSearch({
       const exists = prev.stars.includes(val);
       return {
         ...prev,
-        stars: exists
-          ? prev.stars.filter((s) => s !== val)
-          : [...prev.stars, val],
+        stars: exists ? prev.stars.filter((s) => s !== val) : [...prev.stars, val],
       };
     });
   };
@@ -198,9 +207,7 @@ export default function HeroSearch({
       const exists = prev.meals.includes(meal);
       return {
         ...prev,
-        meals: exists
-          ? prev.meals.filter((m) => m !== meal)
-          : [...prev.meals, meal],
+        meals: exists ? prev.meals.filter((m) => m !== meal) : [...prev.meals, meal],
       };
     });
   };
@@ -236,10 +243,7 @@ export default function HeroSearch({
           <path d="M100 420 L950 -40" stroke="#FFF9B0" strokeWidth="1.5" />
           <path d="M650 420 L1500 -30" stroke="#FFF9B0" strokeWidth="2" />
           <path d="M850 420 L1600 20" stroke="#FFF9B0" strokeWidth="1.5" />
-          <polygon
-            points="1180,0 1440,0 1440,260"
-            fill="rgba(255,255,255,0.22)"
-          />
+          <polygon points="1180,0 1440,0 1440,260" fill="rgba(255,255,255,0.22)" />
         </svg>
       </div>
 
@@ -255,16 +259,10 @@ export default function HeroSearch({
                 type="button"
                 onClick={() => setActiveVertical(tab.id)}
                 className={`h-[44px] px-4 rounded-xl flex items-center gap-2.5 text-[14px] font-medium transition-all shadow-sm whitespace-nowrap shrink-0 ${
-                  isActive
-                    ? 'bg-[#1C2026] text-white shadow-md'
-                    : 'bg-white/90 hover:bg-white text-[#111827]'
+                  isActive ? 'bg-[#1C2026] text-white shadow-md' : 'bg-white/90 hover:bg-white text-[#111827]'
                 }`}
               >
-                <Icon
-                  className={`w-4 h-4 shrink-0 ${
-                    isActive ? 'text-white' : 'text-[#4B5563]'
-                  }`}
-                />
+                <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-[#4B5563]'}`} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -302,9 +300,7 @@ export default function HeroSearch({
                     onClick={() => setShowDestDropdown(true)}
                     className="h-[52px] px-3.5 py-1.5 rounded-xl border border-[#D1D5DB] hover:border-gray-400 focus-within:border-[#111827] bg-white flex flex-col justify-center cursor-text transition-colors"
                   >
-                    <span className="text-[11px] text-[#6B7280] leading-tight">
-                      Направление
-                    </span>
+                    <span className="text-[11px] text-[#6B7280] leading-tight">Направление</span>
                     <input
                       type="text"
                       value={searchParams.hotelDestination}
@@ -314,8 +310,7 @@ export default function HeroSearch({
                         setSearchParams({
                           ...searchParams,
                           hotelDestination: val,
-                          selectedCityShort:
-                            val.split(',')[0].trim() || 'Нью-Йорк',
+                          selectedCityShort: val.split(',')[0].trim() || 'Нью-Йорк',
                         });
                       }}
                       placeholder="Город, отель или аэропорт"
@@ -339,17 +334,14 @@ export default function HeroSearch({
                       {(hotelLocationSuggestions.length > 0
                         ? hotelLocationSuggestions
                         : destinations.map((d) => ({
-                          dest_id: d.id,
-                          name: d.city_ru || d.city,
-                          country: d.country_ru || d.country,
-                          label:
-                            d.name_ru ||
-                            `${d.city_ru || d.city}, ${d.country_ru || d.country}`,
-                          hotels_count: d.hotels_count || 51,
-                        }))
+                            dest_id: d.id,
+                            name: d.city_ru || d.city,
+                            country: d.country_ru || d.country,
+                            label: d.name_ru || `${d.city_ru || d.city}, ${d.country_ru || d.country}`,
+                            hotels_count: d.hotels_count || 51,
+                          }))
                       ).map((loc) => {
-                        const displayName =
-                          loc.label || `${loc.name}, ${loc.country}`;
+                        const displayName = loc.label || `${loc.name}, ${loc.country}`;
                         const shortCity = loc.name || 'Нью-Йорк';
                         return (
                           <button
@@ -368,9 +360,7 @@ export default function HeroSearch({
                             <div className="flex items-center gap-2.5">
                               <MapPin className="w-4 h-4 text-gray-400" />
                               <div>
-                                <div className="font-medium text-[#111827] text-[13px]">
-                                  {displayName}
-                                </div>
+                                <div className="font-medium text-[#111827] text-[13px]">{displayName}</div>
                                 <div className="text-[11px] text-gray-400">
                                   {loc.hotels_count || 51} вариантов размещения
                                 </div>
@@ -384,10 +374,7 @@ export default function HeroSearch({
                 </div>
 
                 {/* Joined Check-in / Check-out Datepicker (3 cols) */}
-                <div
-                  className="md:col-span-2 lg:col-span-3 relative"
-                  data-datepicker-trigger="true"
-                >
+                <div className="md:col-span-2 lg:col-span-3 relative" data-datepicker-trigger="true">
                   <div className="grid grid-cols-2 h-[52px] rounded-xl border border-[#D1D5DB] hover:border-gray-400 bg-white divide-x divide-[#D1D5DB]">
                     <div
                       onClick={() => setActiveDatePicker('hotel-start')}
@@ -397,9 +384,7 @@ export default function HeroSearch({
                           : 'hover:bg-gray-50/70'
                       }`}
                     >
-                      <span className="text-[11px] text-[#6B7280] leading-tight">
-                        Заезд
-                      </span>
+                      <span className="text-[11px] text-[#6B7280] leading-tight">Заезд</span>
                       <input
                         type="text"
                         readOnly
@@ -416,9 +401,7 @@ export default function HeroSearch({
                           : 'hover:bg-gray-50/70'
                       }`}
                     >
-                      <span className="text-[11px] text-[#6B7280] leading-tight">
-                        Выезд
-                      </span>
+                      <span className="text-[11px] text-[#6B7280] leading-tight">Выезд</span>
                       <input
                         type="text"
                         readOnly
@@ -429,19 +412,14 @@ export default function HeroSearch({
                     </div>
                   </div>
 
-                  {(activeDatePicker === 'hotel-start' ||
-                    activeDatePicker === 'hotel-end') && (
+                  {(activeDatePicker === 'hotel-start' || activeDatePicker === 'hotel-end') && (
                     <DatePickerPopover
                       mode="hotel"
-                      activeField={
-                        activeDatePicker === 'hotel-end' ? 'end' : 'start'
-                      }
+                      activeField={activeDatePicker === 'hotel-end' ? 'end' : 'start'}
                       initialStartIso={searchParams.checkInIso || '2026-10-31'}
                       initialEndIso={searchParams.checkOutIso || '2026-11-01'}
                       onSwitchField={(nextField) =>
-                        setActiveDatePicker(
-                          nextField === 'end' ? 'hotel-end' : 'hotel-start'
-                        )
+                        setActiveDatePicker(nextField === 'end' ? 'hotel-end' : 'hotel-start')
                       }
                       onSelectCheckIn={(formattedStr, isoStr) => {
                         setSearchParams((prev) => ({
@@ -483,17 +461,11 @@ export default function HeroSearch({
 
                   {showGuestsPopover && (
                     <div className="absolute right-0 top-[56px] w-72 bg-white rounded-xl shadow-xl border border-gray-200 p-4 z-40 space-y-3">
-                      <div className="text-xs font-bold text-gray-900">
-                        Номер 1
-                      </div>
+                      <div className="text-xs font-bold text-gray-900">Номер 1</div>
                       <div className="flex items-center justify-between">
                         <div>
-                          <div className="text-xs font-medium text-gray-800">
-                            Взрослые
-                          </div>
-                          <div className="text-[11px] text-gray-400">
-                            От 18 лет
-                          </div>
+                          <div className="text-xs font-medium text-gray-800">Взрослые</div>
+                          <div className="text-[11px] text-gray-400">От 18 лет</div>
                         </div>
                         <div className="flex items-center gap-2">
                           <button
@@ -508,9 +480,7 @@ export default function HeroSearch({
                           >
                             <Minus className="w-3.5 h-3.5" />
                           </button>
-                          <span className="w-5 text-center text-xs font-bold">
-                            {searchParams.adults}
-                          </span>
+                          <span className="w-5 text-center text-xs font-bold">{searchParams.adults}</span>
                           <button
                             type="button"
                             onClick={() =>
@@ -528,12 +498,8 @@ export default function HeroSearch({
 
                       <div className="flex items-center justify-between">
                         <div>
-                          <div className="text-xs font-medium text-gray-800">
-                            Дети
-                          </div>
-                          <div className="text-[11px] text-gray-400">
-                            До 17 лет
-                          </div>
+                          <div className="text-xs font-medium text-gray-800">Дети</div>
+                          <div className="text-[11px] text-gray-400">До 17 лет</div>
                         </div>
                         <div className="flex items-center gap-2">
                           <button
@@ -548,9 +514,7 @@ export default function HeroSearch({
                           >
                             <Minus className="w-3.5 h-3.5" />
                           </button>
-                          <span className="w-5 text-center text-xs font-bold">
-                            {searchParams.children}
-                          </span>
+                          <span className="w-5 text-center text-xs font-bold">{searchParams.children}</span>
                           <button
                             type="button"
                             onClick={() =>
@@ -605,9 +569,7 @@ export default function HeroSearch({
 
               {/* Label: Дополнительные параметры */}
               <div className="pt-1">
-                <span className="text-[13px] text-[#6B7280]">
-                  Дополнительные параметры
-                </span>
+                <span className="text-[13px] text-[#6B7280]">Дополнительные параметры</span>
               </div>
 
               {/* Row 2: Citizenship Dropdown + Star Rating Segmented Multi-Select */}
@@ -650,10 +612,11 @@ export default function HeroSearch({
                           key={star.value}
                           type="button"
                           onClick={() => toggleStar(star.value)}
-                          className={`relative h-full text-[13px] font-normal transition-colors flex items-center justify-center ${active
-                            ? 'bg-[#FFFBEB] font-semibold text-[#111827]'
-                            : 'text-[#111827] hover:bg-gray-50'
-                            }`}
+                          className={`relative h-full text-[13px] font-normal transition-colors flex items-center justify-center ${
+                            active
+                              ? 'bg-[#FFFBEB] font-semibold text-[#111827]'
+                              : 'text-[#111827] hover:bg-gray-50'
+                          }`}
                         >
                           <span>{star.label}</span>
                           {active && (
@@ -677,10 +640,11 @@ export default function HeroSearch({
                         key={meal}
                         type="button"
                         onClick={() => toggleMeal(meal)}
-                        className={`relative w-[54px] h-full text-[13px] transition-colors flex items-center justify-center ${active
-                          ? 'bg-[#FFFBEB] font-semibold text-[#111827]'
-                          : 'text-[#111827] hover:bg-gray-50'
-                          }`}
+                        className={`relative w-[54px] h-full text-[13px] transition-colors flex items-center justify-center ${
+                          active
+                            ? 'bg-[#FFFBEB] font-semibold text-[#111827]'
+                            : 'text-[#111827] hover:bg-gray-50'
+                        }`}
                       >
                         <span>{meal}</span>
                         {active && (
@@ -693,9 +657,7 @@ export default function HeroSearch({
 
                 {/* Early Check-in Dropdown */}
                 <div className="h-[48px] w-full sm:w-[195px] px-3.5 py-1 rounded-xl border border-[#D1D5DB] bg-white flex flex-col justify-center">
-                  <span className="text-[10px] text-[#6B7280] leading-tight">
-                    Ранний заезд
-                  </span>
+                  <span className="text-[10px] text-[#6B7280] leading-tight">Ранний заезд</span>
                   <select
                     value={searchParams.earlyCheckIn}
                     onChange={(e) =>
@@ -716,9 +678,7 @@ export default function HeroSearch({
 
                 {/* Late Check-out Dropdown */}
                 <div className="h-[48px] w-full sm:w-[195px] px-3.5 py-1 rounded-xl border border-[#D1D5DB] bg-white flex flex-col justify-center">
-                  <span className="text-[10px] text-[#6B7280] leading-tight">
-                    Поздний выезд
-                  </span>
+                  <span className="text-[10px] text-[#6B7280] leading-tight">Поздний выезд</span>
                   <select
                     value={searchParams.lateCheckOut}
                     onChange={(e) =>
@@ -750,9 +710,7 @@ export default function HeroSearch({
                     }
                     className="w-4 h-4 rounded border-gray-300 text-[#F5C400] focus:ring-[#F5C400]"
                   />
-                  <span className="text-[13px] text-[#374151]">
-                    Бесплатная отмена
-                  </span>
+                  <span className="text-[13px] text-[#374151]">Бесплатная отмена</span>
                 </label>
               </div>
             </div>
@@ -784,14 +742,11 @@ export default function HeroSearch({
                       className="flex items-center gap-2 text-[14px] text-[#111827] focus:outline-none"
                     >
                       <span
-                        className={`w-4 h-4 rounded-full flex items-center justify-center border ${isSelected
-                          ? 'border-[#F5C400] bg-[#F5C400]'
-                          : 'border-gray-300 bg-white'
-                          }`}
+                        className={`w-4 h-4 rounded-full flex items-center justify-center border ${
+                          isSelected ? 'border-[#F5C400] bg-[#F5C400]' : 'border-gray-300 bg-white'
+                        }`}
                       >
-                        {isSelected && (
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#111827]" />
-                        )}
+                        {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-[#111827]" />}
                       </span>
                       <span>{r.label}</span>
                     </button>
@@ -804,19 +759,12 @@ export default function HeroSearch({
                 {/* Origin & Destination Dual Input with Swap Button */}
                 <div className="md:col-span-2 lg:col-span-6 relative grid grid-cols-1 sm:grid-cols-2 h-auto sm:h-[52px] rounded-xl border border-[#D1D5DB] bg-white divide-y sm:divide-y-0 sm:divide-x divide-[#E5E7EB]">
                   <div className="px-3.5 py-1.5 flex flex-col justify-center relative">
-                    <span className="text-[11px] text-[#6B7280] leading-tight">
-                      Откуда
-                    </span>
+                    <span className="text-[11px] text-[#6B7280] leading-tight">Откуда</span>
                     <input
                       type="text"
                       value={searchParams.flightOrigin}
                       onFocus={() => setShowFlightOriginDropdown(true)}
-                      onBlur={() =>
-                        setTimeout(
-                          () => setShowFlightOriginDropdown(false),
-                          180
-                        )
-                      }
+                      onBlur={() => setTimeout(() => setShowFlightOriginDropdown(false), 180)}
                       onChange={(e) =>
                         setSearchParams({
                           ...searchParams,
@@ -834,12 +782,12 @@ export default function HeroSearch({
                         {(flightOriginSuggestions.length > 0
                           ? flightOriginSuggestions
                           : destinations.map((d) => ({
-                            code: d.airport_code,
-                            name: d.city_ru || d.city,
-                            country_name: d.country_ru || d.country,
-                            type: 'city',
-                            label: `${d.city_ru || d.city}, ${d.country_ru || d.country} (${d.airport_code})`,
-                          }))
+                              code: d.airport_code,
+                              name: d.city_ru || d.city,
+                              country_name: d.country_ru || d.country,
+                              type: 'city',
+                              label: `${d.city_ru || d.city}, ${d.country_ru || d.country} (${d.airport_code})`,
+                            }))
                         ).map((item, idx) => (
                           <button
                             key={`${item.code}-${idx}`}
@@ -853,12 +801,8 @@ export default function HeroSearch({
                             className="w-full px-3 py-1.5 text-left text-xs hover:bg-gray-50 flex items-center justify-between gap-2"
                           >
                             <span className="truncate">
-                              <strong className="text-[#111827]">
-                                {item.name}
-                              </strong>
-                              {item.country_name
-                                ? `, ${item.country_name}`
-                                : ''}
+                              <strong className="text-[#111827]">{item.name}</strong>
+                              {item.country_name ? `, ${item.country_name}` : ''}
                             </span>
                             <span className="font-mono font-bold text-[11px] px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 shrink-0">
                               {item.code}
@@ -880,16 +824,12 @@ export default function HeroSearch({
                   </button>
 
                   <div className="px-5 py-1.5 flex flex-col justify-center relative">
-                    <span className="text-[11px] text-[#6B7280] leading-tight">
-                      Куда
-                    </span>
+                    <span className="text-[11px] text-[#6B7280] leading-tight">Куда</span>
                     <input
                       type="text"
                       value={searchParams.flightDestination}
                       onFocus={() => setShowFlightDestDropdown(true)}
-                      onBlur={() =>
-                        setTimeout(() => setShowFlightDestDropdown(false), 180)
-                      }
+                      onBlur={() => setTimeout(() => setShowFlightDestDropdown(false), 180)}
                       onChange={(e) =>
                         setSearchParams({
                           ...searchParams,
@@ -907,12 +847,12 @@ export default function HeroSearch({
                         {(flightDestSuggestions.length > 0
                           ? flightDestSuggestions
                           : destinations.map((d) => ({
-                            code: d.airport_code,
-                            name: d.city_ru || d.city,
-                            country_name: d.country_ru || d.country,
-                            type: 'city',
-                            label: `${d.city_ru || d.city}, ${d.country_ru || d.country} (${d.airport_code})`,
-                          }))
+                              code: d.airport_code,
+                              name: d.city_ru || d.city,
+                              country_name: d.country_ru || d.country,
+                              type: 'city',
+                              label: `${d.city_ru || d.city}, ${d.country_ru || d.country} (${d.airport_code})`,
+                            }))
                         ).map((item, idx) => (
                           <button
                             key={`${item.code}-${idx}`}
@@ -926,12 +866,8 @@ export default function HeroSearch({
                             className="w-full px-3 py-1.5 text-left text-xs hover:bg-gray-50 flex items-center justify-between gap-2"
                           >
                             <span className="truncate">
-                              <strong className="text-[#111827]">
-                                {item.name}
-                              </strong>
-                              {item.country_name
-                                ? `, ${item.country_name}`
-                                : ''}
+                              <strong className="text-[#111827]">{item.name}</strong>
+                              {item.country_name ? `, ${item.country_name}` : ''}
                             </span>
                             <span className="font-mono font-bold text-[11px] px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 shrink-0">
                               {item.code}
@@ -944,10 +880,7 @@ export default function HeroSearch({
                 </div>
 
                 {/* Departure & Return Dates (3 cols) */}
-                <div
-                  className="md:col-span-1 lg:col-span-3 relative"
-                  data-datepicker-trigger="true"
-                >
+                <div className="md:col-span-1 lg:col-span-3 relative" data-datepicker-trigger="true">
                   <div className="grid grid-cols-2 h-[52px] rounded-xl border border-[#D1D5DB] bg-white divide-x divide-[#E5E7EB]">
                     <div
                       onClick={() => setActiveDatePicker('flight-start')}
@@ -957,9 +890,7 @@ export default function HeroSearch({
                           : 'hover:bg-gray-50/70'
                       }`}
                     >
-                      <span className="text-[11px] text-[#6B7280] leading-tight">
-                        Туда
-                      </span>
+                      <span className="text-[11px] text-[#6B7280] leading-tight">Туда</span>
                       <input
                         type="text"
                         readOnly
@@ -980,18 +911,12 @@ export default function HeroSearch({
                           : 'hover:bg-gray-50/70'
                       }`}
                     >
-                      <span className="text-[11px] text-[#6B7280] leading-tight">
-                        Обратно
-                      </span>
+                      <span className="text-[11px] text-[#6B7280] leading-tight">Обратно</span>
                       <input
                         type="text"
                         readOnly
                         disabled={searchParams.flightTripType === 'one-way'}
-                        value={
-                          searchParams.flightTripType === 'one-way'
-                            ? '—'
-                            : searchParams.flightRetDate
-                        }
+                        value={searchParams.flightTripType === 'one-way' ? '—' : searchParams.flightRetDate}
                         onFocus={() => {
                           if (searchParams.flightTripType !== 'one-way') {
                             setActiveDatePicker('flight-end');
@@ -1002,25 +927,17 @@ export default function HeroSearch({
                     </div>
                   </div>
 
-                  {(activeDatePicker === 'flight-start' ||
-                    activeDatePicker === 'flight-end') && (
+                  {(activeDatePicker === 'flight-start' || activeDatePicker === 'flight-end') && (
                     <DatePickerPopover
                       mode="flight"
-                      activeField={
-                        activeDatePicker === 'flight-end' ? 'end' : 'start'
-                      }
+                      activeField={activeDatePicker === 'flight-end' ? 'end' : 'start'}
                       initialStartIso={searchParams.flightDepIso || '2026-11-05'}
                       initialEndIso={searchParams.flightRetIso || '2026-11-12'}
                       onSwitchField={(nextField) => {
-                        if (
-                          nextField === 'end' &&
-                          searchParams.flightTripType === 'one-way'
-                        ) {
+                        if (nextField === 'end' && searchParams.flightTripType === 'one-way') {
                           setActiveDatePicker(null);
                         } else {
-                          setActiveDatePicker(
-                            nextField === 'end' ? 'flight-end' : 'flight-start'
-                          );
+                          setActiveDatePicker(nextField === 'end' ? 'flight-end' : 'flight-start');
                         }
                       }}
                       onSelectCheckIn={(depStr, depIso) => {
@@ -1049,15 +966,11 @@ export default function HeroSearch({
                 <div className="md:col-span-1 lg:col-span-3 relative">
                   <button
                     type="button"
-                    onClick={() =>
-                      setShowFlightPassengers(!showFlightPassengers)
-                    }
+                    onClick={() => setShowFlightPassengers(!showFlightPassengers)}
                     className="w-full h-[52px] px-3.5 py-1.5 rounded-xl border border-[#D1D5DB] bg-white flex items-center justify-between text-left"
                   >
                     <div>
-                      <span className="text-[11px] text-[#6B7280] block leading-tight">
-                        Пассажиры
-                      </span>
+                      <span className="text-[11px] text-[#6B7280] block leading-tight">Пассажиры</span>
                       <span className="text-[14px] text-[#111827] leading-tight mt-0.5 block">
                         {searchParams.flightPassengers} взрослый
                       </span>
@@ -1068,19 +981,14 @@ export default function HeroSearch({
                   {showFlightPassengers && (
                     <div className="absolute right-0 top-[56px] w-64 bg-white rounded-xl shadow-xl border border-gray-200 p-3.5 z-40 space-y-3">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-medium text-gray-800">
-                          Взрослые (12+ лет)
-                        </span>
+                        <span className="text-xs font-medium text-gray-800">Взрослые (12+ лет)</span>
                         <div className="flex items-center gap-2">
                           <button
                             type="button"
                             onClick={() =>
                               setSearchParams((p) => ({
                                 ...p,
-                                flightPassengers: Math.max(
-                                  1,
-                                  p.flightPassengers - 1
-                                ),
+                                flightPassengers: Math.max(1, p.flightPassengers - 1),
                               }))
                             }
                             className="w-7 h-7 rounded-lg border border-gray-300 flex items-center justify-center"
@@ -1095,10 +1003,7 @@ export default function HeroSearch({
                             onClick={() =>
                               setSearchParams((p) => ({
                                 ...p,
-                                flightPassengers: Math.min(
-                                  9,
-                                  p.flightPassengers + 1
-                                ),
+                                flightPassengers: Math.min(9, p.flightPassengers + 1),
                               }))
                             }
                             className="w-7 h-7 rounded-lg border border-gray-300 flex items-center justify-center"
@@ -1137,9 +1042,7 @@ export default function HeroSearch({
                           }
                           className="relative h-full text-[13px] sm:text-[14px] text-[#111827] hover:bg-gray-50 flex items-center justify-center transition-colors"
                         >
-                          <span className={active ? 'font-medium' : 'font-normal'}>
-                            {cabin}
-                          </span>
+                          <span className={active ? 'font-medium' : 'font-normal'}>{cabin}</span>
                           {active && (
                             <span className="absolute bottom-1.5 left-4 right-4 h-[3px] bg-[#F5C400] rounded-full" />
                           )}
@@ -1150,9 +1053,7 @@ export default function HeroSearch({
                 </div>
 
                 <div className="md:col-span-1 lg:col-span-3 h-[50px] px-3.5 py-1 rounded-xl border border-[#D1D5DB] bg-white flex flex-col justify-center">
-                  <span className="text-[11px] text-[#6B7280] leading-tight">
-                    Авиакомпания
-                  </span>
+                  <span className="text-[11px] text-[#6B7280] leading-tight">Авиакомпания</span>
                   <select
                     value={searchParams.airline}
                     onChange={(e) =>
@@ -1208,14 +1109,11 @@ export default function HeroSearch({
                       className="flex items-center gap-2 text-[14px] text-[#111827]"
                     >
                       <span
-                        className={`w-4 h-4 rounded-full flex items-center justify-center border ${isSelected
-                          ? 'border-[#F5C400] bg-[#F5C400]'
-                          : 'border-gray-300 bg-white'
-                          }`}
+                        className={`w-4 h-4 rounded-full flex items-center justify-center border ${
+                          isSelected ? 'border-[#F5C400] bg-[#F5C400]' : 'border-gray-300 bg-white'
+                        }`}
                       >
-                        {isSelected && (
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#111827]" />
-                        )}
+                        {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-[#111827]" />}
                       </span>
                       <span>{r.label}</span>
                     </button>
@@ -1225,9 +1123,7 @@ export default function HeroSearch({
 
               <div className="relative grid grid-cols-1 md:grid-cols-2 h-auto md:h-[52px] rounded-xl border border-[#D1D5DB] bg-white divide-y md:divide-y-0 md:divide-x divide-[#E5E7EB]">
                 <div className="px-3.5 py-2 flex flex-col justify-center">
-                  <span className="text-[11px] text-[#6B7280] leading-tight">
-                    Откуда
-                  </span>
+                  <span className="text-[11px] text-[#6B7280] leading-tight">Откуда</span>
                   <input
                     type="text"
                     value={searchParams.transferFrom}
@@ -1251,9 +1147,7 @@ export default function HeroSearch({
                 </button>
 
                 <div className="px-5 py-2 flex flex-col justify-center">
-                  <span className="text-[11px] text-[#6B7280] leading-tight">
-                    Куда
-                  </span>
+                  <span className="text-[11px] text-[#6B7280] leading-tight">Куда</span>
                   <input
                     type="text"
                     value={searchParams.transferTo}
@@ -1270,10 +1164,7 @@ export default function HeroSearch({
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
-                <div
-                  className="lg:col-span-3 relative"
-                  data-datepicker-trigger="true"
-                >
+                <div className="lg:col-span-3 relative" data-datepicker-trigger="true">
                   <div className="grid grid-cols-2 h-[52px] rounded-xl border border-[#D1D5DB] bg-white divide-x divide-[#E5E7EB]">
                     <div
                       onClick={() => setActiveDatePicker('transfer-date')}
@@ -1283,9 +1174,7 @@ export default function HeroSearch({
                           : 'hover:bg-gray-50/70'
                       }`}
                     >
-                      <span className="text-[11px] text-[#6B7280] leading-tight">
-                        Когда
-                      </span>
+                      <span className="text-[11px] text-[#6B7280] leading-tight">Когда</span>
                       <input
                         type="text"
                         readOnly
@@ -1295,9 +1184,7 @@ export default function HeroSearch({
                       />
                     </div>
                     <div className="px-3.5 py-1.5 flex flex-col justify-center">
-                      <span className="text-[11px] text-[#6B7280] leading-tight">
-                        Время подачи
-                      </span>
+                      <span className="text-[11px] text-[#6B7280] leading-tight">Время подачи</span>
                       <input
                         type="text"
                         value={searchParams.transferTime}
@@ -1315,9 +1202,7 @@ export default function HeroSearch({
                   {activeDatePicker === 'transfer-date' && (
                     <DatePickerPopover
                       mode="transfer"
-                      initialStartIso={
-                        searchParams.transferDateIso || '2026-10-30'
-                      }
+                      initialStartIso={searchParams.transferDateIso || '2026-10-30'}
                       onSelectSingle={(dateStr, dateIso) => {
                         setSearchParams((prev) => ({
                           ...prev,
@@ -1332,9 +1217,7 @@ export default function HeroSearch({
 
                 <div className="lg:col-span-3 h-[52px] px-3.5 py-1.5 rounded-xl border border-[#D1D5DB] bg-white flex items-center justify-between">
                   <div>
-                    <span className="text-[11px] text-[#6B7280] block leading-tight">
-                      Пассажиры
-                    </span>
+                    <span className="text-[11px] text-[#6B7280] block leading-tight">Пассажиры</span>
                     <span className="text-[14px] text-[#111827] leading-tight mt-0.5 block">
                       {searchParams.transferPassengers} взрослых
                     </span>
@@ -1361,56 +1244,50 @@ export default function HeroSearch({
           {(activeVertical === 'car-rental' ||
             activeVertical === 'trains' ||
             activeVertical === 'offline') && (
-              <div className="space-y-4">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
-                  <div className="lg:col-span-5 h-[52px] px-3.5 py-1.5 rounded-xl border border-[#D1D5DB] bg-white flex flex-col justify-center">
-                    <span className="text-[11px] text-[#6B7280]">
-                      {activeVertical === 'car-rental'
-                        ? 'Место получения автомобиля'
+            <div className="space-y-4">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
+                <div className="lg:col-span-5 h-[52px] px-3.5 py-1.5 rounded-xl border border-[#D1D5DB] bg-white flex flex-col justify-center">
+                  <span className="text-[11px] text-[#6B7280]">
+                    {activeVertical === 'car-rental'
+                      ? 'Место получения автомобиля'
+                      : activeVertical === 'trains'
+                        ? 'Станция отправления и прибытия'
+                        : 'Описание корпоративного или VIP-запроса'}
+                  </span>
+                  <input
+                    type="text"
+                    defaultValue={
+                      activeVertical === 'car-rental'
+                        ? 'Барселона — Аэропорт Эль-Прат (BCN)'
                         : activeVertical === 'trains'
-                          ? 'Станция отправления и прибытия'
-                          : 'Описание корпоративного или VIP-запроса'}
-                    </span>
-                    <input
-                      type="text"
-                      defaultValue={
-                        activeVertical === 'car-rental'
-                          ? 'Барселона — Аэропорт Эль-Прат (BCN)'
-                          : activeVertical === 'trains'
-                            ? 'Мадрид (Atocha) → Барселона (Sants)'
-                            : 'Групповой тур 15 человек, конференц-зал 5*'
-                      }
-                      className="text-[14px] text-[#111827] focus:outline-none"
-                    />
+                          ? 'Мадрид (Atocha) → Барселона (Sants)'
+                          : 'Групповой тур 15 человек, конференц-зал 5*'
+                    }
+                    className="text-[14px] text-[#111827] focus:outline-none"
+                  />
+                </div>
+                <div className="lg:col-span-4 grid grid-cols-2 h-[52px] rounded-xl border border-[#D1D5DB] bg-white divide-x divide-[#E5E7EB]">
+                  <div className="px-3.5 py-1.5 flex flex-col justify-center">
+                    <span className="text-[11px] text-[#6B7280]">Начало</span>
+                    <span className="text-[14px] text-[#111827]">12 нояб. 2026</span>
                   </div>
-                  <div className="lg:col-span-4 grid grid-cols-2 h-[52px] rounded-xl border border-[#D1D5DB] bg-white divide-x divide-[#E5E7EB]">
-                    <div className="px-3.5 py-1.5 flex flex-col justify-center">
-                      <span className="text-[11px] text-[#6B7280]">Начало</span>
-                      <span className="text-[14px] text-[#111827]">
-                        12 нояб. 2026
-                      </span>
-                    </div>
-                    <div className="px-3.5 py-1.5 flex flex-col justify-center">
-                      <span className="text-[11px] text-[#6B7280]">
-                        Окончание
-                      </span>
-                      <span className="text-[14px] text-[#111827]">
-                        19 нояб. 2026
-                      </span>
-                    </div>
-                  </div>
-                  <div className="lg:col-span-3">
-                    <button
-                      type="button"
-                      onClick={() => onTriggerSearch('hotels')}
-                      className="w-full h-[52px] rounded-xl bg-[#F6D04D] hover:bg-[#F5C400] text-[#111827] font-semibold text-[15px] transition-all"
-                    >
-                      Найти предложения
-                    </button>
+                  <div className="px-3.5 py-1.5 flex flex-col justify-center">
+                    <span className="text-[11px] text-[#6B7280]">Окончание</span>
+                    <span className="text-[14px] text-[#111827]">19 нояб. 2026</span>
                   </div>
                 </div>
+                <div className="lg:col-span-3">
+                  <button
+                    type="button"
+                    onClick={() => onTriggerSearch('hotels')}
+                    className="w-full h-[52px] rounded-xl bg-[#F6D04D] hover:bg-[#F5C400] text-[#111827] font-semibold text-[15px] transition-all"
+                  >
+                    Найти предложения
+                  </button>
+                </div>
               </div>
-            )}
+            </div>
+          )}
 
           {/* =============================================================== */}
           {/* STATE 5: ✨ СОБРАТЬ ТУР (CLEAN RATEHAWK-CONSISTENT SEARCH CARD) */}
@@ -1419,9 +1296,7 @@ export default function HeroSearch({
             <div className="space-y-4">
               {/* Row 1: Conversational AI Prompt Input (Clean & Minimal) */}
               <div className="rounded-xl border border-gray-300 focus-within:border-[#F6D04D] focus-within:ring-2 focus-within:ring-[#F6D04D]/40 bg-white px-4 py-3 transition-all">
-                <label className="text-xs text-gray-400 block mb-1">
-                  Опишите вашу идеальную поездку
-                </label>
+                <label className="text-xs text-gray-400 block mb-1">Опишите вашу идеальную поездку</label>
                 <textarea
                   rows={2}
                   value={aiPrompt}
@@ -1435,9 +1310,7 @@ export default function HeroSearch({
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3 items-center">
                 {/* 1. Куда / Направление (3 cols) */}
                 <div className="md:col-span-1 lg:col-span-3 h-[52px] px-3.5 py-1.5 rounded-xl border border-[#D1D5DB] hover:border-gray-400 focus-within:border-[#F6D04D] focus-within:ring-2 focus-within:ring-[#F6D04D]/40 bg-white flex flex-col justify-center">
-                  <span className="text-[11px] text-[#6B7280] leading-tight">
-                    Куда / Направление
-                  </span>
+                  <span className="text-[11px] text-[#6B7280] leading-tight">Куда / Направление</span>
                   <select
                     value={searchParams.aiDestination || ''}
                     onChange={(e) => {
@@ -1446,9 +1319,7 @@ export default function HeroSearch({
                         ...prev,
                         aiDestination: val,
                         hotelDestination: val || prev.hotelDestination,
-                        selectedCityShort: val
-                          ? val.split(',')[0].trim()
-                          : prev.selectedCityShort,
+                        selectedCityShort: val ? val.split(',')[0].trim() : prev.selectedCityShort,
                       }));
                     }}
                     className="w-full text-[14px] text-[#111827] bg-transparent focus:outline-none cursor-pointer mt-0.5"
@@ -1459,18 +1330,13 @@ export default function HeroSearch({
                     <option value="Дубай, ОАЭ">Дубай, ОАЭ</option>
                     <option value="Стамбул, Турция">Стамбул, Турция</option>
                     <option value="Париж, Франция">Париж, Франция</option>
-                    <option value="Лондон, Великобритания">
-                      Лондон, Великобритания
-                    </option>
+                    <option value="Лондон, Великобритания">Лондон, Великобритания</option>
                     <option value="Токио, Япония">Токио, Япония</option>
                   </select>
                 </div>
 
                 {/* 2. Даты поездки (RateHawk Заезд — Выезд Datepicker) (4 cols) */}
-                <div
-                  className="md:col-span-1 lg:col-span-4 relative"
-                  data-datepicker-trigger="true"
-                >
+                <div className="md:col-span-1 lg:col-span-4 relative" data-datepicker-trigger="true">
                   <div className="grid grid-cols-2 h-[52px] rounded-xl border border-[#D1D5DB] hover:border-gray-400 bg-white divide-x divide-[#D1D5DB]">
                     <div
                       onClick={() => setActiveDatePicker('ai-start')}
@@ -1480,9 +1346,7 @@ export default function HeroSearch({
                           : 'hover:bg-gray-50/70'
                       }`}
                     >
-                      <span className="text-[11px] text-[#6B7280] leading-tight">
-                        Заезд
-                      </span>
+                      <span className="text-[11px] text-[#6B7280] leading-tight">Заезд</span>
                       <input
                         type="text"
                         readOnly
@@ -1499,9 +1363,7 @@ export default function HeroSearch({
                           : 'hover:bg-gray-50/70'
                       }`}
                     >
-                      <span className="text-[11px] text-[#6B7280] leading-tight">
-                        Выезд
-                      </span>
+                      <span className="text-[11px] text-[#6B7280] leading-tight">Выезд</span>
                       <input
                         type="text"
                         readOnly
@@ -1512,19 +1374,14 @@ export default function HeroSearch({
                     </div>
                   </div>
 
-                  {(activeDatePicker === 'ai-start' ||
-                    activeDatePicker === 'ai-end') && (
+                  {(activeDatePicker === 'ai-start' || activeDatePicker === 'ai-end') && (
                     <DatePickerPopover
                       mode="hotel"
-                      activeField={
-                        activeDatePicker === 'ai-end' ? 'end' : 'start'
-                      }
+                      activeField={activeDatePicker === 'ai-end' ? 'end' : 'start'}
                       initialStartIso={searchParams.checkInIso || '2026-11-12'}
                       initialEndIso={searchParams.checkOutIso || '2026-11-19'}
                       onSwitchField={(nextField) =>
-                        setActiveDatePicker(
-                          nextField === 'end' ? 'ai-end' : 'ai-start'
-                        )
+                        setActiveDatePicker(nextField === 'end' ? 'ai-end' : 'ai-start')
                       }
                       onSelectCheckIn={(formattedStr, isoStr) => {
                         setSearchParams((prev) => ({
@@ -1554,9 +1411,7 @@ export default function HeroSearch({
                     className="w-full h-[52px] px-3.5 py-1.5 rounded-xl border border-[#D1D5DB] hover:border-gray-400 bg-white flex items-center justify-between text-left"
                   >
                     <div>
-                      <span className="text-[11px] text-[#6B7280] block leading-tight">
-                        Гости и бюджет
-                      </span>
+                      <span className="text-[11px] text-[#6B7280] block leading-tight">Гости и бюджет</span>
                       <span className="text-[14px] text-[#111827] font-normal leading-tight mt-0.5 block">
                         {searchParams.adults + searchParams.children} гостей • до{' '}
                         {(searchParams.aiBudget || 4000).toLocaleString('ru-RU')} $
@@ -1568,9 +1423,7 @@ export default function HeroSearch({
                   {showAiGuestsBudget && (
                     <div className="absolute right-0 top-[56px] w-72 bg-white rounded-xl shadow-xl border border-gray-200 p-4 z-40 space-y-3">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-medium text-gray-800">
-                          Количество гостей
-                        </span>
+                        <span className="text-xs font-medium text-gray-800">Количество гостей</span>
                         <div className="flex items-center gap-2">
                           <button
                             type="button"
@@ -1584,9 +1437,7 @@ export default function HeroSearch({
                           >
                             <Minus className="w-3.5 h-3.5" />
                           </button>
-                          <span className="text-xs font-bold w-4 text-center">
-                            {searchParams.adults}
-                          </span>
+                          <span className="text-xs font-bold w-4 text-center">{searchParams.adults}</span>
                           <button
                             type="button"
                             onClick={() =>
@@ -1603,13 +1454,10 @@ export default function HeroSearch({
                       </div>
 
                       <div className="space-y-1.5 pt-2 border-t border-gray-100">
-                        <span className="text-xs font-medium text-gray-800 block">
-                          Бюджет на весь пакет
-                        </span>
+                        <span className="text-xs font-medium text-gray-800 block">Бюджет на весь пакет</span>
                         <div className="grid grid-cols-2 gap-1.5">
                           {[2500, 4000, 6000, 8000].map((bVal) => {
-                            const active =
-                              (searchParams.aiBudget || 4000) === bVal;
+                            const active = (searchParams.aiBudget || 4000) === bVal;
                             return (
                               <button
                                 key={bVal}

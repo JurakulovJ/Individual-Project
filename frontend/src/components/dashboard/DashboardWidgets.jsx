@@ -1,11 +1,7 @@
 import React from 'react';
 import { RefreshCw } from 'lucide-react';
 
-export default function DashboardWidgets({
-  dashboardSummary,
-  loadingSummary,
-  onRefreshSummary,
-}) {
+export default function DashboardWidgets({ dashboardSummary, loadingSummary, onRefreshSummary }) {
   const payment = dashboardSummary?.order_status?.payment_info || {
     not_due_amount: 0,
     payment_required_amount: 0,
@@ -45,9 +41,7 @@ export default function DashboardWidgets({
         <div className="space-y-4">
           <div className="flex items-center justify-between flex-wrap gap-2">
             <div className="flex items-center gap-3">
-              <h2 className="text-[22px] font-bold text-[#2d3137] tracking-tight">
-                Состояние заказов
-              </h2>
+              <h2 className="text-[22px] font-bold text-[#2d3137] tracking-tight">Состояние заказов</h2>
               {onRefreshSummary && (
                 <button
                   type="button"
@@ -56,9 +50,7 @@ export default function DashboardWidgets({
                   className="p-1.5 rounded-[8px] bg-white text-[#868686] hover:text-[#2d3137] rh-card-shadow cursor-pointer"
                 >
                   <RefreshCw
-                    className={`w-3.5 h-3.5 ${
-                      loadingSummary ? 'animate-spin text-[#868686]' : ''
-                    }`}
+                    className={`w-3.5 h-3.5 ${loadingSummary ? 'animate-spin text-[#868686]' : ''}`}
                   />
                 </button>
               )}
@@ -68,9 +60,7 @@ export default function DashboardWidgets({
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5">
             {/* Card 1: Информация об оплате (6 cols) */}
             <div className="md:col-span-2 lg:col-span-6 bg-white rounded-[14px] p-6 rh-card-shadow flex flex-col justify-between">
-              <h3 className="text-[16px] font-bold text-[#2d3137] mb-4">
-                Информация об оплате
-              </h3>
+              <h3 className="text-[16px] font-bold text-[#2d3137] mb-4">Информация об оплате</h3>
 
               <div className="flex flex-col sm:flex-row items-center justify-between gap-6 my-auto">
                 {/* Left Status List */}
@@ -80,9 +70,7 @@ export default function DashboardWidgets({
                       <span className="w-3 h-3 rounded-[3px] bg-[#A78BFA] shrink-0" />
                       <span>Срок оплаты не наступил</span>
                     </div>
-                    <span className="font-semibold text-[#111827]">
-                      {formatAmt(payment.not_due_amount)}
-                    </span>
+                    <span className="font-semibold text-[#111827]">{formatAmt(payment.not_due_amount)}</span>
                   </div>
 
                   <div className="flex items-center justify-between px-3 py-1.5 rounded-lg">
@@ -100,26 +88,14 @@ export default function DashboardWidgets({
                       <span className="w-3 h-3 rounded-[3px] bg-[#F8B4B4] shrink-0" />
                       <span>Просроченная оплата</span>
                     </div>
-                    <span className="font-bold text-[#DC2626]">
-                      {formatAmt(payment.overdue_amount)}
-                    </span>
+                    <span className="font-bold text-[#DC2626]">{formatAmt(payment.overdue_amount)}</span>
                   </div>
                 </div>
 
                 {/* Right SVG Donut Chart */}
                 <div className="relative w-[132px] h-[132px] flex items-center justify-center shrink-0">
-                  <svg
-                    className="w-full h-full -rotate-90"
-                    viewBox="0 0 100 100"
-                  >
-                    <circle
-                      cx="50"
-                      cy="50"
-                      r="42"
-                      fill="transparent"
-                      stroke="#EFEFEF"
-                      strokeWidth="7"
-                    />
+                  <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="42" fill="transparent" stroke="#EFEFEF" strokeWidth="7" />
                     {hasAmount && (
                       <circle
                         cx="50"
@@ -144,31 +120,23 @@ export default function DashboardWidgets({
 
             {/* Card 2: Бесплатная отмена (3 cols) */}
             <div className="md:col-span-1 lg:col-span-3 bg-white rounded-[14px] p-6 rh-card-shadow flex flex-col justify-between">
-              <h3 className="text-[16px] font-bold text-[#2d3137] mb-3">
-                Бесплатная отмена
-              </h3>
+              <h3 className="text-[16px] font-bold text-[#2d3137] mb-3">Бесплатная отмена</h3>
 
               <div className="divide-y divide-gray-100 my-auto">
                 <div className="py-3.5 flex items-center gap-4">
                   <span
                     className={`text-[28px] font-medium leading-none ${
-                      freeCancel.expiring_24h > 0
-                        ? 'text-[#111827] font-bold'
-                        : 'text-[#6B7280]'
+                      freeCancel.expiring_24h > 0 ? 'text-[#111827] font-bold' : 'text-[#6B7280]'
                     }`}
                   >
                     {freeCancel.expiring_24h}
                   </span>
-                  <span className="text-[13px] text-[#6B7280] leading-snug">
-                    заканчивается через 24 часа
-                  </span>
+                  <span className="text-[13px] text-[#6B7280] leading-snug">заканчивается через 24 часа</span>
                 </div>
                 <div className="py-3.5 flex items-center gap-4">
                   <span
                     className={`text-[28px] font-medium leading-none ${
-                      freeCancel.expiring_4d > 0
-                        ? 'text-[#111827] font-bold'
-                        : 'text-[#6B7280]'
+                      freeCancel.expiring_4d > 0 ? 'text-[#111827] font-bold' : 'text-[#6B7280]'
                     }`}
                   >
                     {freeCancel.expiring_4d}
@@ -182,31 +150,23 @@ export default function DashboardWidgets({
 
             {/* Card 3: Автоотмена (3 cols) */}
             <div className="md:col-span-1 lg:col-span-3 bg-white rounded-[14px] p-6 rh-card-shadow flex flex-col justify-between">
-              <h3 className="text-[16px] font-bold text-[#2d3137] mb-3">
-                Автоотмена
-              </h3>
+              <h3 className="text-[16px] font-bold text-[#2d3137] mb-3">Автоотмена</h3>
 
               <div className="divide-y divide-gray-100 my-auto">
                 <div className="py-3.5 flex items-center gap-4">
                   <span
                     className={`text-[28px] font-medium leading-none ${
-                      autoCancel.expiring_24h > 0
-                        ? 'text-[#111827] font-bold'
-                        : 'text-[#6B7280]'
+                      autoCancel.expiring_24h > 0 ? 'text-[#111827] font-bold' : 'text-[#6B7280]'
                     }`}
                   >
                     {autoCancel.expiring_24h}
                   </span>
-                  <span className="text-[13px] text-[#6B7280] leading-snug">
-                    заканчивается через 24 часа
-                  </span>
+                  <span className="text-[13px] text-[#6B7280] leading-snug">заканчивается через 24 часа</span>
                 </div>
                 <div className="py-3.5 flex items-center gap-4">
                   <span
                     className={`text-[28px] font-medium leading-none ${
-                      autoCancel.expiring_4d > 0
-                        ? 'text-[#111827] font-bold'
-                        : 'text-[#6B7280]'
+                      autoCancel.expiring_4d > 0 ? 'text-[#111827] font-bold' : 'text-[#6B7280]'
                     }`}
                   >
                     {autoCancel.expiring_4d}
@@ -222,33 +182,25 @@ export default function DashboardWidgets({
 
         {/* Section: Финансовая информация */}
         <div className="space-y-4 pt-2">
-          <h2 className="text-[22px] font-bold text-[#2d3137] tracking-tight">
-            Финансовая информация
-          </h2>
+          <h2 className="text-[22px] font-bold text-[#2d3137] tracking-tight">Финансовая информация</h2>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             {/* Left Card: Неоплаченные заказы */}
             <div className="bg-white rounded-[14px] p-6 rh-card-shadow space-y-5">
-              <h3 className="text-[16px] font-bold text-[#2d3137]">
-                Неоплаченные заказы
-              </h3>
+              <h3 className="text-[16px] font-bold text-[#2d3137]">Неоплаченные заказы</h3>
 
               <div className="grid grid-cols-2 gap-6 pb-5 border-b border-gray-100">
                 <div>
                   <div className="text-[28px] font-bold text-[#111827] leading-tight">
                     {formatAmt(fin.unpaid_orders_total)}
                   </div>
-                  <div className="text-[13px] text-[#374151] mt-1">
-                    Сумма неоплаченных заказов
-                  </div>
+                  <div className="text-[13px] text-[#374151] mt-1">Сумма неоплаченных заказов</div>
                 </div>
                 <div>
                   <div className="text-[28px] font-bold text-[#111827] leading-tight">
                     {formatAmt(fin.overdue_debt)}
                   </div>
-                  <div className="text-[13px] text-[#374151] mt-1">
-                    Просроченный долг
-                  </div>
+                  <div className="text-[13px] text-[#374151] mt-1">Просроченный долг</div>
                 </div>
               </div>
 
@@ -274,9 +226,7 @@ export default function DashboardWidgets({
 
             {/* Right Card: Лимиты по контракту */}
             <div className="bg-white rounded-[14px] p-6 rh-card-shadow space-y-5">
-              <h3 className="text-[16px] font-bold text-[#2d3137]">
-                Лимиты по контракту
-              </h3>
+              <h3 className="text-[16px] font-bold text-[#2d3137]">Лимиты по контракту</h3>
 
               <div className="grid grid-cols-2 gap-6 pb-5 border-b border-gray-100">
                 <div>
@@ -291,9 +241,7 @@ export default function DashboardWidgets({
                   <div className="text-[28px] font-bold text-[#111827] leading-tight">
                     {formatAmt(fin.overpayment)}
                   </div>
-                  <div className="text-[13px] text-[#374151] mt-1">
-                    Переплата
-                  </div>
+                  <div className="text-[13px] text-[#374151] mt-1">Переплата</div>
                 </div>
               </div>
 
@@ -308,9 +256,7 @@ export default function DashboardWidgets({
                   <div className="text-[28px] font-bold text-[#111827] leading-tight">
                     {formatAmt(fin.credit_limit)}
                   </div>
-                  <div className="text-[13px] text-[#374151] mt-1">
-                    Кредитный лимит
-                  </div>
+                  <div className="text-[13px] text-[#374151] mt-1">Кредитный лимит</div>
                 </div>
               </div>
             </div>

@@ -47,8 +47,7 @@ export default function HotelOffersModal({
   const [offersData, setOffersData] = useState(null);
   const [redirectingProvider, setRedirectingProvider] = useState(null);
 
-  const adultsCount =
-    (Number(searchParams?.adults) || 2) + (Number(searchParams?.children) || 0);
+  const adultsCount = (Number(searchParams?.adults) || 2) + (Number(searchParams?.children) || 0);
   const roomsCount = Number(searchParams?.rooms) || 1;
   const nightsCount = Number(offersData?.nights || hotel?.nights || 7);
 
@@ -69,7 +68,7 @@ export default function HotelOffersModal({
     } catch (err) {
       setError(
         err?.response?.data?.detail ||
-        'Не удалось загрузить предложения партнёров. Попробуйте повторить запрос.'
+          'Не удалось загрузить предложения партнёров. Попробуйте повторить запрос.',
       );
     } finally {
       setLoading(false);
@@ -126,9 +125,7 @@ export default function HotelOffersModal({
 
   const offers = rawOffers.map((off) => {
     const adjustedTotal = Math.round(Number(off.total_price || 0) * priceRatio);
-    const adjustedPerNight = Math.round(
-      adjustedTotal / Math.max(1, nightsCount)
-    );
+    const adjustedPerNight = Math.round(adjustedTotal / Math.max(1, nightsCount));
     return {
       ...off,
       total_price: adjustedTotal,
@@ -136,9 +133,7 @@ export default function HotelOffersModal({
       room_name: selectedTariff?.roomTitle || off.room_name,
       meal_label: selectedTariff?.mealLabel || off.meal_label,
       free_cancellation:
-        selectedTariff?.freeCancel !== undefined
-          ? selectedTariff.freeCancel
-          : off.free_cancellation,
+        selectedTariff?.freeCancel !== undefined ? selectedTariff.freeCancel : off.free_cancellation,
     };
   });
 
@@ -164,10 +159,7 @@ export default function HotelOffersModal({
               {hotel.stars > 0 && (
                 <div className="flex items-center gap-[2px]">
                   {Array.from({ length: hotel.stars }).map((_, i) => (
-                    <Star
-                      key={i}
-                      className="w-[13px] h-[13px] text-[#F5A623] fill-current"
-                    />
+                    <Star key={i} className="w-[13px] h-[13px] text-[#F5A623] fill-current" />
                   ))}
                 </div>
               )}
@@ -178,29 +170,22 @@ export default function HotelOffersModal({
               )}
             </div>
 
-            <h3 className="text-[20px] font-bold text-[#2d3137] leading-tight truncate">
-              {hotel.name}
-            </h3>
+            <h3 className="text-[20px] font-bold text-[#2d3137] leading-tight truncate">{hotel.name}</h3>
 
             <p className="text-[13px] text-[#868686] truncate mt-0.5">
               {hotel.address} • {searchParams?.checkIn || '3 мар 2027'} —{' '}
-              {searchParams?.checkOut || '10 мар 2027'} ({nightsCount} ночей,{' '}
-              {adultsCount} гостей)
+              {searchParams?.checkOut || '10 мар 2027'} ({nightsCount} ночей, {adultsCount} гостей)
             </p>
 
             {/* Selected Room & Meal Pill */}
             <div className="mt-2.5 inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-[8px] bg-[#fdf3dc] text-[13px] text-[#2d3137]">
               <BedDouble className="w-4 h-4 text-[#2d3137] shrink-0" />
               <span className="font-semibold">
-                {selectedTariff?.roomTitle ||
-                  hotel.room_type ||
-                  'Двухместный номер Standard / Superior'}
+                {selectedTariff?.roomTitle || hotel.room_type || 'Двухместный номер Standard / Superior'}
               </span>
               <span className="text-[#868686]">•</span>
               <span className="text-[#1FA614] font-semibold">
-                {selectedTariff?.mealLabel ||
-                  hotel.meal_label ||
-                  'Завтрак включён'}
+                {selectedTariff?.mealLabel || hotel.meal_label || 'Завтрак включён'}
               </span>
             </div>
           </div>
@@ -209,8 +194,7 @@ export default function HotelOffersModal({
           <div className="flex items-start gap-2.5 shrink-0">
             <div
               style={{
-                clipPath:
-                  'polygon(0 0, 100% 0, 100% 100%, 50% 85%, 0 100%)',
+                clipPath: 'polygon(0 0, 100% 0, 100% 100%, 50% 85%, 0 100%)',
               }}
               className="-mt-4 w-[38px] h-[42px] bg-[#23A916] text-white font-bold text-[15px] flex items-center justify-center pb-1.5 rounded-t-[4px]"
             >
@@ -235,9 +219,7 @@ export default function HotelOffersModal({
             <span className="text-[14px] font-bold text-[#2d3137]">
               Выберите официального партнёра для бронирования
             </span>
-            <span className="text-[12px] text-[#868686]">
-              Цены указаны за {nightsCount} ночей
-            </span>
+            <span className="text-[12px] text-[#868686]">Цены указаны за {nightsCount} ночей</span>
           </div>
 
           {/* Partial Provider Errors Warning */}
@@ -245,9 +227,7 @@ export default function HotelOffersModal({
             <div className="rounded-[10px] bg-[#fdf3dc] p-3 flex items-start gap-2.5 text-[12.5px] text-[#2d3137]">
               <AlertTriangle className="w-4 h-4 text-[#F5A623] shrink-0 mt-0.5" />
               <div>
-                <div className="font-bold">
-                  Частичный ответ внешних платформ:
-                </div>
+                <div className="font-bold">Частичный ответ внешних платформ:</div>
                 {partialErrors.map((err, i) => (
                   <div key={i}>
                     • {err.provider}: {err.error}
@@ -265,10 +245,7 @@ export default function HotelOffersModal({
             >
               <div className="h-9 bg-[#2d3137]" />
               {[1, 2, 3].map((sk) => (
-                <div
-                  key={sk}
-                  className="p-4 animate-pulse flex items-center justify-between gap-4"
-                >
+                <div key={sk} className="p-4 animate-pulse flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3 flex-1">
                     <div className="w-10 h-10 rounded-[8px] bg-[#e5e5e5] shrink-0" />
                     <div className="space-y-2 flex-1">
@@ -284,9 +261,7 @@ export default function HotelOffersModal({
             /* ERROR STATE */
             <div className="bg-white rounded-[12px] p-6 text-center rh-card-shadow space-y-3">
               <AlertTriangle className="w-7 h-7 text-[#ce2121] mx-auto" />
-              <div className="text-[14.5px] font-bold text-[#2d3137]">
-                {error}
-              </div>
+              <div className="text-[14.5px] font-bold text-[#2d3137]">{error}</div>
               <button
                 type="button"
                 onClick={loadOffers}
@@ -318,15 +293,9 @@ export default function HotelOffersModal({
               {/* Dark Table Header (`#2d3137`) */}
               <div className="hidden sm:grid grid-cols-12 items-center bg-[#2d3137] text-white text-[12px] font-medium px-4 py-2.5">
                 <div className="col-span-4">Официальный партнёр</div>
-                <div className="col-span-3 border-l border-white/15 pl-3">
-                  Условия тарифа
-                </div>
-                <div className="col-span-2 border-l border-white/15 pl-3">
-                  Стоимость
-                </div>
-                <div className="col-span-3 border-l border-white/15 pl-3 text-right">
-                  Бронирование
-                </div>
+                <div className="col-span-3 border-l border-white/15 pl-3">Условия тарифа</div>
+                <div className="col-span-2 border-l border-white/15 pl-3">Стоимость</div>
+                <div className="col-span-3 border-l border-white/15 pl-3 text-right">Бронирование</div>
               </div>
 
               {/* Partner Rows */}
@@ -344,10 +313,11 @@ export default function HotelOffersModal({
                     <div
                       key={offer.provider}
                       onClick={() => handlePlatformRedirect(offer)}
-                      className={`grid grid-cols-1 sm:grid-cols-12 items-center gap-3 px-4 py-3.5 transition-colors cursor-pointer ${offer.is_cheapest
-                        ? 'bg-[#fdf3dc]/60 hover:bg-[#fdf3dc]'
-                        : 'bg-white hover:bg-[#fafafa]'
-                        }`}
+                      className={`grid grid-cols-1 sm:grid-cols-12 items-center gap-3 px-4 py-3.5 transition-colors cursor-pointer ${
+                        offer.is_cheapest
+                          ? 'bg-[#fdf3dc]/60 hover:bg-[#fdf3dc]'
+                          : 'bg-white hover:bg-[#fafafa]'
+                      }`}
                     >
                       {/* Col 1: Partner Logo & Name */}
                       <div className="sm:col-span-4 flex items-center gap-3 min-w-0">
@@ -373,9 +343,7 @@ export default function HotelOffersModal({
                               </span>
                             )}
                           </div>
-                          <div className="text-[12px] text-[#868686] truncate">
-                            {style.sub}
-                          </div>
+                          <div className="text-[12px] text-[#868686] truncate">{style.sub}</div>
                         </div>
                       </div>
 
@@ -386,16 +354,13 @@ export default function HotelOffersModal({
                           <span className="truncate">{offer.meal_label}</span>
                         </div>
                         <div
-                          className={`flex items-center gap-1.5 text-[12.5px] ${offer.free_cancellation
-                            ? 'text-[#1FA614]'
-                            : 'text-[#868686]'
-                            }`}
+                          className={`flex items-center gap-1.5 text-[12.5px] ${
+                            offer.free_cancellation ? 'text-[#1FA614]' : 'text-[#868686]'
+                          }`}
                         >
                           <RotateCcw className="w-3.5 h-3.5 shrink-0" />
                           <span className="truncate">
-                            {offer.free_cancellation
-                              ? 'Беспл. отмена'
-                              : 'Без беспл. отмены'}
+                            {offer.free_cancellation ? 'Беспл. отмена' : 'Без беспл. отмены'}
                           </span>
                         </div>
                       </div>
@@ -403,16 +368,10 @@ export default function HotelOffersModal({
                       {/* Col 3: Total Price & Per-Night */}
                       <div className="sm:col-span-2 sm:border-l sm:border-[#f4f4f4] sm:pl-3 min-w-0">
                         <div className="text-[17.5px] font-bold text-[#2d3137] leading-tight whitespace-nowrap">
-                          {Number(offer.total_price || 0).toLocaleString(
-                            'ru-RU'
-                          )}{' '}
-                          $
+                          {Number(offer.total_price || 0).toLocaleString('ru-RU')} $
                         </div>
                         <div className="text-[11.5px] text-[#868686] truncate">
-                          {Number(offer.price_per_night || 0).toLocaleString(
-                            'ru-RU'
-                          )}{' '}
-                          $ / ночь
+                          {Number(offer.price_per_night || 0).toLocaleString('ru-RU')} $ / ночь
                         </div>
                       </div>
 
@@ -431,9 +390,7 @@ export default function HotelOffersModal({
                             <Loader2 className="w-3.5 h-3.5 animate-spin" />
                           ) : (
                             <>
-                              <span className="truncate">
-                                На {offer.provider_label}
-                              </span>
+                              <span className="truncate">На {offer.provider_label}</span>
                               <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                             </>
                           )}
@@ -451,12 +408,9 @@ export default function HotelOffersModal({
             <div className="bg-white rounded-[10px] p-3.5 rh-card-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[12.5px]">
               <div>
                 <div className="font-bold text-[#2d3137]">
-                  Рейтинг Tripadvisor: {taContent.rating || '9.2'} / 10 (
-                  {taContent.num_reviews} отзывов)
+                  Рейтинг Tripadvisor: {taContent.rating || '9.2'} / 10 ({taContent.num_reviews} отзывов)
                 </div>
-                <p className="text-[#868686] line-clamp-1 mt-0.5">
-                  {taContent.description}
-                </p>
+                <p className="text-[#868686] line-clamp-1 mt-0.5">{taContent.description}</p>
               </div>
               {taContent.web_url && (
                 <a
@@ -478,8 +432,7 @@ export default function HotelOffersModal({
         {/* ================================================================= */}
         <div className="bg-white px-5 py-3 flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#868686]">
           <span>
-            Нажмите на выбранного партнёра для безопасного перехода на
-            официальную страницу бронирования
+            Нажмите на выбранного партнёра для безопасного перехода на официальную страницу бронирования
           </span>
           {onOpenFullDetail && (
             <button

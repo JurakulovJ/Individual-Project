@@ -40,24 +40,21 @@ const RECENTLY_VIEWED_HOTELS = [
     name: 'Courtyard By Marriott Bali Seminyak Resort',
     stars: 5,
     dates: '03.03.27 — 10.03.27, 2 гостя',
-    image:
-      'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=400&q=80',
+    image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=400&q=80',
   },
   {
     id: 'recent-2',
     name: 'Palette Hotel Seminyak',
     stars: 2,
     dates: '03.03.27 — 10.03.27, 2 гостя',
-    image:
-      'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=400&q=80',
+    image: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=400&q=80',
   },
   {
     id: 'recent-3',
     name: 'Jin Jiang Pine City Hotel',
     stars: 4,
     dates: '15.11.26 — 17.11.26, 2 гостя',
-    image:
-      'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=400&q=80',
+    image: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=400&q=80',
   },
 ];
 
@@ -104,12 +101,7 @@ function PoolSwimmerIcon({ className = 'w-[16px] h-[15px]' }) {
   );
 }
 
-export default function HotelDetailView({
-  hotel,
-  searchParams,
-  onBackToResults,
-  onCreateB2BOrder,
-}) {
+export default function HotelDetailView({ hotel, searchParams, onBackToResults, onCreateB2BOrder }) {
   const [isFavorite, setIsFavorite] = useState(false);
   const [reviewIdx, setReviewIdx] = useState(0);
   const [bedFilter, setBedFilter] = useState('all');
@@ -141,17 +133,11 @@ export default function HotelDetailView({
   // Build 7 photos for the 1 + 6 Mosaic Grid
   const gallery = Array.from({ length: 7 }).map(
     (_, idx) =>
-      hotel.images?.[idx % (hotel.images?.length || 1)] ||
-      FALLBACK_IMAGES[idx % FALLBACK_IMAGES.length]
+      hotel.images?.[idx % (hotel.images?.length || 1)] || FALLBACK_IMAGES[idx % FALLBACK_IMAGES.length],
   );
 
   const ratingScore = Number(hotel.rating || 9.4);
-  const ratingWord =
-    ratingScore >= 9.0
-      ? 'Супер'
-      : ratingScore >= 8.4
-        ? 'Отлично'
-        : 'Очень хорошо';
+  const ratingWord = ratingScore >= 9.0 ? 'Супер' : ratingScore >= 8.4 ? 'Отлично' : 'Очень хорошо';
 
   const currentReview = SAMPLE_REVIEWS[reviewIdx % SAMPLE_REVIEWS.length];
 
@@ -305,20 +291,14 @@ export default function HotelDetailView({
         if (mealFilter !== 'all' && t.mealCode !== mealFilter) return false;
         if (cancelFilter === 'free' && !t.freeCancel) return false;
         if (cancelFilter === 'nonref' && t.freeCancel) return false;
-        if (paymentFilter !== 'all' && t.paymentType !== paymentFilter)
-          return false;
+        if (paymentFilter !== 'all' && t.paymentType !== paymentFilter) return false;
         return true;
       });
       return { ...cat, tariffs: matchingTariffs };
     })
     .filter((cat) => cat.tariffs.length > 0);
 
-  const comparisonOffers = getHotelProviderOffers(
-    hotel,
-    searchParams,
-    1.0,
-    'BB — Завтрак включён'
-  );
+  const comparisonOffers = getHotelProviderOffers(hotel, searchParams, 1.0, 'BB — Завтрак включён');
 
   const scrollToRooms = () => {
     roomsSectionRef.current?.scrollIntoView({
@@ -370,13 +350,10 @@ export default function HotelDetailView({
               {hotel.city || 'Кута'}
             </button>
             <span className="text-[#868686]">
-              • {searchParams?.checkIn || '3 мар, ср'} —{' '}
-              {searchParams?.checkOut || '10 мар, ср'}
+              • {searchParams?.checkIn || '3 мар, ср'} — {searchParams?.checkOut || '10 мар, ср'}
             </span>
             <ChevronRight className="w-3.5 h-3.5 text-[#afafaf]" />
-            <span className="text-[#2d3137] font-medium truncate max-w-[260px]">
-              {hotel.name}
-            </span>
+            <span className="text-[#2d3137] font-medium truncate max-w-[260px]">{hotel.name}</span>
           </nav>
         </div>
 
@@ -398,10 +375,7 @@ export default function HotelDetailView({
                     {Array.from({
                       length: Math.max(1, hotel.stars || 4),
                     }).map((_, i) => (
-                      <Star
-                        key={i}
-                        className="w-[13px] h-[13px] text-[#F5A623] fill-current"
-                      />
+                      <Star key={i} className="w-[13px] h-[13px] text-[#F5A623] fill-current" />
                     ))}
                     {hotel.eco_certified && (
                       <span className="ml-1.5 px-2 py-0.5 rounded bg-[#e8f7ee] text-[#1FA614] text-[11px] font-semibold">
@@ -431,9 +405,7 @@ export default function HotelDetailView({
                   {/* Distance from Center & Beach */}
                   <div className="text-[13px] text-[#868686] mt-0.5">
                     {hotel.distance_center_label || '4,1 км от центра'}{' '}
-                    {hotel.nearest_metro
-                      ? `• ${hotel.nearest_metro}`
-                      : '• 1,2 км от пляжа Дабл Сикс'}
+                    {hotel.nearest_metro ? `• ${hotel.nearest_metro}` : '• 1,2 км от пляжа Дабл Сикс'}
                   </div>
                 </div>
 
@@ -441,9 +413,7 @@ export default function HotelDetailView({
                 <div className="flex flex-col sm:items-end shrink-0">
                   <div className="text-[#2d3137] leading-none">
                     <span className="text-[15px] font-semibold">от </span>
-                    <span className="text-[22px] font-bold">
-                      {formattedBasePrice} $
-                    </span>
+                    <span className="text-[22px] font-bold">{formattedBasePrice} $</span>
                   </div>
 
                   <div className="flex items-center gap-2 mt-2">
@@ -454,9 +424,7 @@ export default function HotelDetailView({
                     >
                       <Heart
                         className={`w-[18px] h-[18px] ${
-                          isFavorite
-                            ? 'text-[#ce2121] fill-current'
-                            : 'text-[#868686]'
+                          isFavorite ? 'text-[#ce2121] fill-current' : 'text-[#868686]'
                         }`}
                       />
                     </button>
@@ -472,9 +440,7 @@ export default function HotelDetailView({
 
                   <div className="text-[12px] text-[#2d3137] mt-1.5 flex items-center gap-1">
                     <span>Вы получите</span>
-                    <span className="text-[#4086e4] font-semibold">
-                      {basePoints}
-                    </span>
+                    <span className="text-[#4086e4] font-semibold">{basePoints}</span>
                     <span className="w-3.5 h-3.5 rounded-full bg-[#4086e4] text-white text-[9px] font-bold inline-flex items-center justify-center">
                       P
                     </span>
@@ -511,8 +477,7 @@ export default function HotelDetailView({
                           alt={`${hotel.name} ${idx + 2}`}
                           onError={(e) => {
                             e.currentTarget.onerror = null;
-                            e.currentTarget.src =
-                              FALLBACK_IMAGES[(idx + 1) % FALLBACK_IMAGES.length];
+                            e.currentTarget.src = FALLBACK_IMAGES[(idx + 1) % FALLBACK_IMAGES.length];
                           }}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />
@@ -540,17 +505,14 @@ export default function HotelDetailView({
                   <div className="flex items-start gap-2.5">
                     <div
                       style={{
-                        clipPath:
-                          'polygon(0 0, 100% 0, 100% 100%, 50% 85%, 0 100%)',
+                        clipPath: 'polygon(0 0, 100% 0, 100% 100%, 50% 85%, 0 100%)',
                       }}
                       className="w-[38px] h-[42px] bg-[#23A916] text-white font-bold text-[15px] flex items-center justify-center pb-1.5 shrink-0 rounded-t-[4px]"
                     >
                       {hotel.rating_label || '9,4'}
                     </div>
                     <div>
-                      <div className="text-[15px] font-bold text-[#2d3137] leading-tight">
-                        {ratingWord}
-                      </div>
+                      <div className="text-[15px] font-bold text-[#2d3137] leading-tight">{ratingWord}</div>
                       <button
                         type="button"
                         onClick={() => setShowOffersModal(true)}
@@ -575,11 +537,7 @@ export default function HotelDetailView({
                   <button
                     type="button"
                     onClick={() =>
-                      setReviewIdx(
-                        (prev) =>
-                          (prev - 1 + SAMPLE_REVIEWS.length) %
-                          SAMPLE_REVIEWS.length
-                      )
+                      setReviewIdx((prev) => (prev - 1 + SAMPLE_REVIEWS.length) % SAMPLE_REVIEWS.length)
                     }
                     className="w-8 h-8 rounded-full bg-[#f4f4f4] hover:bg-[#e5e5e5] flex items-center justify-center text-[#868686] hover:text-[#2d3137] cursor-pointer"
                   >
@@ -587,9 +545,7 @@ export default function HotelDetailView({
                   </button>
                   <button
                     type="button"
-                    onClick={() =>
-                      setReviewIdx((prev) => (prev + 1) % SAMPLE_REVIEWS.length)
-                    }
+                    onClick={() => setReviewIdx((prev) => (prev + 1) % SAMPLE_REVIEWS.length)}
                     className="w-8 h-8 rounded-full bg-[#f4f4f4] hover:bg-[#e5e5e5] flex items-center justify-center text-[#2d3137] cursor-pointer"
                   >
                     <ChevronRight className="w-4 h-4" />
@@ -607,9 +563,7 @@ export default function HotelDetailView({
               {/* Card 2: Популярные удобства */}
               <div className="bg-white rounded-[12px] p-4 rh-card-shadow flex flex-col justify-between">
                 <div>
-                  <h3 className="text-[15px] font-bold text-[#2d3137] mb-3">
-                    Популярные удобства
-                  </h3>
+                  <h3 className="text-[15px] font-bold text-[#2d3137] mb-3">Популярные удобства</h3>
                   <div className="space-y-2.5 text-[13.5px] text-[#2d3137]">
                     <div className="flex items-center gap-2.5">
                       <Wifi className="w-4 h-4 text-[#2d3137] shrink-0" />
@@ -648,9 +602,7 @@ export default function HotelDetailView({
               {/* Card 3: Что есть рядом */}
               <div className="bg-white rounded-[12px] p-4 rh-card-shadow flex flex-col justify-between">
                 <div>
-                  <h3 className="text-[15px] font-bold text-[#2d3137] mb-3">
-                    Что есть рядом
-                  </h3>
+                  <h3 className="text-[15px] font-bold text-[#2d3137] mb-3">Что есть рядом</h3>
                   <div className="space-y-2.5 text-[13.5px] text-[#2d3137]">
                     {nearbyPlaces.map((pl, idx) => (
                       <div key={idx} className="flex items-center gap-2.5">
@@ -681,18 +633,14 @@ export default function HotelDetailView({
                 i
               </span>
               <p className="text-[12.5px] text-[#2d3137] leading-snug">
-                Обратите внимание: тарифы и стоимость проживания могут
-                отличаться в зависимости от гражданства гостей и ценовой
-                политики отеля. При поиске вы выбрали гражданство гостей:{' '}
+                Обратите внимание: тарифы и стоимость проживания могут отличаться в зависимости от гражданства
+                гостей и ценовой политики отеля. При поиске вы выбрали гражданство гостей:{' '}
                 {searchParams?.citizenship || 'Узбекистан'}
               </p>
             </div>
 
             <div className="flex justify-end">
-              <button
-                type="button"
-                className="text-[12.5px] text-[#4086e4] hover:underline cursor-pointer"
-              >
+              <button type="button" className="text-[12.5px] text-[#4086e4] hover:underline cursor-pointer">
                 Пожаловаться на контент?
               </button>
             </div>
@@ -703,9 +651,7 @@ export default function HotelDetailView({
             <div className="bg-white rounded-[12px] px-5 py-4 rh-card-shadow flex flex-wrap items-center justify-between gap-4">
               <div className="flex flex-wrap items-center gap-8 sm:gap-14">
                 <div>
-                  <div className="text-[13.5px] font-bold text-[#2d3137]">
-                    Заезд
-                  </div>
+                  <div className="text-[13.5px] font-bold text-[#2d3137]">Заезд</div>
                   <div className="text-[13.5px] mt-0.5">
                     <span className="text-[#4086e4] font-semibold">
                       {searchParams?.checkIn || '3 мар 2027, ср'}
@@ -715,9 +661,7 @@ export default function HotelDetailView({
                 </div>
 
                 <div>
-                  <div className="text-[13.5px] font-bold text-[#2d3137]">
-                    Выезд
-                  </div>
+                  <div className="text-[13.5px] font-bold text-[#2d3137]">Выезд</div>
                   <div className="text-[13.5px] mt-0.5">
                     <span className="text-[#4086e4] font-semibold">
                       {searchParams?.checkOut || '10 мар 2027, ср'}
@@ -739,14 +683,9 @@ export default function HotelDetailView({
             {/* ============================================================= */}
             {/* BLOCK E: ДОСТУПНЫЕ НОМЕРА + FILTER BAR + B2B TARIFF TABLE     */}
             {/* ============================================================= */}
-            <div
-              ref={roomsSectionRef}
-              className="bg-white rounded-[14px] p-5 rh-card-shadow space-y-4"
-            >
+            <div ref={roomsSectionRef} className="bg-white rounded-[14px] p-5 rh-card-shadow space-y-4">
               <div>
-                <h2 className="text-[20px] font-bold text-[#2d3137]">
-                  Доступные номера
-                </h2>
+                <h2 className="text-[20px] font-bold text-[#2d3137]">Доступные номера</h2>
                 <div className="text-[13px] text-[#868686] mt-0.5">
                   На {hotel.nights || 7} ночей, для {hotel.guests || 2} взрослых
                 </div>
@@ -787,9 +726,7 @@ export default function HotelDetailView({
 
                 {/* 3. Условия отмены */}
                 <div className="bg-white rounded-[8px] px-3.5 py-1.5 rh-card-shadow relative">
-                  <div className="text-[11px] text-[#868686]">
-                    Условия отмены
-                  </div>
+                  <div className="text-[11px] text-[#868686]">Условия отмены</div>
                   <select
                     value={cancelFilter}
                     onChange={(e) => setCancelFilter(e.target.value)}
@@ -824,9 +761,7 @@ export default function HotelDetailView({
                 onClick={handleRefreshPrices}
                 className="w-full py-2.5 rounded-[8px] bg-[#e5e5e5] hover:bg-[#c7c7c7] text-[13.5px] font-medium text-[#2d3137] flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
-                <RotateCcw
-                  className={`w-4 h-4 ${refreshingRates ? 'animate-spin' : ''}`}
-                />
+                <RotateCcw className={`w-4 h-4 ${refreshingRates ? 'animate-spin' : ''}`} />
                 <span>Обновить цены</span>
               </button>
 
@@ -886,18 +821,10 @@ export default function HotelDetailView({
                         {/* Dark Table Header (`#2d3137`) */}
                         <div className="bg-[#2d3137] text-white text-[12px] font-medium grid grid-cols-12 items-center px-3.5 py-2.5">
                           <div className="col-span-3">Номер</div>
-                          <div className="col-span-1 border-l border-white/15 pl-2.5">
-                            Питание
-                          </div>
-                          <div className="col-span-2 border-l border-white/15 pl-2.5">
-                            Отмена
-                          </div>
-                          <div className="col-span-2 border-l border-white/15 pl-2.5">
-                            Цены партнёров
-                          </div>
-                          <div className="col-span-2 border-l border-white/15 pl-2.5">
-                            Тип оплаты
-                          </div>
+                          <div className="col-span-1 border-l border-white/15 pl-2.5">Питание</div>
+                          <div className="col-span-2 border-l border-white/15 pl-2.5">Отмена</div>
+                          <div className="col-span-2 border-l border-white/15 pl-2.5">Цены партнёров</div>
+                          <div className="col-span-2 border-l border-white/15 pl-2.5">Тип оплаты</div>
                           <div className="col-span-2 border-l border-white/15 pl-2.5 text-center">
                             Бронирование
                           </div>
@@ -930,9 +857,7 @@ export default function HotelDetailView({
                                   <div className="text-[12.5px] text-[#2d3137] mt-0.5 truncate">
                                     {t.roomInfo}
                                   </div>
-                                  <div className="text-[12.5px] text-[#2d3137] truncate">
-                                    {t.smoking}
-                                  </div>
+                                  <div className="text-[12.5px] text-[#2d3137] truncate">{t.smoking}</div>
                                 </div>
 
                                 {/* Col 2: Питание (`col-span-1`) */}
@@ -953,9 +878,7 @@ export default function HotelDetailView({
                                         <span>{t.cancelText}</span>
                                         <InfoBadge title="Бесплатная отмена без штрафа" />
                                       </div>
-                                      <div className="text-[12px] text-[#1FA614]">
-                                        {t.cancelSub}
-                                      </div>
+                                      <div className="text-[12px] text-[#1FA614]">{t.cancelSub}</div>
                                     </div>
                                   ) : (
                                     <div className="flex items-center gap-1.5 text-[13.5px] text-[#2d3137]">
@@ -967,15 +890,11 @@ export default function HotelDetailView({
 
                                 {/* Col 4: Цены у официальных партнёров (`col-span-2`) */}
                                 <div
-                                  onClick={() =>
-                                    openPartnerModalForTariff(roomCat, t)
-                                  }
+                                  onClick={() => openPartnerModalForTariff(roomCat, t)}
                                   className="col-span-2 border-l border-[#f4f4f4] pl-2.5 pr-1 min-w-0 cursor-pointer group"
                                 >
                                   <div className="flex items-center gap-1 text-[15px] font-bold text-[#2d3137] group-hover:text-[#4086e4] transition-colors">
-                                    <span className="truncate">
-                                      от {pBooking.toLocaleString('ru-RU')} $
-                                    </span>
+                                    <span className="truncate">от {pBooking.toLocaleString('ru-RU')} $</span>
                                     <InfoBadge title="Нажмите для сравнения цен у всех официальных партнёров" />
                                   </div>
                                   <div className="text-[11px] text-[#868686] leading-tight mt-0.5 space-y-0.5">
@@ -1003,9 +922,7 @@ export default function HotelDetailView({
                                 {/* Col 5: Тип оплаты (`col-span-2`) */}
                                 <div className="col-span-2 border-l border-[#f4f4f4] pl-2.5 pr-2 min-w-0">
                                   <div className="flex items-center gap-1.5 text-[13px] font-medium text-[#1FA614]">
-                                    <span className="leading-snug">
-                                      {t.paymentLabel}
-                                    </span>
+                                    <span className="leading-snug">{t.paymentLabel}</span>
                                     <InfoBadge title={t.paymentLabel} />
                                   </div>
                                   <div className="text-[11.5px] text-[#868686] mt-0.5">
@@ -1017,9 +934,7 @@ export default function HotelDetailView({
                                 <div className="col-span-2 border-l border-[#f4f4f4] pl-2.5 flex flex-col items-center justify-center min-w-0">
                                   <button
                                     type="button"
-                                    onClick={() =>
-                                      openPartnerModalForTariff(roomCat, t)
-                                    }
+                                    onClick={() => openPartnerModalForTariff(roomCat, t)}
                                     className="w-full max-w-[132px] px-3 py-2 rounded-[8px] bg-[#fddd55] hover:bg-[#ffd300] active:bg-[#fdc500] text-[#2d3137] text-[13px] font-semibold transition-colors cursor-pointer text-center truncate"
                                   >
                                     Забронировать
@@ -1047,9 +962,7 @@ export default function HotelDetailView({
           {/* RIGHT SIDEBAR COLUMN (`Вы недавно смотрели`, `w-[270px]`)       */}
           {/* =============================================================== */}
           <aside className="w-full xl:w-[270px] shrink-0 space-y-2.5">
-            <div className="text-[14px] font-semibold text-[#2d3137] px-0.5">
-              Вы недавно смотрели
-            </div>
+            <div className="text-[14px] font-semibold text-[#2d3137] px-0.5">Вы недавно смотрели</div>
 
             <div className="space-y-2.5">
               {RECENTLY_VIEWED_HOTELS.map((item) => (
@@ -1058,28 +971,19 @@ export default function HotelDetailView({
                   onClick={onBackToResults}
                   className="bg-white rounded-[12px] overflow-hidden rh-card-shadow rh-card-shadow-hover flex h-[80px] cursor-pointer"
                 >
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    className="w-[80px] h-full object-cover shrink-0"
-                  />
+                  <img src={item.image} alt={item.name} className="w-[80px] h-full object-cover shrink-0" />
                   <div className="p-2.5 flex flex-col justify-between min-w-0">
                     <div>
                       <div className="flex items-center gap-[1.5px]">
                         {Array.from({ length: item.stars }).map((_, i) => (
-                          <Star
-                            key={i}
-                            className="w-2.5 h-2.5 text-[#F5A623] fill-current"
-                          />
+                          <Star key={i} className="w-2.5 h-2.5 text-[#F5A623] fill-current" />
                         ))}
                       </div>
                       <div className="text-[12.5px] font-semibold text-[#2d3137] leading-tight line-clamp-2 mt-0.5">
                         {item.name}
                       </div>
                     </div>
-                    <div className="text-[11px] text-[#868686] truncate">
-                      {item.dates}
-                    </div>
+                    <div className="text-[11px] text-[#868686] truncate">{item.dates}</div>
                   </div>
                 </div>
               ))}

@@ -33,11 +33,7 @@ export default function QuickStartWidget({ onNavigateToStep }) {
               <CheckCircle2 className="w-4 h-4 text-[#F6D04D]" />
               <span className="text-xs font-bold">Быстрый старт в системе</span>
             </div>
-            <button
-              type="button"
-              onClick={() => setIsOpen(false)}
-              className="text-gray-400 hover:text-white"
-            >
+            <button type="button" onClick={() => setIsOpen(false)} className="text-gray-400 hover:text-white">
               <X className="w-4 h-4" />
             </button>
           </div>
@@ -51,9 +47,7 @@ export default function QuickStartWidget({ onNavigateToStep }) {
                 <div className="text-xs font-bold text-[#111827]">
                   {step.id}. {step.title}
                 </div>
-                <p className="text-[11px] text-[#6B7280] leading-relaxed">
-                  {step.desc}
-                </p>
+                <p className="text-[11px] text-[#6B7280] leading-relaxed">{step.desc}</p>
                 <button
                   type="button"
                   onClick={() => {
@@ -97,4 +91,3 @@ export default function QuickStartWidget({ onNavigateToStep }) {
     </div>
   );
 }
-
